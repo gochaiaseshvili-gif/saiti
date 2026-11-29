@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1795980500692,
+  "updatedAt": 1795980513882,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -307,8 +307,7 @@
       "facebookUrl": "",
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
-      "instagramCaption": "ახალი პროდუქტი",
-      "hidden": true
+      "instagramCaption": "ახალი პროდუქტი"
     },
     {
       "id": "prod-1795284019810",
@@ -373,8 +372,7 @@
       "facebookUrl": "",
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
-      "instagramCaption": "ახალი პროდუქტი",
-      "hidden": true
+      "instagramCaption": "ახალი პროდუქტი"
     },
     {
       "id": "prod-1794065968994",
