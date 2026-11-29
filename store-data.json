@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1795980405763,
+  "updatedAt": 1795980408610,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -298,8 +298,7 @@
         }
       ],
       "closedFields": {
-        "photo_0": true,
-        "photo_1": true
+        "photo_0": true
       },
       "youtubeId": "",
       "youtubeUrl": "",
