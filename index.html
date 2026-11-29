@@ -5258,7 +5258,6 @@
               id="share-fb-link"
               href="#"
               target="_blank"
-              rel="noopener noreferrer"
               class="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1877F2] hover:opacity-95 text-white text-sm font-bold flex items-center justify-between shadow-sm active:scale-[0.98] fast-transition"
             >
               <span class="flex items-center gap-3">
@@ -23493,7 +23492,7 @@
           const encText = encodeURIComponent(`${currentShareTitle}\n${currentShareUrl}`);
           const encTitleOnly = encodeURIComponent(currentShareTitle);
 
-          shareFbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+          shareFbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&display=popup`;
           shareViberLink.href = `viber://forward?text=${encText}`;
           shareWaLink.href = `https://api.whatsapp.com/send?text=${encText}`;
           shareTgLink.href = `https://t.me/share/url?url=${encUrl}&text=${encTitleOnly}`;
@@ -23514,6 +23513,29 @@
             }, 2500);
           });
         });
+
+        if (shareFbLink) {
+          shareFbLink.addEventListener('click', (e) => {
+            copyTextToClipboard(currentShareUrl);
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (!isMobile) {
+              e.preventDefault();
+              const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentShareUrl)}&display=popup`;
+              const w = 640;
+              const h = 580;
+              const left = Math.max(0, Math.round((window.screen.width - w) / 2));
+              const top = Math.max(0, Math.round((window.screen.height - h) / 2));
+              const popup = window.open(
+                fbUrl,
+                'iyidebaa_fb_share',
+                `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`
+              );
+              if (!popup) {
+                window.open(fbUrl, '_blank');
+              }
+            }
+          });
+        }
 
         shareMessengerBtn.addEventListener('click', () => {
           copyTextToClipboard(currentShareUrl);
