@@ -22603,14 +22603,13 @@
           }
           const bankCfg = typeof getBankConfig === 'function' ? getBankConfig() : {};
           if (bankCfg.credoUrl && String(bankCfg.credoUrl).trim().startsWith('http')) {
-            window.open(String(bankCfg.credoUrl).trim(), '_blank', 'noopener,noreferrer');
+            window.location.href = String(bankCfg.credoUrl).trim();
             return true;
           }
           const merchantId = bankCfg.credoClientId || '125694';
           const password = '';
           const rawPrice = Math.max(1, Number(prod.newPrice) || 1);
           const origText = statusEl ? statusEl.textContent : '';
-          const bankTab = openTbcBankTab('იხსნება კრედო ბანკის განვადება...');
           try {
             if (statusEl) statusEl.textContent = '🟥 იხსნება კრედო...';
             const credoRes = await fetch('/api/bog-pay', {
@@ -22630,21 +22629,13 @@
             if (statusEl) statusEl.textContent = origText;
             if (credoJson && credoJson.ok && credoJson.redirectUrl) {
               closeQuickOrderModal();
-              if (bankTab && !bankTab.closed) {
-                try { bankTab.opener = null; } catch (e) {}
-                bankTab.location.href = credoJson.redirectUrl;
-              } else {
-                const opened = window.open(credoJson.redirectUrl, '_blank', 'noopener,noreferrer');
-                if (!opened) window.location.href = credoJson.redirectUrl;
-              }
+              window.location.href = credoJson.redirectUrl;
               return true;
             } else {
-              if (bankTab && !bankTab.closed) try { bankTab.close(); } catch (e) {}
               alert((credoJson && credoJson.error) || 'კრედო ბანკთან დაკავშირება ვერ მოხერხდა.');
               return true;
             }
           } catch (err) {
-            if (bankTab && !bankTab.closed) try { bankTab.close(); } catch (e) {}
             if (statusEl) statusEl.textContent = origText;
             alert('კრედო ბანკის გვერდთან კავშირის შეცდომა.');
             return true;
@@ -23456,9 +23447,9 @@
         let currentShareTitle = '';
 
         function buildShareUrlForProduct(product) {
-          const base = window.location.origin + window.location.pathname;
-          if (!product) return base;
-          return `${base}?product=${encodeURIComponent(product.id)}`;
+          const origin = window.location.origin;
+          if (!product) return origin + window.location.pathname;
+          return `${origin}/p/${encodeURIComponent(product.id)}`;
         }
 
         function copyTextToClipboard(text) {
