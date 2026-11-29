@@ -14021,24 +14021,40 @@
                           <span>🏦 ონლაინ განვადება:</span>
                           <span class="font-mono-num font-black text-amber-800">თვეში ${Math.max(1, Math.ceil((Number(rawProduct.newPrice) || 100) / 12))} ₾-დან</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-1.5">
+                        <div class="grid grid-cols-3 gap-1.5">
                           <button
                             type="button"
                             data-card-bog-inst="${rawProduct.id}"
-                            class="min-h-[34px] px-2 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-950 border border-orange-300 text-[11px] font-black flex items-center justify-center gap-1 active:scale-95 fast-transition cursor-pointer"
+                            class="min-h-[34px] px-1.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-950 border border-orange-300 text-[10px] sm:text-[11px] font-black flex items-center justify-center gap-1 active:scale-95 fast-transition cursor-pointer"
                             title="საქართველოს ბანკის ონლაინ განვადება"
                           >
-                            <span>🟧</span>
-                            <span>საქართველოს ბანკი — განვადება</span>
+                            <span class="px-1 rounded bg-orange-600 text-white text-[9px] font-black shrink-0">BOG</span>
+                            <span class="truncate">განვადება</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-card-tbc-inst="${rawProduct.id}"
+                            class="min-h-[34px] px-1.5 py-1 rounded-lg bg-[#00A3E0] hover:bg-[#0088CC] text-white border border-[#0088CC] text-[10px] sm:text-[11px] font-black flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer"
+                            title="თიბისი ბანკის ონლაინ განვადება"
+                          >
+                            <span class="inline-flex items-center px-1 py-0.5 rounded bg-white text-[#0077B6] shrink-0">
+                              <svg class="h-2.5 w-auto" viewBox="0 0 92 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TBC">
+                                <path d="M14 2L26 24H2L14 2Z" fill="#00A3E0"/>
+                                <path d="M14 2L26 24H14V2Z" fill="#0082BA"/>
+                                <path d="M14 14L18.2 21.5H9.8L14 14Z" fill="#FFFFFF"/>
+                                <text x="32" y="21" fill="currentColor" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="19" letter-spacing="0.5">TBC</text>
+                              </svg>
+                            </span>
+                            <span class="truncate">განვადება</span>
                           </button>
                           <button
                             type="button"
                             data-card-credo-inst="${rawProduct.id}"
-                            class="min-h-[34px] px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 text-[11px] font-black flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer"
+                            class="min-h-[34px] px-1.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 text-[10px] sm:text-[11px] font-black flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer"
                             title="კრედო ბანკის ონლაინ განვადება (პირდაპირი გადასვლა)"
                           >
-                            <span>🟥</span>
-                            <span>კრედო ბანკი — განვადება</span>
+                            <span class="px-1 rounded bg-white text-rose-600 text-[9px] font-black shrink-0">კრედო</span>
+                            <span class="truncate">განვადება</span>
                           </button>
                         </div>
                       </div>
