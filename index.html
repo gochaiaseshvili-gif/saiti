@@ -4001,13 +4001,13 @@
                 </button>
               </div>
 
-              <!-- Online Installment (ONLY Bank of Georgia & Credo) right underneath Screenshot & Share -->
+              <!-- Online Installment (Bank of Georgia, TBC Bank & Credo) right underneath Screenshot & Share -->
               <div class="pt-3 border-t border-zinc-200/90 space-y-2">
                 <div class="text-xs font-black text-zinc-900 flex items-center justify-between">
                   <span>🏦 ონლაინ განვადება:</span>
-                  <span class="text-[11px] font-bold text-amber-800">საქართველოს ბანკი &bull; კრედო ბანკი</span>
+                  <span class="text-[11px] font-bold text-amber-800">საქართველოს ბანკი &bull; თიბისი ბანკი &bull; კრედო ბანკი</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <button
                     type="button"
                     id="modal-installment-btn"
@@ -4016,6 +4016,22 @@
                   >
                     <span class="px-1.5 py-0.5 rounded bg-white text-orange-600 font-black text-[10px]">BOG</span>
                     <span id="modal-installment-btn-text">საქართველოს ბანკი — განვადება</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="modal-tbc-installment-btn"
+                    data-modal-bank-action="tbc-inst"
+                    class="cursor-pointer min-h-[44px] px-3 py-2.5 rounded-xl bg-[#00A3E0] hover:bg-[#0088CC] text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] fast-transition"
+                  >
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white text-[#0077B6] shrink-0">
+                      <svg class="h-3.5 w-auto" viewBox="0 0 92 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TBC">
+                        <path d="M14 2L26 24H2L14 2Z" fill="#00A3E0"/>
+                        <path d="M14 2L26 24H14V2Z" fill="#0082BA"/>
+                        <path d="M14 14L18.2 21.5H9.8L14 14Z" fill="#FFFFFF"/>
+                        <text x="32" y="21" fill="currentColor" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="19" letter-spacing="0.5">TBC</text>
+                      </svg>
+                    </span>
+                    <span id="modal-tbc-inst-btn-text">თიბისი ბანკი — განვადება</span>
                   </button>
                   <button
                     type="button"
@@ -22627,6 +22643,85 @@
         }
         window.launchCredoCheckoutForProduct = launchCredoCheckoutForProduct;
 
+        function openTbcBankTab(title) {
+          try {
+            const tab = window.open('', '_blank');
+            if (tab && tab.document) {
+              tab.document.open();
+              tab.document.write(
+                '<!DOCTYPE html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+                '<title>' + (title || 'თიბისი ბანკი') + '</title>' +
+                '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px;}' +
+                '.box{max-width:340px;padding:28px 24px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);border:1px solid #e2e8f0;}' +
+                '.spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#00A3E0;border-radius:50%;margin:0 auto 14px;animation:s .8s linear infinite;}' +
+                '@keyframes s{to{transform:rotate(360deg)}}</style></head>' +
+                '<body><div class="box"><div class="spin"></div><div style="font-weight:800;font-size:15px;">' +
+                (title || 'იხსნება თიბისი ბანკის განვადება...') +
+                '</div><div style="font-size:12px;color:#64748b;margin-top:6px;">გთხოვთ დაელოდოთ რამდენიმე წამი</div></div></body></html>'
+              );
+              tab.document.close();
+            }
+            return tab;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        async function launchTbcInstallmentForProduct(prod, statusEl) {
+          if (!prod) return false;
+          if (typeof fbq === 'function') {
+            fbq('track', 'InitiateCheckout', {
+              value: Number(prod.newPrice ?? prod.price ?? 0) || 0,
+              currency: 'GEL'
+            });
+          }
+          const origText = statusEl ? statusEl.textContent : '';
+          const bankTab = openTbcBankTab('იხსნება თიბისი ბანკის განვადება...');
+          try {
+            if (statusEl) statusEl.textContent = '🟦 იხსნება თიბისის განვადება...';
+            const tbcRes = await fetch('/api/tbc-pay', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                productName: prod.name,
+                productId: prod.id,
+                amount: Math.max(0.01, Number(prod.newPrice) || 0),
+                products: [
+                  {
+                    name: prod.name || 'პროდუქტი — iyidebaa.ge',
+                    unitPrice: Math.max(0.01, Number(prod.newPrice) || 0),
+                    quantity: 1,
+                  },
+                ],
+                originUrl: window.location.origin,
+              }),
+            });
+            const tbcJson = await tbcRes.json();
+            if (statusEl) statusEl.textContent = origText;
+            if (tbcJson && tbcJson.ok && tbcJson.redirectUrl) {
+              closeQuickOrderModal();
+              if (bankTab && !bankTab.closed) {
+                try { bankTab.opener = null; } catch (e) {}
+                bankTab.location.href = tbcJson.redirectUrl;
+              } else {
+                const opened = window.open(tbcJson.redirectUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) window.location.href = tbcJson.redirectUrl;
+              }
+              return true;
+            } else {
+              if (bankTab && !bankTab.closed) try { bankTab.close(); } catch (e) {}
+              alert((tbcJson && tbcJson.error) || 'თიბისი ბანკის განვადების გვერდთან დაკავშირება ვერ მოხერხდა.');
+              return true;
+            }
+          } catch (err) {
+            if (bankTab && !bankTab.closed) try { bankTab.close(); } catch (e) {}
+            if (statusEl) statusEl.textContent = origText;
+            alert('თიბისი ბანკის განვადების სერვერთან კავშირის შეცდომა.');
+            return true;
+          }
+        }
+        window.launchTbcInstallmentForProduct = launchTbcInstallmentForProduct;
+
         function openBankAppOrWebByDevice(bankType) {
           const ua = navigator.userAgent || '';
           const isAndroid = /Android/i.test(ua);
@@ -22824,8 +22919,10 @@
             await launchCredoCheckoutForProduct(activeModalProduct, spanEl);
           } else if (act === 'credo-card') {
             launchCredoCardCheckoutForProduct(activeModalProduct);
-          } else if (act === 'tbc-card' || act === 'tbc-inst') {
+          } else if (act === 'tbc-card') {
             launchTbcCardCheckoutForProduct(activeModalProduct);
+          } else if (act === 'tbc-inst') {
+            await launchTbcInstallmentForProduct(activeModalProduct, spanEl);
           } else if (act === 'bog-inst') {
             await openBogInstallmentCalculatorModal(activeModalProduct);
           } else if (act === 'bog-card') {
