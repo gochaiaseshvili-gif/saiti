@@ -18063,8 +18063,8 @@
           e.stopPropagation();
           const prodId = cardTbcInstBtn.getAttribute('data-card-tbc-inst');
           const targetProd = productsList.find((p) => p.id === prodId);
-          if (targetProd && typeof launchTbcCardCheckoutForProduct === 'function') {
-            launchTbcCardCheckoutForProduct(targetProd, cardTbcInstBtn.querySelector('span:last-child'));
+          if (targetProd && typeof launchTbcInstallmentForProduct === 'function') {
+            launchTbcInstallmentForProduct(targetProd, cardTbcInstBtn.querySelector('span:last-child'));
           }
           return;
         }
