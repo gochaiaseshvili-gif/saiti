@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:06:55.691Z",
+  "updatedAt": "2026-11-29T16:07:11.325Z",
   "sales": [
     {
       "id": "sale_1795968305493_rt2j",
@@ -20,7 +20,7 @@
       "notes": "",
       "createdAt": "2026-11-29T16:05:05.493Z",
       "updatedAt": "2026-11-29T16:06:55.691Z",
-      "unread": true
+      "unread": false
     },
     {
       "id": "sale_1795966588990_uuks",
