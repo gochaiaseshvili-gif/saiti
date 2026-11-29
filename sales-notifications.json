@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-11-29T15:36:53.243Z",
+  "updatedAt": "2026-11-29T16:05:05.493Z",
   "sales": [
+    {
+      "id": "sale_1795968305493_rt2j",
+      "orderId": "iyidebaa_1795968304613",
+      "sessionId": "",
+      "bank": "bog",
+      "mode": "installment",
+      "status": "started",
+      "rejectReason": "",
+      "productName": "კარაოკე დინამიკი 2 მიკროფონით",
+      "productId": "streetbeat-500w",
+      "amount": 650,
+      "months": 6,
+      "monthly": "",
+      "customerPhone": "",
+      "customerName": "",
+      "recipientAddress": "",
+      "notes": "",
+      "createdAt": "2026-11-29T16:05:05.493Z",
+      "updatedAt": "2026-11-29T16:05:05.493Z",
+      "unread": true
+    },
     {
       "id": "sale_1795966588990_uuks",
       "orderId": "4430857",
