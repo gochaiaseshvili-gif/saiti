@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-11-29T16:10:03.210Z",
+  "updatedAt": "2026-11-29T16:10:06.858Z",
   "sales": [
+    {
+      "id": "sale_1795968606858_lhzr",
+      "orderId": "",
+      "sessionId": "",
+      "bank": "bog",
+      "mode": "installment",
+      "status": "approved",
+      "rejectReason": "",
+      "productName": "[ტესტი] კარაოკე დინამიკი 2 მიკროფონით",
+      "productId": "",
+      "amount": 650,
+      "months": 12,
+      "monthly": "",
+      "customerPhone": "551 58 85 79",
+      "customerName": "",
+      "recipientAddress": "",
+      "notes": "",
+      "createdAt": "2026-11-29T16:10:06.858Z",
+      "updatedAt": "2026-11-29T16:10:06.858Z",
+      "unread": true
+    },
     {
       "id": "sale_1795968305493_rt2j",
       "orderId": "iyidebaa_1795968304613",
