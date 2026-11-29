@@ -215,7 +215,7 @@
     "bankConfig": {
       "bogEnabled": true,
       "bogClientId": "10000576",
-      "bogSecret": "0RAMGYvStUiE",
+      "bogSecret": "",
       "bogIban": "GE84BG0000000345895672GEL",
       "bogUrl": "",
       "bogScript": "",
@@ -230,7 +230,7 @@
       "tbcScript": "",
       "credoEnabled": true,
       "credoClientId": "125694",
-      "credoSecret": "6NL7UJ0jM)3]",
+      "credoSecret": "",
       "credoUrl": "",
       "credoScript": "",
       "receiverName": "გოჩა იასეშვილი",

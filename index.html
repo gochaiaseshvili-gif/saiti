@@ -12825,11 +12825,20 @@
         async function pushStoreStateToGithubNow() {
           const nowTs = Date.now();
           const currentImagesMap = buildCurrentImagesMap();
+          const sanitizedSettings = JSON.parse(JSON.stringify(storeSettings || {}));
+          if (sanitizedSettings.bankConfig && typeof sanitizedSettings.bankConfig === 'object') {
+            sanitizedSettings.bankConfig.bogSecret = '';
+            sanitizedSettings.bankConfig.credoSecret = '';
+            sanitizedSettings.bankConfig.tbcSecret = '';
+            sanitizedSettings.bankConfig.tbcApiKey = '';
+            sanitizedSettings.bankConfig.tbcApiSecret = '';
+            sanitizedSettings.bankConfig.tbcMerchantKey = '';
+          }
           const payload = {
             hasSavedState: true,
             updatedAt: nowTs,
             themeColor: activeThemeColor,
-            storeSettings,
+            storeSettings: sanitizedSettings,
             productsList,
             imagesMap: currentImagesMap
           };
@@ -17543,7 +17552,7 @@
           return {
             bogEnabled: raw.bogEnabled !== false,
             bogClientId: raw.bogClientId || '10000576',
-            bogSecret: raw.bogSecret || '0RAMGYvStUiE',
+            bogSecret: raw.bogSecret || '',
             bogIban: raw.bogIban || 'GE84BG0000000345895672GEL',
             bogUrl: raw.bogUrl || '',
             bogScript: raw.bogScript || '',
@@ -19743,7 +19752,7 @@
           }
           const bankCfg = typeof getBankConfig === 'function' ? getBankConfig() : {};
           const clientId = bankCfg.bogClientId || '10000576';
-          const clientSecret = bankCfg.bogSecret || '0RAMGYvStUiE';
+          const clientSecret = '';
           const rawPrice = Math.max(1, Number(prod.newPrice) || 1);
           const origText = statusEl ? statusEl.textContent : '';
           try {
@@ -22528,7 +22537,7 @@
             const origText = lblEl ? lblEl.textContent : 'გაგრძელება';
             const bankCfg = typeof getBankConfig === 'function' ? getBankConfig() : {};
             const clientId = bankCfg.bogClientId || '10000576';
-            const clientSecret = bankCfg.bogSecret || '0RAMGYvStUiE';
+            const clientSecret = '';
             const rawPrice = Math.max(1, Number(activeBogInstProduct.newPrice) || 1);
             const m = Math.min(48, Math.max(3, Number(activeBogInstMonth) || 3));
             const foundDisc = activeBogInstDiscounts.find((d) => Number(d.month) === m);
@@ -22582,7 +22591,7 @@
             return true;
           }
           const merchantId = bankCfg.credoClientId || '125694';
-          const password = bankCfg.credoSecret || '6NL7UJ0jM)3]';
+          const password = '';
           const rawPrice = Math.max(1, Number(prod.newPrice) || 1);
           const origText = statusEl ? statusEl.textContent : '';
           try {

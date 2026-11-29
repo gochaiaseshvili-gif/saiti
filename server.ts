@@ -2452,8 +2452,12 @@ async function startServer() {
       const customerPhone = String(body.customerPhone || '').trim();
 
       if (bank === 'credo') {
-        const merchantId = String(body.merchantId || body.clientId || process.env.CREDO_MERCHANT_ID || '125694').trim();
-        const password = String(body.password || body.clientSecret || process.env.CREDO_SECRET || '6NL7UJ0jM)3]').trim();
+        const merchantId = String(process.env.CREDO_MERCHANT_ID || body.merchantId || body.clientId || '').trim();
+        const password = String(process.env.CREDO_SECRET || '').trim();
+        if (!merchantId || !password) {
+          res.status(500).json({ ok: false, error: 'კრედო ბანკის API პარამეტრები არ არის კონფიგურირებული სერვერზე.' });
+          return;
+        }
         const orderCode = `iyidebaa_${Date.now()}`;
         const priceInTetri = String(Math.round(amountGel * 100));
 
@@ -2512,8 +2516,8 @@ async function startServer() {
         return;
       }
 
-      const clientId = String(body.clientId || process.env.BOG_CLIENT_ID || '10000576').trim();
-      const clientSecret = String(body.clientSecret || process.env.BOG_SECRET_KEY || '0RAMGYvStUiE').trim();
+      const clientId = String(process.env.BOG_CLIENT_ID || body.clientId || '').trim();
+      const clientSecret = String(process.env.BOG_SECRET_KEY || '').trim();
 
       if (body.action === 'calculate_installment' || bank === 'bog_calc') {
         const calcRes = await fetch('https://api.bog.ge/payments/v1/ecommerce/installment/calculate', {

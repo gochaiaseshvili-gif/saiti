@@ -831,8 +831,14 @@ export default async function handler(req, res) {
     // 1. CREDO BANK ONLINE INSTALLMENT (ganvadeba.credo.ge)
     // =========================================================================
     if (bank === "credo") {
-      const merchantId = String(body.merchantId || body.clientId || process.env.CREDO_MERCHANT_ID || "125694").trim();
-      const password = String(body.password || body.clientSecret || process.env.CREDO_SECRET || "6NL7UJ0jM)3]").trim();
+      const merchantId = String(process.env.CREDO_MERCHANT_ID || body.merchantId || body.clientId || "").trim();
+      const password = String(process.env.CREDO_SECRET || "").trim();
+      if (!merchantId || !password) {
+        return res.status(500).json({
+          ok: false,
+          error: "კრედო ბანკის API პარამეტრები (CREDO_MERCHANT_ID / CREDO_SECRET) არ არის კონფიგურირებული სერვერზე.",
+        });
+      }
       const orderCode = "iyidebaa_" + Date.now();
       const priceInTetri = String(Math.round(amountGel * 100));
 
@@ -894,8 +900,14 @@ export default async function handler(req, res) {
     // =========================================================================
     // 2. BANK OF GEORGIA & UNIVERSAL 3D-SECURE CARD CHECKOUT (BOG / TBC / CREDO CARDS)
     // =========================================================================
-    const clientId = String(body.clientId || process.env.BOG_CLIENT_ID || "10000576").trim();
-    const clientSecret = String(body.clientSecret || process.env.BOG_SECRET_KEY || "0RAMGYvStUiE").trim();
+    const clientId = String(process.env.BOG_CLIENT_ID || body.clientId || "").trim();
+    const clientSecret = String(process.env.BOG_SECRET_KEY || "").trim();
+    if (!clientId || !clientSecret) {
+      return res.status(500).json({
+        ok: false,
+        error: "საქართველოს ბანკის API პარამეტრები (BOG_CLIENT_ID / BOG_SECRET_KEY) არ არის კონფიგურირებული სერვერზე.",
+      });
+    }
 
     if (body.action === "calculate_installment" || bank === "bog_calc") {
       const calcRes = await fetch("https://api.bog.ge/payments/v1/ecommerce/installment/calculate", {
