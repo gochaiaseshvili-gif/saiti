@@ -1,6 +1,36 @@
 {
-  "updatedAt": "2026-12-05T19:18:00.727Z",
+  "updatedAt": "2026-12-05T19:18:31.099Z",
   "sales": [
+    {
+      "id": "sale_1796498311099_c49m",
+      "orderId": "iyidebaa_1796498310007",
+      "sessionId": "",
+      "bank": "bog",
+      "mode": "installment",
+      "status": "started",
+      "rejectReason": "",
+      "productName": "MKF-02",
+      "productId": "prod-1794065968994",
+      "amount": 135,
+      "months": 5,
+      "monthly": "",
+      "customerPhone": "+995551588579",
+      "customerName": "",
+      "recipientAddress": "",
+      "notes": "",
+      "history": [
+        {
+          "at": "2026-12-05T19:18:31.099Z",
+          "status": "started",
+          "label": "⏳ განაცხადი გაიხსნა ბანკში",
+          "actor": "მყიდველი (+995551588579)",
+          "detail": "საქართველოს ბანკი • 5 თვე • 135 ₾"
+        }
+      ],
+      "createdAt": "2026-12-05T19:18:31.099Z",
+      "updatedAt": "2026-12-05T19:18:31.099Z",
+      "unread": true
+    },
     {
       "id": "sale_1796498280727_nbip",
       "orderId": "iyidebaa_1796497265590",
