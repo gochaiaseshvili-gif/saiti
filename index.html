@@ -6581,29 +6581,33 @@
 
       <!-- Body -->
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 bg-stone-50">
-        <!-- 4-Card Live Statistics Summary -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="rounded-2xl bg-blue-50 border-2 border-blue-200 p-3 text-center">
+        <!-- 4-Card Live Statistics Summary (Clickable Filters) -->
+        <div id="sales-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button type="button" data-sales-filter="all"
+            class="rounded-2xl bg-blue-50 border-2 border-blue-200 hover:border-blue-400 hover:shadow-md transition p-3 text-center cursor-pointer">
             <div class="text-[11px] font-extrabold text-blue-800">📊 სულ მცდელობა</div>
             <div id="stat-total-attempts" class="text-2xl font-black text-blue-950 font-mono-num mt-0.5">0</div>
             <div class="text-[10px] font-semibold text-blue-600">რამდენმა შეავსო</div>
-          </div>
-          <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-3 text-center">
+          </button>
+          <button type="button" data-sales-filter="approved"
+            class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 hover:border-emerald-500 hover:shadow-md transition p-3 text-center cursor-pointer">
             <div class="text-[11px] font-extrabold text-emerald-800">✅ დამტკიცდა</div>
             <div id="stat-approved-count" class="text-2xl font-black text-emerald-700 font-mono-num mt-0.5">0</div>
             <div id="stat-approved-sum" class="text-[10px] font-extrabold text-emerald-900 font-mono-num">ჯამი: 0 ₾
             </div>
-          </div>
-          <div class="rounded-2xl bg-rose-50 border-2 border-rose-300 p-3 text-center">
+          </button>
+          <button type="button" data-sales-filter="rejected"
+            class="rounded-2xl bg-rose-50 border-2 border-rose-300 hover:border-rose-500 hover:shadow-md transition p-3 text-center cursor-pointer">
             <div class="text-[11px] font-extrabold text-rose-800">❌ ბანკის უარი</div>
             <div id="stat-rejected-count" class="text-2xl font-black text-rose-600 font-mono-num mt-0.5">0</div>
             <div class="text-[10px] font-semibold text-rose-700">არ დაუმტკიცდა</div>
-          </div>
-          <div class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-3 text-center">
+          </button>
+          <button type="button" data-sales-filter="started"
+            class="rounded-2xl bg-amber-50 border-2 border-amber-300 hover:border-amber-500 hover:shadow-md transition p-3 text-center cursor-pointer">
             <div class="text-[11px] font-extrabold text-amber-900">⏳ პროცესშია</div>
             <div id="stat-started-count" class="text-2xl font-black text-amber-700 font-mono-num mt-0.5">0</div>
             <div class="text-[10px] font-semibold text-amber-800">გადავიდა ბანკში</div>
-          </div>
+          </button>
         </div>
 
         <!-- Filter Tabs + Test Buttons Bar -->
@@ -6665,6 +6669,97 @@
             დახურვა
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================================== -->
+  <!-- INSTALLMENT / SALE DETAIL MODAL (🔍 ვინ რა გააკეთა — სრული დეტალები და ისტორია) -->
+  <!-- ======================================================================================== -->
+  <div id="sale-detail-modal"
+    class="fixed inset-0 z-[99] hidden bg-zinc-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    role="dialog" aria-modal="true">
+    <div
+      class="w-full max-w-2xl rounded-3xl bg-white shadow-2xl border-2 border-amber-400 overflow-hidden flex flex-col max-h-[92vh]">
+      <div
+        class="bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="w-10 h-10 rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center text-xl font-black shadow-sm">
+            🔍
+          </span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white">
+              განვადების დეტალები — ვინ რა გააკეთა
+            </h3>
+            <p id="sale-detail-subtitle" class="text-[11px] text-amber-300 font-semibold">
+              განაცხადის სრული ინფორმაცია და მოქმედებების ისტორია
+            </p>
+          </div>
+        </div>
+        <button type="button" id="close-sale-detail-modal-btn"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="sale-detail-body" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 bg-stone-50">
+        <!-- Populated dynamically by openSaleDetailModal() -->
+      </div>
+
+      <div
+        class="px-5 py-3.5 bg-white border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-zinc-400 font-semibold">დააჭირეთ ღილაკებს სწრაფი მოქმედებისთვის</span>
+        <button type="button" id="close-sale-detail-footer-btn"
+          class="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold cursor-pointer">
+          უკან დაბრუნება
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================================== -->
+  <!-- QUICK PHONE NUMBER PROMPT BEFORE INSTALLMENT REDIRECT (Credo / TBC) -->
+  <!-- ======================================================================================== -->
+  <div id="installment-phone-gate-modal"
+    class="fixed inset-0 z-[105] hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    role="dialog" aria-modal="true">
+    <div class="w-full max-w-md rounded-3xl bg-white shadow-2xl border-2 border-amber-400 overflow-hidden">
+      <div class="bg-zinc-950 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center text-lg font-black">📱</span>
+          <div>
+            <h3 id="inst-phone-gate-title" class="text-sm sm:text-base font-black text-white">განვადებაზე გადასვლა</h3>
+            <p id="inst-phone-gate-bank" class="text-[11px] text-amber-300 font-semibold">შეიყვანეთ ნომერი და გადადით ბანკში</p>
+          </div>
+        </div>
+        <button type="button" id="close-inst-phone-gate-btn"
+          class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="rounded-2xl bg-stone-50 border border-zinc-200 p-3 flex items-center justify-between gap-2">
+          <span id="inst-phone-gate-prod" class="text-xs sm:text-sm font-black text-zinc-900 line-clamp-1">პროდუქტი</span>
+          <span id="inst-phone-gate-price" class="text-sm sm:text-base font-black text-emerald-700 font-mono-num shrink-0">0 ₾</span>
+        </div>
+        <div>
+          <label for="inst-phone-gate-input" class="block text-xs font-extrabold text-zinc-700 mb-1.5">
+            📱 თქვენი ტელეფონის ნომერი <span class="text-rose-600">*</span>
+          </label>
+          <input type="tel" id="inst-phone-gate-input" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
+            class="w-full text-base font-black text-zinc-950 bg-white px-3.5 py-2.5 rounded-xl border-2 border-zinc-300 focus:outline-none focus:border-amber-500 font-mono-num" />
+          <div id="inst-phone-gate-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">
+            გთხოვთ შეიყვანოთ სწორი ტელეფონის ნომერი (მინიმუმ 9 ციფრი)
+          </div>
+          <div class="text-[11px] text-zinc-500 mt-1.5">
+            დამტკიცების შემდეგ კურიერი ამ ნომერზე დაგიკავშირდებათ.
+          </div>
+        </div>
+        <button type="button" id="inst-phone-gate-submit-btn"
+          class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-sm font-black cursor-pointer shadow-sm active:scale-[0.99] transition">
+          გაგრძელება განვადებაზე →
+        </button>
       </div>
     </div>
   </div>
@@ -7576,12 +7671,15 @@
         </div>
 
         <!-- Customer Phone Input for Delivery & Approval Notification -->
-        <div class="rounded-xl border border-zinc-300 px-4 py-2.5 bg-stone-50/70">
-          <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-600 mb-1">
-            📱 თქვენი ტელეფონის ნომერი (დამტკიცების შემდეგ კურიერის დასაკავშირებლად):
+        <div id="bog-inst-phone-box" class="rounded-xl border-2 border-zinc-300 px-4 py-2.5 bg-stone-50/70 transition">
+          <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-700 mb-1">
+            📱 თქვენი ტელეფონის ნომერი <span class="text-rose-600 font-black">*</span> (დამტკიცების შემდეგ დასაკავშირებლად):
           </label>
-          <input type="tel" id="bog-inst-customer-phone" placeholder="მაგ: 551 58 85 79"
-            class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-1.5 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num" />
+          <input type="tel" id="bog-inst-customer-phone" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
+            class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num" />
+          <div id="bog-inst-phone-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">
+            გთხოვთ შეიყვანოთ თქვენი ტელეფონის ნომერი (მინიმუმ 9 ციფრი)
+          </div>
         </div>
 
         <!-- Peach Installment Benefits Box -->
@@ -18603,10 +18701,13 @@
           .map((s) => {
             const st = s.status || 'approved';
             const isCredo = s.bank === 'credo';
+            const isTbc = s.bank === 'tbc';
             const isInst = s.mode !== 'card';
             const bankBadge = isCredo
               ? '<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black">კრედო ბანკი</span>'
-              : '<span class="px-2 py-0.5 rounded-md bg-[#FE5F00] text-white text-[10px] font-black">საქართველოს ბანკი</span>';
+              : isTbc
+                ? '<span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-black">თიბისი ბანკი</span>'
+                : '<span class="px-2 py-0.5 rounded-md bg-[#FE5F00] text-white text-[10px] font-black">საქართველოს ბანკი</span>';
 
             let statusBadge = '';
             let borderClass = 'border-zinc-200';
@@ -18627,8 +18728,9 @@
               ? new Date(s.updatedAt || s.createdAt).toLocaleString('ka-GE', { timeZone: 'Asia/Tbilisi' })
               : '';
             const phoneClean = String(s.customerPhone || '').replace(/[^0-9+]/g, '');
+            const historyCount = Array.isArray(s.history) ? s.history.length : 0;
             return `
-                <div class="rounded-2xl bg-white border-2 ${borderClass} p-4 shadow-xs space-y-2.5">
+                <div data-open-sale-detail="${s.id}" class="rounded-2xl bg-white border-2 ${borderClass} hover:border-amber-400 hover:shadow-md transition p-4 shadow-xs space-y-2.5 cursor-pointer">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
                       ${statusBadge}
@@ -18643,15 +18745,22 @@
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                     <div>
                       <div class="text-sm sm:text-base font-black text-zinc-950">${s.productName || 'პროდუქტი'}</div>
+                      ${s.customerName ? `<div class="text-xs font-extrabold text-zinc-800 mt-0.5">👤 ${s.customerName}</div>` : ''}
                       ${s.customerPhone
                 ? `<div class="text-xs font-extrabold ${st === 'rejected' ? 'text-rose-700' : 'text-emerald-800'} mt-0.5">📞 მყიდველის ტელეფონი: <span class="font-mono-num">${s.customerPhone}</span></div>`
                 : '<div class="text-[11px] text-zinc-500">ტელეფონის ნომერი მითითებული არ არის</div>'}
+                      ${st === 'rejected' && s.rejectReason ? `<div class="text-[11px] font-bold text-rose-600 mt-0.5">მიზეზი: ${s.rejectReason}</div>` : ''}
+                      ${s.notes ? `<div class="text-[11px] font-semibold text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">📝 ${s.notes}</div>` : ''}
                     </div>
                     <div class="text-left sm:text-right">
                       <div class="text-lg sm:text-xl font-black ${st === 'rejected' ? 'text-rose-600 line-through' : 'text-emerald-700'} font-mono-num">${Number(s.amount) || 0} ₾</div>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-100">
+                    <button type="button" data-open-sale-detail="${s.id}" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-2xs">
+                      <span>🔍</span>
+                      <span>დეტალები${historyCount ? ` (${historyCount})` : ''}</span>
+                    </button>
                     ${s.diloTrackingCode ? `
                       <button type="button" data-dilo-track-code="${s.diloTrackingCode}" class="px-2.5 py-1.5 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-950 text-xs font-black flex items-center gap-1.5 border border-orange-300 cursor-pointer" title="ამანათის თვალთვალი">
                         <span>📦 Dilo:</span>
@@ -18765,6 +18874,15 @@
           const fBtn = e.target.closest('[data-sales-filter]');
           if (!fBtn) return;
           activeSalesFilter = fBtn.getAttribute('data-sales-filter') || 'all';
+          renderSalesNotificationsModalList();
+        });
+      }
+      const salesSummaryCardsEl = document.getElementById('sales-summary-cards');
+      if (salesSummaryCardsEl) {
+        salesSummaryCardsEl.addEventListener('click', (e) => {
+          const cBtn = e.target.closest('[data-sales-filter]');
+          if (!cBtn) return;
+          activeSalesFilter = cBtn.getAttribute('data-sales-filter') || 'all';
           renderSalesNotificationsModalList();
         });
       }
@@ -18890,7 +19008,294 @@
             openDiloTrackingModal(code);
             return;
           }
+
+          // Ignore other explicit links unless it's the detail button/card
+          const clickedLink = e.target.closest('a');
+          if (clickedLink) return;
+
+          const detailTarget = e.target.closest('[data-open-sale-detail]');
+          if (detailTarget) {
+            const sId = detailTarget.getAttribute('data-open-sale-detail');
+            openSaleDetailModal(sId);
+            return;
+          }
         });
+      }
+
+      const saleDetailModalEl = document.getElementById('sale-detail-modal');
+      const saleDetailBodyEl = document.getElementById('sale-detail-body');
+      const saleDetailSubtitleEl = document.getElementById('sale-detail-subtitle');
+      const closeSaleDetailBtn = document.getElementById('close-sale-detail-modal-btn');
+      const closeSaleDetailFooterBtn = document.getElementById('close-sale-detail-footer-btn');
+      if (closeSaleDetailBtn && saleDetailModalEl) {
+        closeSaleDetailBtn.addEventListener('click', () => saleDetailModalEl.classList.add('hidden'));
+      }
+      if (closeSaleDetailFooterBtn && saleDetailModalEl) {
+        closeSaleDetailFooterBtn.addEventListener('click', () => saleDetailModalEl.classList.add('hidden'));
+      }
+      if (saleDetailModalEl) {
+        saleDetailModalEl.addEventListener('click', (e) => {
+          if (e.target === saleDetailModalEl) saleDetailModalEl.classList.add('hidden');
+        });
+      }
+
+      function escapeSaleHtml(v) {
+        return String(v || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatTbilisiDate(iso) {
+        if (!iso) return '—';
+        try {
+          return new Date(iso).toLocaleString('ka-GE', { timeZone: 'Asia/Tbilisi' });
+        } catch (e) {
+          return String(iso);
+        }
+      }
+
+      function buildFallbackHistory(s) {
+        const st = s.status || 'approved';
+        const bankLabel = s.bank === 'credo' ? 'კრედო ბანკი' : s.bank === 'tbc' ? 'თიბისი ბანკი' : 'საქართველოს ბანკი';
+        const actorName = s.customerName || (s.customerPhone ? `მყიდველი (${s.customerPhone})` : 'მყიდველი');
+        const list = [
+          {
+            at: s.createdAt || s.updatedAt,
+            status: 'started',
+            label: '⏳ განაცხადი გაიხსნა ბანკში',
+            actor: actorName,
+            detail: `${bankLabel}${s.months ? ` • ${s.months} თვე` : ''} • ${Number(s.amount) || 0} ₾`,
+          },
+        ];
+        if (st === 'approved') {
+          list.push({
+            at: s.updatedAt || s.createdAt,
+            status: 'approved',
+            label: s.mode === 'card' ? '💳 ბარათით გადახდა დამტკიცდა' : '✅ განვადება დამტკიცდა',
+            actor: bankLabel,
+            detail: `${Number(s.amount) || 0} ₾${s.months ? ` (${s.months} თვე)` : ''}`,
+          });
+        } else if (st === 'rejected') {
+          list.push({
+            at: s.updatedAt || s.createdAt,
+            status: 'rejected',
+            label: '❌ ბანკის უარი / არ დამტკიცდა',
+            actor: bankLabel,
+            detail: s.rejectReason || 'ბანკმა განაცხადი არ დაამტკიცა',
+          });
+        }
+        if (s.diloTrackingCode) {
+          list.push({
+            at: s.updatedAt || s.createdAt,
+            status: 'dilo_dispatched',
+            label: '🚚 Dilo.ge-ზე გაფორმდა ამანათი',
+            actor: 'ადმინი',
+            detail: `თრექინგი: ${s.diloTrackingCode}`,
+          });
+        }
+        return list;
+      }
+
+      function openSaleDetailModal(saleId) {
+        if (!saleDetailModalEl || !saleDetailBodyEl) return;
+        const s = allSalesNotifications.find((item) => item.id === saleId || item.orderId === saleId);
+        if (!s) return;
+
+        const st = s.status || 'approved';
+        const isCredo = s.bank === 'credo';
+        const isTbc = s.bank === 'tbc';
+        const isInst = s.mode !== 'card';
+        const bankLabel = isCredo ? 'კრედო ბანკი' : isTbc ? 'თიბისი ბანკი' : 'საქართველოს ბანკი';
+        const bankBadgeClass = isCredo ? 'bg-rose-600' : isTbc ? 'bg-sky-600' : 'bg-[#FE5F00]';
+        const phoneClean = String(s.customerPhone || '').replace(/[^0-9+]/g, '');
+
+        let statusText = '✅ განვადება დამტკიცდა';
+        let statusPill = 'bg-emerald-600 text-white';
+        if (st === 'rejected') {
+          statusText = '❌ ბანკის უარი / არ დამტკიცდა';
+          statusPill = 'bg-rose-600 text-white';
+        } else if (st === 'started') {
+          statusText = '⏳ განაცხადი გაიხსნა (ავსებს ბანკში)';
+          statusPill = 'bg-amber-500 text-zinc-950';
+        } else if (!isInst) {
+          statusText = '💳 ბარათით გადახდილია';
+          statusPill = 'bg-blue-600 text-white';
+        }
+
+        if (saleDetailSubtitleEl) {
+          saleDetailSubtitleEl.textContent = `${bankLabel} • ${s.orderId ? `შეკვეთა #${s.orderId}` : `ID: ${s.id}`}`;
+        }
+
+        const historyItems = Array.isArray(s.history) && s.history.length > 0 ? s.history : buildFallbackHistory(s);
+
+        const historyHtml = historyItems
+          .map((h) => {
+            let dotClass = 'bg-amber-500';
+            let cardClass = 'border-amber-200 bg-amber-50/40';
+            if (h.status === 'approved') {
+              dotClass = 'bg-emerald-600';
+              cardClass = 'border-emerald-200 bg-emerald-50/50';
+            } else if (h.status === 'rejected') {
+              dotClass = 'bg-rose-600';
+              cardClass = 'border-rose-200 bg-rose-50/50';
+            } else if (h.status === 'dilo_dispatched') {
+              dotClass = 'bg-orange-500';
+              cardClass = 'border-orange-200 bg-orange-50/50';
+            } else if (h.status === 'note_updated') {
+              dotClass = 'bg-zinc-700';
+              cardClass = 'border-zinc-200 bg-zinc-50';
+            }
+            return `
+              <div class="relative pl-6 pb-3 last:pb-0">
+                <span class="absolute left-0 top-1.5 w-3 h-3 rounded-full ${dotClass} ring-4 ring-white"></span>
+                <div class="rounded-xl border ${cardClass} p-3 space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-black text-zinc-950">${escapeSaleHtml(h.label)}</span>
+                    <span class="text-[11px] font-semibold text-zinc-500">${formatTbilisiDate(h.at)}</span>
+                  </div>
+                  <div class="text-xs font-bold text-zinc-700">
+                    👤 შემსრულებელი: <span class="text-zinc-950">${escapeSaleHtml(h.actor || 'მომხმარებელი')}</span>
+                  </div>
+                  ${h.detail ? `<div class="text-xs text-zinc-600">${escapeSaleHtml(h.detail)}</div>` : ''}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        saleDetailBodyEl.innerHTML = `
+          <div class="rounded-2xl bg-white border-2 border-zinc-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg ${statusPill} text-xs font-black">${statusText}</span>
+                <span class="px-2.5 py-1 rounded-lg ${bankBadgeClass} text-white text-xs font-black">${bankLabel}</span>
+                ${s.months ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-black">${s.months} თვე</span>` : ''}
+              </div>
+              <div class="text-xl font-black ${st === 'rejected' ? 'text-rose-600 line-through' : 'text-emerald-700'} font-mono-num">
+                ${Number(s.amount) || 0} ₾
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-zinc-400">პროდუქტი</div>
+              <div class="text-base font-black text-zinc-950">${escapeSaleHtml(s.productName || 'პროდუქტი')}</div>
+              ${s.productId ? `<div class="text-[11px] text-zinc-500 font-mono">კოდი / ID: ${escapeSaleHtml(s.productId)}</div>` : ''}
+            </div>
+            ${s.rejectReason ? `
+              <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800 font-bold">
+                ❌ ბანკის უარის მიზეზი: ${escapeSaleHtml(s.rejectReason)}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="rounded-2xl bg-white border border-zinc-200 p-4 space-y-2.5">
+            <div class="text-xs font-black text-zinc-900 uppercase tracking-wide">👤 ვინ სცადა / მყიდველის მონაცემები</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-stone-50 border border-zinc-200 p-2.5">
+                <div class="text-[10px] font-bold text-zinc-400">სახელი / გვარი</div>
+                <div class="font-black text-zinc-900 mt-0.5">${escapeSaleHtml(s.customerName || 'ბანკმა არ გადმოსცა / მითითებული არ არის')}</div>
+              </div>
+              <div class="rounded-xl bg-stone-50 border border-zinc-200 p-2.5">
+                <div class="text-[10px] font-bold text-zinc-400">ტელეფონი</div>
+                <div class="font-black text-zinc-900 font-mono-num mt-0.5">${escapeSaleHtml(s.customerPhone || 'მითითებული არ არის')}</div>
+              </div>
+              <div class="rounded-xl bg-stone-50 border border-zinc-200 p-2.5">
+                <div class="text-[10px] font-bold text-zinc-400">მისამართი</div>
+                <div class="font-bold text-zinc-800 mt-0.5">${escapeSaleHtml(s.recipientAddress || 'მითითებული არ არის')}</div>
+              </div>
+              <div class="rounded-xl bg-stone-50 border border-zinc-200 p-2.5">
+                <div class="text-[10px] font-bold text-zinc-400">შეკვეთის ID / დრო</div>
+                <div class="font-mono text-[11px] font-bold text-zinc-700 mt-0.5 break-all">${escapeSaleHtml(s.orderId || s.id)}</div>
+                <div class="text-[10px] text-zinc-500 mt-0.5">დაიწყო: ${formatTbilisiDate(s.createdAt)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              ${phoneClean ? `
+                <a href="tel:${phoneClean}" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+                  📞 დარეკვა: ${escapeSaleHtml(s.customerPhone)}
+                </a>
+                <a href="https://wa.me/${phoneClean.replace(/^0/, '995').replace(/^5/, '9955')}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+                  💬 WhatsApp
+                </a>
+              ` : ''}
+              <button type="button" id="detail-open-dilo-btn" class="px-3 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
+                🚚 Dilo.ge-ზე გაფორმება & კოდი
+              </button>
+              ${s.diloTrackingCode ? `
+                <button type="button" id="detail-track-dilo-btn" class="px-3 py-2 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-950 border border-orange-300 text-xs font-black cursor-pointer">
+                  📦 თრექინგი: ${escapeSaleHtml(s.diloTrackingCode)}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-zinc-200 p-4 space-y-3">
+            <div class="text-xs font-black text-zinc-900 uppercase tracking-wide">📜 მოქმედებების ისტორია (ვინ რა გააკეთა)</div>
+            <div class="border-l-2 border-zinc-200 ml-1.5 space-y-1">
+              ${historyHtml}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-zinc-200 p-4 space-y-2.5">
+            <div class="text-xs font-black text-zinc-900 uppercase tracking-wide">📝 ადმინის შენიშვნა (ვინ დაურეკა / რა შეთანხმდა)</div>
+            <textarea id="sale-detail-note-input" rows="2" placeholder="მაგ: დავურეკე, ხვალ ვაგზავნით Dilo-თი..."
+              class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-xs text-zinc-900 focus:outline-none focus:border-amber-500">${escapeSaleHtml(s.notes || '')}</textarea>
+            <div class="flex justify-end">
+              <button type="button" id="save-sale-detail-note-btn"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs font-black cursor-pointer">
+                💾 შენიშვნის შენახვა
+              </button>
+            </div>
+          </div>
+        `;
+
+        const detailDiloBtn = document.getElementById('detail-open-dilo-btn');
+        if (detailDiloBtn) {
+          detailDiloBtn.addEventListener('click', () => {
+            openDiloDispatchModal(s.id);
+          });
+        }
+        const detailTrackBtn = document.getElementById('detail-track-dilo-btn');
+        if (detailTrackBtn && s.diloTrackingCode) {
+          detailTrackBtn.addEventListener('click', () => {
+            openDiloTrackingModal(s.diloTrackingCode);
+          });
+        }
+        const saveNoteBtn = document.getElementById('save-sale-detail-note-btn');
+        const noteInput = document.getElementById('sale-detail-note-input');
+        if (saveNoteBtn && noteInput) {
+          saveNoteBtn.addEventListener('click', async () => {
+            const notes = String(noteInput.value || '').trim();
+            saveNoteBtn.textContent = '⏳ ინახება...';
+            saveNoteBtn.disabled = true;
+            try {
+              const r = await fetch('/api/bog-pay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'update_sale_note',
+                  saleId: s.id,
+                  notes,
+                }),
+              });
+              const d = await r.json();
+              if (d && Array.isArray(d.sales)) {
+                allSalesNotifications = d.sales;
+                renderSalesNotificationsModalList();
+                openSaleDetailModal(s.id);
+                if (typeof showWishlistToast === 'function') {
+                  showWishlistToast('💾 შენიშვნა შენახულია!');
+                }
+                return;
+              }
+            } catch (err) { }
+            saveNoteBtn.textContent = '💾 შენიშვნის შენახვა';
+            saveNoteBtn.disabled = false;
+          });
+        }
+
+        saleDetailModalEl.classList.remove('hidden');
       }
 
       setTimeout(() => fetchSalesNotifications(false), 1200);
@@ -21167,10 +21572,29 @@
           updateBogInstModalUi(e.target.value);
         });
       }
+      const bogInstPhoneInputEl = document.getElementById('bog-inst-customer-phone');
+      const bogInstPhoneErrEl = document.getElementById('bog-inst-phone-error');
+      const bogInstPhoneBoxEl = document.getElementById('bog-inst-phone-box');
+      if (bogInstPhoneInputEl) {
+        bogInstPhoneInputEl.addEventListener('input', () => {
+          if (bogInstPhoneErrEl) bogInstPhoneErrEl.classList.add('hidden');
+          if (bogInstPhoneBoxEl) bogInstPhoneBoxEl.classList.remove('border-rose-500', 'bg-rose-50/40');
+        });
+      }
       const bogInstContinueBtn = document.getElementById('bog-inst-continue-btn');
       if (bogInstContinueBtn) {
         bogInstContinueBtn.addEventListener('click', async () => {
           if (!activeBogInstProduct) return;
+          const rawPhone = (bogInstPhoneInputEl?.value || '').trim();
+          if (rawPhone.replace(/\D/g, '').length < 9) {
+            if (bogInstPhoneErrEl) bogInstPhoneErrEl.classList.remove('hidden');
+            if (bogInstPhoneBoxEl) bogInstPhoneBoxEl.classList.add('border-rose-500', 'bg-rose-50/40');
+            if (bogInstPhoneInputEl) bogInstPhoneInputEl.focus();
+            return;
+          }
+          try {
+            localStorage.setItem('vv_customer_phone', rawPhone);
+          } catch (e) { }
           const lblEl = document.getElementById('bog-inst-continue-label');
           const origText = lblEl ? lblEl.textContent : 'გაგრძელება';
           const bankCfg = typeof getBankConfig === 'function' ? getBankConfig() : {};
@@ -21195,7 +21619,7 @@
                 productName: activeBogInstProduct.name,
                 productId: activeBogInstProduct.id,
                 amount: rawPrice,
-                customerPhone: (document.getElementById('bog-inst-customer-phone')?.value || '').trim(),
+                customerPhone: rawPhone,
                 originUrl: window.location.origin,
               }),
             });
@@ -21215,8 +21639,100 @@
         });
       }
 
+      function openBankLoadingTab(title, accentColor = '#00A3E0') {
+        try {
+          const tab = window.open('', '_blank');
+          if (tab && tab.document) {
+            tab.document.open();
+            tab.document.write(
+              '<!DOCTYPE html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+              '<title>' + (title || 'ბანკის განვადება') + '</title>' +
+              '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px;}' +
+              '.box{max-width:340px;padding:28px 24px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);border:1px solid #e2e8f0;}' +
+              '.spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:' + accentColor + ';border-radius:50%;margin:0 auto 14px;animation:s .8s linear infinite;}' +
+              '@keyframes s{to{transform:rotate(360deg)}}</style></head>' +
+              '<body><div class="box"><div class="spin"></div><div style="font-weight:800;font-size:15px;">' +
+              (title || 'იხსნება ბანკის განვადება...') +
+              '</div><div style="font-size:12px;color:#64748b;margin-top:6px;">გთხოვთ დაელოდოთ რამდენიმე წამი</div></div></body></html>'
+            );
+            tab.document.close();
+          }
+          return tab;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function askInstallmentPhone(prod, bankLabel, tabConfig = null) {
+        return new Promise((resolve) => {
+          const modalEl = document.getElementById('installment-phone-gate-modal');
+          const inputEl = document.getElementById('inst-phone-gate-input');
+          const errEl = document.getElementById('inst-phone-gate-error');
+          const submitBtn = document.getElementById('inst-phone-gate-submit-btn');
+          const closeBtn = document.getElementById('close-inst-phone-gate-btn');
+          const bankEl = document.getElementById('inst-phone-gate-bank');
+          const prodEl = document.getElementById('inst-phone-gate-prod');
+          const priceEl = document.getElementById('inst-phone-gate-price');
+          if (!modalEl || !inputEl || !submitBtn) {
+            const tab = tabConfig ? openBankLoadingTab(tabConfig.title, tabConfig.color) : null;
+            resolve({ phone: '', bankTab: tab });
+            return;
+          }
+          if (bankEl) bankEl.textContent = `${bankLabel} • შეიყვანეთ ნომერი და გადადით განვადებაზე`;
+          if (prodEl) prodEl.textContent = prod?.name || 'პროდუქტი';
+          if (priceEl) priceEl.textContent = `${Math.max(1, Number(prod?.newPrice) || 1)} ₾`;
+          if (errEl) errEl.classList.add('hidden');
+          try {
+            const savedPh = localStorage.getItem('vv_customer_phone') || '';
+            inputEl.value = savedPh;
+          } catch (e) { }
+
+          let settled = false;
+          const finish = (val) => {
+            if (settled) return;
+            settled = true;
+            modalEl.classList.add('hidden');
+            submitBtn.removeEventListener('click', onSubmit);
+            if (closeBtn) closeBtn.removeEventListener('click', onCancel);
+            modalEl.removeEventListener('click', onBackdrop);
+            inputEl.removeEventListener('keydown', onKey);
+            resolve(val);
+          };
+          const onSubmit = () => {
+            const raw = String(inputEl.value || '').trim();
+            if (raw.replace(/\D/g, '').length < 9) {
+              if (errEl) errEl.classList.remove('hidden');
+              inputEl.focus();
+              return;
+            }
+            try { localStorage.setItem('vv_customer_phone', raw); } catch (e) { }
+            const tab = tabConfig ? openBankLoadingTab(tabConfig.title, tabConfig.color) : null;
+            finish({ phone: raw, bankTab: tab });
+          };
+          const onCancel = () => finish(null);
+          const onBackdrop = (ev) => { if (ev.target === modalEl) finish(null); };
+          const onKey = (ev) => {
+            if (errEl) errEl.classList.add('hidden');
+            if (ev.key === 'Enter') { ev.preventDefault(); onSubmit(); }
+          };
+
+          submitBtn.addEventListener('click', onSubmit);
+          if (closeBtn) closeBtn.addEventListener('click', onCancel);
+          modalEl.addEventListener('click', onBackdrop);
+          inputEl.addEventListener('keydown', onKey);
+          modalEl.classList.remove('hidden');
+          setTimeout(() => inputEl.focus(), 60);
+        });
+      }
+
       async function launchCredoCheckoutForProduct(prod, statusEl) {
         if (!prod) return false;
+        const gateRes = await askInstallmentPhone(prod, 'კრედო ბანკი', {
+          title: 'იხსნება კრედო ბანკის განვადება...',
+          color: '#E11D48',
+        });
+        if (!gateRes) return false;
+        const { phone: customerPhone, bankTab } = gateRes;
         if (typeof fbq === 'function') {
           fbq('track', 'InitiateCheckout', {
             value: Number(prod.newPrice ?? prod.price ?? 0) || 0,
@@ -21225,7 +21741,15 @@
         }
         const bankCfg = typeof getBankConfig === 'function' ? getBankConfig() : {};
         if (bankCfg.credoUrl && String(bankCfg.credoUrl).trim().startsWith('http')) {
-          window.location.href = String(bankCfg.credoUrl).trim();
+          const targetUrl = String(bankCfg.credoUrl).trim();
+          closeQuickOrderModal();
+          if (bankTab && !bankTab.closed) {
+            try { bankTab.opener = null; } catch (e) { }
+            bankTab.location.href = targetUrl;
+          } else {
+            const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) window.location.href = targetUrl;
+          }
           return true;
         }
         const merchantId = bankCfg.credoClientId || '125694';
@@ -21244,6 +21768,7 @@
               productName: prod.name,
               productId: prod.id,
               amount: rawPrice,
+              customerPhone,
               originUrl: window.location.origin,
             }),
           });
@@ -21251,13 +21776,21 @@
           if (statusEl) statusEl.textContent = origText;
           if (credoJson && credoJson.ok && credoJson.redirectUrl) {
             closeQuickOrderModal();
-            window.location.href = credoJson.redirectUrl;
+            if (bankTab && !bankTab.closed) {
+              try { bankTab.opener = null; } catch (e) { }
+              bankTab.location.href = credoJson.redirectUrl;
+            } else {
+              const opened = window.open(credoJson.redirectUrl, '_blank', 'noopener,noreferrer');
+              if (!opened) window.location.href = credoJson.redirectUrl;
+            }
             return true;
           } else {
+            if (bankTab && !bankTab.closed) try { bankTab.close(); } catch (e) { }
             alert((credoJson && credoJson.error) || 'კრედო ბანკთან დაკავშირება ვერ მოხერხდა.');
             return true;
           }
         } catch (err) {
+          if (bankTab && !bankTab.closed) try { bankTab.close(); } catch (e) { }
           if (statusEl) statusEl.textContent = origText;
           alert('კრედო ბანკის გვერდთან კავშირის შეცდომა.');
           return true;
@@ -21266,31 +21799,17 @@
       window.launchCredoCheckoutForProduct = launchCredoCheckoutForProduct;
 
       function openTbcBankTab(title) {
-        try {
-          const tab = window.open('', '_blank');
-          if (tab && tab.document) {
-            tab.document.open();
-            tab.document.write(
-              '<!DOCTYPE html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-              '<title>' + (title || 'თიბისი ბანკი') + '</title>' +
-              '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px;}' +
-              '.box{max-width:340px;padding:28px 24px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);border:1px solid #e2e8f0;}' +
-              '.spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#00A3E0;border-radius:50%;margin:0 auto 14px;animation:s .8s linear infinite;}' +
-              '@keyframes s{to{transform:rotate(360deg)}}</style></head>' +
-              '<body><div class="box"><div class="spin"></div><div style="font-weight:800;font-size:15px;">' +
-              (title || 'იხსნება თიბისი ბანკის განვადება...') +
-              '</div><div style="font-size:12px;color:#64748b;margin-top:6px;">გთხოვთ დაელოდოთ რამდენიმე წამი</div></div></body></html>'
-            );
-            tab.document.close();
-          }
-          return tab;
-        } catch (e) {
-          return null;
-        }
+        return openBankLoadingTab(title, '#00A3E0');
       }
 
       async function launchTbcInstallmentForProduct(prod, statusEl) {
         if (!prod) return false;
+        const gateRes = await askInstallmentPhone(prod, 'თიბისი ბანკი', {
+          title: 'იხსნება თიბისი ბანკის განვადება...',
+          color: '#00A3E0',
+        });
+        if (!gateRes) return false;
+        const { phone: customerPhone, bankTab } = gateRes;
         if (typeof fbq === 'function') {
           fbq('track', 'InitiateCheckout', {
             value: Number(prod.newPrice ?? prod.price ?? 0) || 0,
@@ -21298,8 +21817,22 @@
           });
         }
         const origText = statusEl ? statusEl.textContent : '';
-        const bankTab = openTbcBankTab('იხსნება თიბისი ბანკის განვადება...');
         try {
+          fetch('/api/bog-pay', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'record_sale_event',
+              orderId: 'tbc_' + Date.now(),
+              bank: 'tbc',
+              mode: 'installment',
+              status: 'started',
+              productName: prod.name,
+              productId: prod.id,
+              amount: Math.max(1, Number(prod.newPrice) || 1),
+              customerPhone,
+            }),
+          }).catch(() => { });
           if (statusEl) statusEl.textContent = '🟦 იხსნება თიბისის განვადება...';
           const tbcRes = await fetch('/api/tbc-pay', {
             method: 'POST',
@@ -21307,6 +21840,7 @@
             body: JSON.stringify({
               productName: prod.name,
               productId: prod.id,
+              customerPhone,
               amount: Math.max(0.01, Number(prod.newPrice) || 0),
               products: [
                 {

@@ -130,6 +130,46 @@ async function saveSalesToGithub(salesList, existingSha = "") {
   );
 }
 
+function buildSaleHistoryEvent(status, info = {}) {
+  const st = String(status || "started").toLowerCase().trim();
+  const isCredo = info.bank === "credo";
+  const bankLabel = isCredo ? "კრედო ბანკი" : "საქართველოს ბანკი";
+  let label = "⏳ განაცხადი გაიხსნა ბანკში";
+  let actor = info.actor || info.customerName || (info.customerPhone ? `მყიდველი (${info.customerPhone})` : "მყიდველი");
+  let detail = info.detail || "";
+
+  if (st === "approved") {
+    label = "✅ განვადება დამტკიცდა";
+    actor = info.actor || bankLabel;
+    if (!detail && info.months) detail = `${info.months} თვე • ${Number(info.amount) || 0} ₾`;
+  } else if (st === "rejected") {
+    label = "❌ ბანკის უარი / არ დამტკიცდა";
+    actor = info.actor || bankLabel;
+    if (!detail) detail = info.rejectReason || "ბანკმა განაცხადი არ დაამტკიცა";
+  } else if (st === "dilo_dispatched") {
+    label = "🚚 Dilo.ge-ზე გაფორმდა ამანათი";
+    actor = info.actor || "ადმინი";
+  } else if (st === "note_updated") {
+    label = "📝 შენიშვნა დაემატა";
+    actor = info.actor || "ადმინი";
+  } else {
+    if (!detail) {
+      const parts = [bankLabel];
+      if (info.months) parts.push(`${info.months} თვე`);
+      if (info.amount) parts.push(`${Number(info.amount) || 0} ₾`);
+      detail = parts.join(" • ");
+    }
+  }
+
+  return {
+    at: new Date().toISOString(),
+    status: st,
+    label,
+    actor,
+    detail,
+  };
+}
+
 export async function recordOrUpdateSaleEvent(saleObj) {
   const loaded = await loadSalesFromGithub();
   const list = Array.isArray(loaded.sales) ? loaded.sales : [];
@@ -142,6 +182,18 @@ export async function recordOrUpdateSaleEvent(saleObj) {
     if (existing.status === "approved" && incomingStatus === "started") {
       return list;
     }
+    if (!Array.isArray(existing.history)) {
+      existing.history = [
+        {
+          at: existing.createdAt || new Date().toISOString(),
+          status: "started",
+          label: "⏳ განაცხადი გაიხსნა ბანკში",
+          actor: existing.customerName || (existing.customerPhone ? `მყიდველი (${existing.customerPhone})` : "მყიდველი"),
+          detail: `${existing.bank === "credo" ? "კრედო ბანკი" : "საქართველოს ბანკი"} • ${Number(existing.amount) || 0} ₾`,
+        },
+      ];
+    }
+    const prevStatus = existing.status;
     existing.status = incomingStatus;
     existing.updatedAt = new Date().toISOString();
     existing.unread = true;
@@ -149,9 +201,31 @@ export async function recordOrUpdateSaleEvent(saleObj) {
     if (saleObj.customerPhone) existing.customerPhone = saleObj.customerPhone;
     if (saleObj.customerName) existing.customerName = saleObj.customerName;
     if (saleObj.rejectReason) existing.rejectReason = saleObj.rejectReason;
+    if (saleObj.recipientAddress) existing.recipientAddress = saleObj.recipientAddress;
+    if (prevStatus !== incomingStatus || saleObj.rejectReason) {
+      existing.history.push(
+        buildSaleHistoryEvent(incomingStatus, {
+          bank: existing.bank,
+          amount: existing.amount,
+          months: existing.months,
+          customerName: existing.customerName,
+          customerPhone: existing.customerPhone,
+          rejectReason: existing.rejectReason,
+        })
+      );
+    }
     await saveSalesToGithub(list, loaded.sha);
     return list;
   }
+
+  const initialEvent = buildSaleHistoryEvent(incomingStatus, {
+    bank: saleObj.bank || "bog",
+    amount: saleObj.amount,
+    months: saleObj.months,
+    customerName: saleObj.customerName,
+    customerPhone: saleObj.customerPhone,
+    rejectReason: saleObj.rejectReason,
+  });
 
   const newEntry = {
     id: saleObj.id || "sale_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -170,6 +244,7 @@ export async function recordOrUpdateSaleEvent(saleObj) {
     customerName: saleObj.customerName || "",
     recipientAddress: saleObj.recipientAddress || "",
     notes: saleObj.notes || "",
+    history: [initialEvent],
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     unread: true,
@@ -516,7 +591,29 @@ export default async function handler(req, res) {
       const loaded = await loadSalesFromGithub();
       const updated = (loaded.sales || []).map((s) => {
         if (s.id === targetId || s.orderId === targetId) {
-          return { ...s, diloTrackingCode: code, updatedAt: new Date().toISOString() };
+          const hist = Array.isArray(s.history) ? [...s.history] : [];
+          if (code) {
+            hist.push(buildSaleHistoryEvent("dilo_dispatched", { detail: `თრექინგი: ${code}` }));
+          }
+          return { ...s, diloTrackingCode: code, history: hist, updatedAt: new Date().toISOString() };
+        }
+        return s;
+      });
+      await saveSalesToGithub(updated, loaded.sha);
+      return res.status(200).json({ ok: true, sales: updated });
+    }
+
+    if (body.action === "update_sale_note") {
+      const targetId = String(body.saleId || "").trim();
+      const notes = String(body.notes || "").trim();
+      const loaded = await loadSalesFromGithub();
+      const updated = (loaded.sales || []).map((s) => {
+        if (s.id === targetId || s.orderId === targetId) {
+          const hist = Array.isArray(s.history) ? [...s.history] : [];
+          if (notes) {
+            hist.push(buildSaleHistoryEvent("note_updated", { detail: notes }));
+          }
+          return { ...s, notes, history: hist, updatedAt: new Date().toISOString() };
         }
         return s;
       });
