@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-05T18:39:04.006Z",
+  "updatedAt": "2026-12-05T18:39:14.134Z",
   "sales": [
+    {
+      "id": "sale_1796495954134_y004",
+      "orderId": "iyidebaa_tbc_1796495953274_9vdo",
+      "sessionId": "0c97119d-f862-4ef9-948b-8b02e7fb8c4d",
+      "bank": "tbc",
+      "mode": "installment",
+      "status": "started",
+      "rejectReason": "",
+      "productName": "MKF-02",
+      "productId": "prod-1794065968994",
+      "amount": 135,
+      "months": 0,
+      "monthly": "",
+      "customerPhone": "",
+      "customerName": "",
+      "recipientAddress": "",
+      "notes": "",
+      "createdAt": "2026-12-05T18:39:14.134Z",
+      "updatedAt": "2026-12-05T18:39:14.134Z",
+      "unread": true
+    },
     {
       "id": "sale_1795981980843_1ad5",
       "orderId": "iyidebaa_1795981050513",
