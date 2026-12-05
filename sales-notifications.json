@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T19:53:00.843Z",
+  "updatedAt": "2026-12-05T18:27:52.081Z",
   "sales": [
     {
       "id": "sale_1795981980843_1ad5",
@@ -20,7 +20,7 @@
       "notes": "",
       "createdAt": "2026-11-29T19:53:00.843Z",
       "updatedAt": "2026-11-29T19:53:00.843Z",
-      "unread": true
+      "unread": false
     },
     {
       "id": "sale_1795981122947_rl4o",
@@ -41,7 +41,7 @@
       "notes": "",
       "createdAt": "2026-11-29T19:38:42.947Z",
       "updatedAt": "2026-11-29T19:38:42.947Z",
-      "unread": true
+      "unread": false
     },
     {
       "id": "sale_1795976129580_ui7s",
@@ -62,7 +62,7 @@
       "notes": "",
       "createdAt": "2026-11-29T18:15:29.580Z",
       "updatedAt": "2026-11-29T18:15:29.580Z",
-      "unread": true
+      "unread": false
     },
     {
       "id": "sale_1795975794053_4m5y",
@@ -83,7 +83,7 @@
       "notes": "",
       "createdAt": "2026-11-29T18:09:54.053Z",
       "updatedAt": "2026-11-29T18:09:54.053Z",
-      "unread": true
+      "unread": false
     },
     {
       "id": "sale_1795975778266_mvy8",
@@ -104,7 +104,7 @@
       "notes": "",
       "createdAt": "2026-11-29T18:09:38.266Z",
       "updatedAt": "2026-11-29T18:09:38.266Z",
-      "unread": true
+      "unread": false
     },
     {
       "id": "sale_1795968305493_rt2j",
