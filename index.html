@@ -6743,16 +6743,27 @@
           <span id="inst-phone-gate-prod" class="text-xs sm:text-sm font-black text-zinc-900 line-clamp-1">პროდუქტი</span>
           <span id="inst-phone-gate-price" class="text-sm sm:text-base font-black text-emerald-700 font-mono-num shrink-0">0 ₾</span>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-5">
+            <label for="inst-phone-gate-name" class="block text-xs font-extrabold text-zinc-700 mb-1.5">
+              👤 სახელი
+            </label>
+            <input type="text" id="inst-phone-gate-name" placeholder="მაგ: გიორგი" autocomplete="given-name"
+              class="w-full text-sm sm:text-base font-bold text-zinc-950 bg-white px-3 py-2.5 rounded-xl border-2 border-zinc-300 focus:outline-none focus:border-amber-500" />
+          </div>
+          <div class="sm:col-span-7">
+            <label for="inst-phone-gate-input" class="block text-xs font-extrabold text-zinc-700 mb-1.5">
+              📱 ტელეფონის ნომერი <span class="text-rose-600">*</span>
+            </label>
+            <input type="tel" id="inst-phone-gate-input" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
+              class="w-full text-sm sm:text-base font-black text-zinc-950 bg-white px-3.5 py-2.5 rounded-xl border-2 border-zinc-300 focus:outline-none focus:border-amber-500 font-mono-num" />
+          </div>
+        </div>
         <div>
-          <label for="inst-phone-gate-input" class="block text-xs font-extrabold text-zinc-700 mb-1.5">
-            📱 თქვენი ტელეფონის ნომერი <span class="text-rose-600">*</span>
-          </label>
-          <input type="tel" id="inst-phone-gate-input" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
-            class="w-full text-base font-black text-zinc-950 bg-white px-3.5 py-2.5 rounded-xl border-2 border-zinc-300 focus:outline-none focus:border-amber-500 font-mono-num" />
           <div id="inst-phone-gate-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">
             გთხოვთ შეიყვანოთ სწორი ტელეფონის ნომერი (მინიმუმ 9 ციფრი)
           </div>
-          <div class="text-[11px] text-zinc-500 mt-1.5">
+          <div class="text-[11px] text-zinc-500 mt-1">
             დამტკიცების შემდეგ კურიერი ამ ნომერზე დაგიკავშირდებათ.
           </div>
         </div>
@@ -7670,13 +7681,24 @@
           </span>
         </div>
 
-        <!-- Customer Phone Input for Delivery & Approval Notification -->
+        <!-- Customer Name & Phone Input for Delivery & Approval Notification -->
         <div id="bog-inst-phone-box" class="rounded-xl border-2 border-zinc-300 px-4 py-2.5 bg-stone-50/70 transition">
-          <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-700 mb-1">
-            📱 თქვენი ტელეფონის ნომერი <span class="text-rose-600 font-black">*</span> (დამტკიცების შემდეგ დასაკავშირებლად):
-          </label>
-          <input type="tel" id="bog-inst-customer-phone" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
-            class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num" />
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label for="bog-inst-customer-name" class="block text-[11px] sm:text-xs font-bold text-zinc-700 mb-1">
+                👤 სახელი:
+              </label>
+              <input type="text" id="bog-inst-customer-name" placeholder="მაგ: გიორგი" autocomplete="given-name"
+                class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00]" />
+            </div>
+            <div class="sm:col-span-7">
+              <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-700 mb-1">
+                📱 ტელეფონის ნომერი <span class="text-rose-600 font-black">*</span>:
+              </label>
+              <input type="tel" id="bog-inst-customer-phone" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
+                class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num" />
+            </div>
+          </div>
           <div id="bog-inst-phone-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">
             გთხოვთ შეიყვანოთ თქვენი ტელეფონის ნომერი (მინიმუმ 9 ციფრი)
           </div>
@@ -18573,9 +18595,12 @@
         updateBogInstModalUi(3);
 
         const phoneEl = document.getElementById('bog-inst-customer-phone');
+        const nameEl = document.getElementById('bog-inst-customer-name');
         try {
           const savedPh = localStorage.getItem('vv_customer_phone') || '';
+          const savedName = localStorage.getItem('vv_customer_name') || '';
           if (phoneEl && !phoneEl.value && savedPh) phoneEl.value = savedPh;
+          if (nameEl && !nameEl.value && savedName) nameEl.value = savedName;
         } catch (e) { }
         const modalEl = document.getElementById('bog-installment-calc-modal');
         if (modalEl) modalEl.classList.remove('hidden');
@@ -21573,6 +21598,7 @@
         });
       }
       const bogInstPhoneInputEl = document.getElementById('bog-inst-customer-phone');
+      const bogInstNameInputEl = document.getElementById('bog-inst-customer-name');
       const bogInstPhoneErrEl = document.getElementById('bog-inst-phone-error');
       const bogInstPhoneBoxEl = document.getElementById('bog-inst-phone-box');
       if (bogInstPhoneInputEl) {
@@ -21586,6 +21612,7 @@
         bogInstContinueBtn.addEventListener('click', async () => {
           if (!activeBogInstProduct) return;
           const rawPhone = (bogInstPhoneInputEl?.value || '').trim();
+          const rawName = (bogInstNameInputEl?.value || '').trim();
           if (rawPhone.replace(/\D/g, '').length < 9) {
             if (bogInstPhoneErrEl) bogInstPhoneErrEl.classList.remove('hidden');
             if (bogInstPhoneBoxEl) bogInstPhoneBoxEl.classList.add('border-rose-500', 'bg-rose-50/40');
@@ -21594,6 +21621,7 @@
           }
           try {
             localStorage.setItem('vv_customer_phone', rawPhone);
+            if (rawName) localStorage.setItem('vv_customer_name', rawName);
           } catch (e) { }
           const lblEl = document.getElementById('bog-inst-continue-label');
           const origText = lblEl ? lblEl.textContent : 'გაგრძელება';
@@ -21620,6 +21648,7 @@
                 productId: activeBogInstProduct.id,
                 amount: rawPrice,
                 customerPhone: rawPhone,
+                customerName: rawName,
                 originUrl: window.location.origin,
               }),
             });
@@ -21667,6 +21696,7 @@
         return new Promise((resolve) => {
           const modalEl = document.getElementById('installment-phone-gate-modal');
           const inputEl = document.getElementById('inst-phone-gate-input');
+          const nameInputEl = document.getElementById('inst-phone-gate-name');
           const errEl = document.getElementById('inst-phone-gate-error');
           const submitBtn = document.getElementById('inst-phone-gate-submit-btn');
           const closeBtn = document.getElementById('close-inst-phone-gate-btn');
@@ -21675,7 +21705,7 @@
           const priceEl = document.getElementById('inst-phone-gate-price');
           if (!modalEl || !inputEl || !submitBtn) {
             const tab = tabConfig ? openBankLoadingTab(tabConfig.title, tabConfig.color) : null;
-            resolve({ phone: '', bankTab: tab });
+            resolve({ phone: '', name: '', bankTab: tab });
             return;
           }
           if (bankEl) bankEl.textContent = `${bankLabel} • შეიყვანეთ ნომერი და გადადით განვადებაზე`;
@@ -21684,7 +21714,9 @@
           if (errEl) errEl.classList.add('hidden');
           try {
             const savedPh = localStorage.getItem('vv_customer_phone') || '';
+            const savedName = localStorage.getItem('vv_customer_name') || '';
             inputEl.value = savedPh;
+            if (nameInputEl) nameInputEl.value = savedName;
           } catch (e) { }
 
           let settled = false;
@@ -21696,18 +21728,23 @@
             if (closeBtn) closeBtn.removeEventListener('click', onCancel);
             modalEl.removeEventListener('click', onBackdrop);
             inputEl.removeEventListener('keydown', onKey);
+            if (nameInputEl) nameInputEl.removeEventListener('keydown', onKey);
             resolve(val);
           };
           const onSubmit = () => {
             const raw = String(inputEl.value || '').trim();
+            const rawName = String(nameInputEl ? nameInputEl.value : '').trim();
             if (raw.replace(/\D/g, '').length < 9) {
               if (errEl) errEl.classList.remove('hidden');
               inputEl.focus();
               return;
             }
-            try { localStorage.setItem('vv_customer_phone', raw); } catch (e) { }
+            try {
+              localStorage.setItem('vv_customer_phone', raw);
+              if (rawName) localStorage.setItem('vv_customer_name', rawName);
+            } catch (e) { }
             const tab = tabConfig ? openBankLoadingTab(tabConfig.title, tabConfig.color) : null;
-            finish({ phone: raw, bankTab: tab });
+            finish({ phone: raw, name: rawName, bankTab: tab });
           };
           const onCancel = () => finish(null);
           const onBackdrop = (ev) => { if (ev.target === modalEl) finish(null); };
@@ -21720,8 +21757,9 @@
           if (closeBtn) closeBtn.addEventListener('click', onCancel);
           modalEl.addEventListener('click', onBackdrop);
           inputEl.addEventListener('keydown', onKey);
+          if (nameInputEl) nameInputEl.addEventListener('keydown', onKey);
           modalEl.classList.remove('hidden');
-          setTimeout(() => inputEl.focus(), 60);
+          setTimeout(() => (nameInputEl && !nameInputEl.value ? nameInputEl : inputEl).focus(), 60);
         });
       }
 
@@ -21732,7 +21770,7 @@
           color: '#E11D48',
         });
         if (!gateRes) return false;
-        const { phone: customerPhone, bankTab } = gateRes;
+        const { phone: customerPhone, name: customerName, bankTab } = gateRes;
         if (typeof fbq === 'function') {
           fbq('track', 'InitiateCheckout', {
             value: Number(prod.newPrice ?? prod.price ?? 0) || 0,
@@ -21769,6 +21807,7 @@
               productId: prod.id,
               amount: rawPrice,
               customerPhone,
+              customerName,
               originUrl: window.location.origin,
             }),
           });
@@ -21809,7 +21848,7 @@
           color: '#00A3E0',
         });
         if (!gateRes) return false;
-        const { phone: customerPhone, bankTab } = gateRes;
+        const { phone: customerPhone, name: customerName, bankTab } = gateRes;
         if (typeof fbq === 'function') {
           fbq('track', 'InitiateCheckout', {
             value: Number(prod.newPrice ?? prod.price ?? 0) || 0,
@@ -21831,6 +21870,7 @@
               productId: prod.id,
               amount: Math.max(1, Number(prod.newPrice) || 1),
               customerPhone,
+              customerName,
             }),
           }).catch(() => { });
           if (statusEl) statusEl.textContent = '🟦 იხსნება თიბისის განვადება...';
@@ -21841,6 +21881,7 @@
               productName: prod.name,
               productId: prod.id,
               customerPhone,
+              customerName,
               amount: Math.max(0.01, Number(prod.newPrice) || 0),
               products: [
                 {

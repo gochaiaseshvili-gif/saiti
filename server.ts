@@ -2546,6 +2546,7 @@ async function startServer() {
       const amountGel = Math.max(1, Number(body.amount) || 1);
       const originUrl = String(body.originUrl || 'https://iyidebaa.ge').replace(/\/+$/, '');
       const customerPhone = String(body.customerPhone || '').trim();
+      const customerName = String(body.customerName || '').trim();
 
       if (bank === 'credo') {
         const merchantId = String(process.env.CREDO_MERCHANT_ID || body.merchantId || body.clientId || '').trim();
@@ -2601,6 +2602,7 @@ async function startServer() {
           amount: amountGel,
           months: 12,
           customerPhone,
+          customerName,
         });
 
         res.json({
@@ -2737,6 +2739,7 @@ async function startServer() {
           amount: amountGel,
           months: chosenMonths,
           customerPhone,
+          customerName,
         });
       }
 

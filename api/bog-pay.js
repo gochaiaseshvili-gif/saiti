@@ -923,6 +923,7 @@ export default async function handler(req, res) {
     const amountGel = Math.max(1, Number(body.amount) || 1);
     const originUrl = String(body.originUrl || "https://iyidebaa.ge").replace(/\/+$/, "");
     const customerPhone = String(body.customerPhone || "").trim();
+    const customerName = String(body.customerName || "").trim();
 
     // =========================================================================
     // 1. CREDO BANK ONLINE INSTALLMENT (ganvadeba.credo.ge)
@@ -984,6 +985,7 @@ export default async function handler(req, res) {
         amount: amountGel,
         months: 12,
         customerPhone,
+        customerName,
       });
 
       return res.status(200).json({
@@ -1129,6 +1131,7 @@ export default async function handler(req, res) {
         amount: amountGel,
         months: chosenMonths,
         customerPhone,
+        customerName,
       });
     }
 
