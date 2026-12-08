@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:15:12.942Z",
+  "updatedAt": "2026-12-08T20:15:15.973Z",
   "sales": [
     {
       "id": "sale_1796498311099_c49m",
@@ -360,27 +360,6 @@
       "notes": "",
       "createdAt": "2026-11-19T12:29:35.585Z",
       "updatedAt": "2026-11-19T12:29:35.586Z",
-      "unread": false
-    },
-    {
-      "id": "sale_1795091084749_fik8",
-      "orderId": "iyidebaa_tbc_1795091083825_zgdo",
-      "sessionId": "1ee46bfd-4054-444a-b698-dcd34678539e",
-      "bank": "tbc",
-      "mode": "installment",
-      "status": "started",
-      "rejectReason": "",
-      "productName": "ახალი პროდუქტი",
-      "productId": "prod-1794065587032",
-      "amount": 170,
-      "months": 0,
-      "monthly": "",
-      "customerPhone": "",
-      "customerName": "",
-      "recipientAddress": "",
-      "notes": "",
-      "createdAt": "2026-11-19T12:24:44.749Z",
-      "updatedAt": "2026-11-19T12:24:44.749Z",
       "unread": false
     },
     {
