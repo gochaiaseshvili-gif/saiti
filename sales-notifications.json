@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:15:10.673Z",
+  "updatedAt": "2026-12-08T20:15:12.942Z",
   "sales": [
     {
       "id": "sale_1796498311099_c49m",
@@ -423,27 +423,6 @@
       "notes": "",
       "createdAt": "2026-11-19T12:03:51.896Z",
       "updatedAt": "2026-11-19T12:03:51.896Z",
-      "unread": false
-    },
-    {
-      "id": "sale_1795089553684_hims",
-      "orderId": "iyidebaa_tbc_1795089552785_pit0",
-      "sessionId": "ba8b5ba0-5967-4feb-8400-abae676ee61d",
-      "bank": "tbc",
-      "mode": "installment",
-      "status": "started",
-      "rejectReason": "",
-      "productName": "კარაოკე დინამიკი 2 მიკროფონით",
-      "productId": "streetbeat-500w",
-      "amount": 650,
-      "months": 0,
-      "monthly": "",
-      "customerPhone": "",
-      "customerName": "",
-      "recipientAddress": "",
-      "notes": "",
-      "createdAt": "2026-11-19T11:59:13.684Z",
-      "updatedAt": "2026-11-19T11:59:13.684Z",
       "unread": false
     },
     {
