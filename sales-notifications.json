@@ -1,27 +1,6 @@
 {
-  "updatedAt": "2026-12-08T20:17:03.210Z",
+  "updatedAt": "2026-12-08T20:17:07.800Z",
   "sales": [
-    {
-      "id": "sale_1795981980843_1ad5",
-      "orderId": "iyidebaa_1795981050513",
-      "sessionId": "",
-      "bank": "bog",
-      "mode": "card",
-      "status": "rejected",
-      "rejectReason": "expiration",
-      "productName": "NDR-15",
-      "productId": "prod-1794065879123",
-      "amount": 550,
-      "months": 0,
-      "monthly": "",
-      "customerPhone": "",
-      "customerName": "",
-      "recipientAddress": "",
-      "notes": "",
-      "createdAt": "2026-11-29T19:53:00.843Z",
-      "updatedAt": "2026-11-29T19:53:00.843Z",
-      "unread": false
-    },
     {
       "id": "sale_1795968305493_rt2j",
       "orderId": "iyidebaa_1795968304613",
