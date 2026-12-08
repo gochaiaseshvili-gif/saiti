@@ -1,36 +1,6 @@
 {
-  "updatedAt": "2026-12-08T20:16:49.669Z",
+  "updatedAt": "2026-12-08T20:16:53.503Z",
   "sales": [
-    {
-      "id": "sale_1796498280727_nbip",
-      "orderId": "iyidebaa_1796497265590",
-      "sessionId": "",
-      "bank": "bog",
-      "mode": "card",
-      "status": "rejected",
-      "rejectReason": "expiration",
-      "productName": "MKF-02",
-      "productId": "prod-1794065968994",
-      "amount": 135,
-      "months": 0,
-      "monthly": "",
-      "customerPhone": "",
-      "customerName": "",
-      "recipientAddress": "",
-      "notes": "",
-      "history": [
-        {
-          "at": "2026-12-05T19:18:00.727Z",
-          "status": "rejected",
-          "label": "❌ ბანკის უარი / არ დამტკიცდა",
-          "actor": "საქართველოს ბანკი",
-          "detail": "expiration"
-        }
-      ],
-      "createdAt": "2026-12-05T19:18:00.727Z",
-      "updatedAt": "2026-12-05T19:18:00.727Z",
-      "unread": false
-    },
     {
       "id": "sale_1796497500810_nhw6",
       "orderId": "iyidebaa_1796496576619",
