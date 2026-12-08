@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:17:39.380Z",
+  "updatedAt": "2026-12-08T20:17:50.168Z",
   "sales": [
     {
       "id": "sale_1795968305493_rt2j",
@@ -20,26 +20,6 @@
       "notes": "",
       "createdAt": "2026-11-29T16:05:05.493Z",
       "updatedAt": "2026-11-29T16:06:55.691Z",
-      "unread": false
-    },
-    {
-      "id": "sale_1794865800765_pi1t",
-      "orderId": "order_1794865799610",
-      "bank": "dilo",
-      "mode": "cod",
-      "status": "approved",
-      "rejectReason": "",
-      "productName": "NDR-15",
-      "productId": "prod-1794065879123",
-      "amount": 550,
-      "months": 0,
-      "monthly": "",
-      "customerPhone": "574579696",
-      "customerName": "ვალერი",
-      "recipientAddress": "დაზუსტდება ზარით",
-      "notes": "",
-      "createdAt": "2026-11-16T21:50:00.765Z",
-      "updatedAt": "2026-11-16T21:50:00.765Z",
       "unread": false
     }
   ]
