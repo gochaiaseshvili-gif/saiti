@@ -1,27 +1,6 @@
 {
-  "updatedAt": "2026-12-08T20:17:00.069Z",
+  "updatedAt": "2026-12-08T20:17:03.210Z",
   "sales": [
-    {
-      "id": "sale_1796496540785_9502",
-      "orderId": "iyidebaa_1796495598697",
-      "sessionId": "",
-      "bank": "bog",
-      "mode": "card",
-      "status": "rejected",
-      "rejectReason": "expiration",
-      "productName": "RX12",
-      "productId": "prod-1794065812913",
-      "amount": 140,
-      "months": 0,
-      "monthly": "",
-      "customerPhone": "",
-      "customerName": "",
-      "recipientAddress": "",
-      "notes": "",
-      "createdAt": "2026-12-05T18:49:00.785Z",
-      "updatedAt": "2026-12-05T18:49:00.785Z",
-      "unread": false
-    },
     {
       "id": "sale_1795981980843_1ad5",
       "orderId": "iyidebaa_1795981050513",
