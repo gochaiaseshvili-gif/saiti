@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:11:57.256Z",
+  "updatedAt": "2026-12-08T20:12:38.785Z",
   "sales": [
     {
       "id": "sale_1796498311099_c49m",
@@ -66,36 +66,6 @@
       ],
       "createdAt": "2026-12-05T19:18:00.727Z",
       "updatedAt": "2026-12-05T19:18:00.727Z",
-      "unread": false
-    },
-    {
-      "id": "sale_1796497804809_w5r4",
-      "orderId": "4455816",
-      "sessionId": "",
-      "bank": "credo",
-      "mode": "installment",
-      "status": "started",
-      "rejectReason": "",
-      "productName": "MKF-02",
-      "productId": "prod-1794065968994",
-      "amount": 135,
-      "months": 12,
-      "monthly": "",
-      "customerPhone": "+995551588579",
-      "customerName": "",
-      "recipientAddress": "",
-      "notes": "",
-      "history": [
-        {
-          "at": "2026-12-05T19:10:04.809Z",
-          "status": "started",
-          "label": "⏳ განაცხადი გაიხსნა ბანკში",
-          "actor": "მყიდველი (+995551588579)",
-          "detail": "კრედო ბანკი • 12 თვე • 135 ₾"
-        }
-      ],
-      "createdAt": "2026-12-05T19:10:04.809Z",
-      "updatedAt": "2026-12-05T19:10:04.809Z",
       "unread": false
     },
     {
