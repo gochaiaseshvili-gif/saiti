@@ -15,6 +15,18 @@
       "destination": "/api/share"
     },
     {
+      "source": "/api/chat/message",
+      "destination": "/api/chat?action=message"
+    },
+    {
+      "source": "/api/chat/read",
+      "destination": "/api/chat?action=read"
+    },
+    {
+      "source": "/api/chat/:sessionId",
+      "destination": "/api/chat?sessionId=:sessionId"
+    },
+    {
       "source": "/p/:id",
       "destination": "/api/share?product=:id"
     },

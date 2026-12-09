@@ -77,7 +77,7 @@ export async function loadJsonFromGithub(fileName, defaultObj) {
   return { data: defaultObj, sha: "" };
 }
 
-async function saveJsonToGithub(fileName, payloadObj, commitMsg, existingSha = "") {
+export async function saveJsonToGithub(fileName, payloadObj, commitMsg, existingSha = "") {
   const token = getGithubCloudToken();
   if (!token) return false;
   try {

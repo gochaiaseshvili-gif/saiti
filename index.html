@@ -1144,6 +1144,16 @@
             <span>მართვის პანელი</span>
           </button>
 
+          <!-- DIRECT OWNER CHAT INBOX BUTTON (💬 კლიენტების შეტყობინებები) -->
+          <button id="open-owner-chat-inbox-btn" type="button"
+            class="owner-only-admin-el min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+            title="კლიენტების მოწერილი შეტყობინებების ნახვა და პასუხის გაცემა">
+            <span>💬</span>
+            <span>შეტყობინებები</span>
+            <span id="owner-chat-unread-badge"
+              class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">0</span>
+          </button>
+
           <!-- DIRECT BANKS & INSTALLMENTS CODES ADMIN BUTTON (🏦 ბანკები & განვადება) -->
           <button id="open-cp-banks-btn" type="button"
             class="owner-only-admin-el min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
@@ -25399,10 +25409,38 @@
           }
           renderAllChatWidgets();
           renderUserAuthUI();
+          const ownerUnreadBadge = document.getElementById('owner-chat-unread-badge');
+          if (ownerUnreadBadge) {
+            const totalSellerUnread = (chatAllConversations || []).reduce(
+              (sum, c) => sum + (Number(c && c.unreadForSeller) || 0),
+              0
+            );
+            ownerUnreadBadge.textContent = String(totalSellerUnread);
+            ownerUnreadBadge.classList.toggle('hidden', totalSellerUnread <= 0);
+          }
         } catch (err) {
           console.warn('Chat fetch warning:', err);
         }
       }
+
+      const openOwnerChatInboxBtn = document.getElementById('open-owner-chat-inbox-btn');
+      if (openOwnerChatInboxBtn) {
+        openOwnerChatInboxBtn.addEventListener('click', () => {
+          chatActiveRole = 'seller';
+          if (typeof renderAllChatWidgets === 'function') renderAllChatWidgets();
+          fetchChatStateFromServer();
+          const sellerBox = document.getElementById('home-seller-chat-box');
+          if (sellerBox) {
+            sellerBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      }
+
+      setInterval(() => {
+        if (!document.hidden && !document.body.classList.contains('customer-view-mode')) {
+          fetchChatStateFromServer();
+        }
+      }, 12000);
 
       function markCurrentChatAsRead() {
         const targetSessionId =
