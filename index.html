@@ -52,8 +52,11 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN for Single-File Portability -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Preload store catalog JSON in parallel with HTML -->
+  <link rel="preload" href="/store-data.json" as="fetch" crossorigin />
+
+  <!-- Pre-compiled static Tailwind CSS (replaces slow runtime cdn.tailwindcss.com) -->
+  <link rel="stylesheet" href="/styles.css?v=1" />
 
   <style>
     :root {
@@ -6764,7 +6767,7 @@
             გთხოვთ შეიყვანოთ სწორი ტელეფონის ნომერი (მინიმუმ 9 ციფრი)
           </div>
           <div class="text-[11px] text-zinc-500 mt-1">
-            დამტკიცების შემდეგ მაღაზია ამ ნომერზე დაგიკავშირდებათ.
+            დამტკიცების შემდეგ კურიერი ამ ნომერზე დაგიკავშირდებათ.
           </div>
         </div>
         <button type="button" id="inst-phone-gate-submit-btn"
@@ -13985,6 +13988,7 @@
                         alt="${product.name}"
                         referrerPolicy="no-referrer"
                         loading="lazy"
+                        decoding="async"
                         class="card-img-el w-full h-full object-contain group-hover:scale-[1.02] fast-transition"
                       />
                       <!-- Direct 1-Click 5-Photos Multi-Upload + Visibility Checkbox + Quick Edit Buttons -->
