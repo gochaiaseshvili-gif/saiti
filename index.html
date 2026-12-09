@@ -445,9 +445,9 @@
       };
     </script>
 
-    <!-- Zone 2 (Compact & Neatly Organized Green Info Banner): ზედა რიგში საათი/ამინდი/პირობები, ქვედა რიგში მენიუს ღილაკები -->
-    <div id="live-info-banner" style="background-color: #065f46; border-color: #047857;"
-      class="w-full lg:w-auto lg:max-w-[1080px] lg:ml-auto min-w-0 rounded-2xl text-white px-3 py-2 shadow-sm border flex flex-col gap-1.5 text-xs transition-colors duration-150">
+    <!-- Zone 2 (Compact & Neatly Organized White Info Banner): ზედა რიგში საათი/პირობები, ქვედა რიგში მენიუს ღილაკები -->
+    <div id="live-info-banner" style="background-color: #ffffff; border-color: #e4e4e7;"
+      class="w-full lg:w-auto lg:max-w-[1080px] lg:ml-auto min-w-0 rounded-2xl text-zinc-900 px-3 py-2 shadow-sm border flex flex-col gap-1.5 text-xs transition-colors duration-150">
       <!-- Row 1: Dynamic Clock, Weather & Custom Text Chips Container (Neatly aligned on one horizontal row) -->
       <div id="live-info-banner-dynamic" class="w-full min-w-0 flex flex-wrap items-center justify-between gap-1.5">
         <!-- Left: Store Trust Badges -->
@@ -518,24 +518,11 @@
       </div>
 
       <!-- Row 2: Pinned Action & Navigation Controls Neatly Aligned in a Single Compact Bar -->
-      <div class="w-full pt-1.5 border-t border-white/15 flex flex-wrap items-center justify-end gap-1.5">
-        <!-- Header Wishlist Quick Access Button with Counter -->
-        <button id="header-wishlist-btn" type="button"
-          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200/90 text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-          title="ჩემი შენახული" aria-label="ჩემი შენახული">
-          <svg class="w-3.5 h-3.5 text-rose-600 fill-current shrink-0" viewBox="0 0 24 24">
-            <path
-              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-          <span id="header-wishlist-label" class="inline">ჩემი შენახული</span>
-          <span id="header-wishlist-badge"
-            class="wishlist-count-badge px-1.5 py-0.5 text-[10px] font-black rounded-full bg-rose-600 text-white leading-none">0</span>
-        </button>
-
+      <div class="w-full pt-1.5 border-t border-zinc-200 flex flex-wrap items-center justify-end gap-1.5">
         <!-- Compact Language Switcher Dropdown -->
         <div class="relative inline-flex items-center">
           <select id="header-lang-select" aria-label="ენის გადართვა"
-            class="appearance-none min-h-[30px] pl-2.5 pr-5 py-1 rounded-xl bg-white/95 hover:bg-white text-zinc-900 border border-white/40 shadow-2xs text-[11px] font-black cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 fast-transition"
+            class="appearance-none min-h-[30px] pl-2.5 pr-5 py-1 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-300 shadow-2xs text-[11px] font-black cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 fast-transition"
             title="ენის გადართვა">
             <option value="ka" selected>🇬🇪 ქართული</option>
             <option value="en">🇬🇧 English</option>
