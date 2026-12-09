@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T18:40:18.981Z",
+  "updatedAt": "2026-12-09T18:40:39.492Z",
   "conversations": {
     "cust_1794286370366_z920of": {
       "sessionId": "cust_1794286370366_z920of",
@@ -11,9 +11,9 @@
       "productId": "prod-1794065968994",
       "productName": "MKF-02",
       "unreadForSeller": 0,
-      "unreadForCustomer": 0,
+      "unreadForCustomer": 1,
       "createdAt": "2026-12-09T18:39:13.932Z",
-      "updatedAt": "2026-12-09T18:39:13.932Z",
+      "updatedAt": "2026-12-09T18:40:39.492Z",
       "messages": [
         {
           "id": "msg_1796841553932_r2jv",
@@ -23,6 +23,15 @@
           "productId": "prod-1794065968994",
           "productName": "MKF-02",
           "createdAt": "2026-12-09T18:39:13.932Z"
+        },
+        {
+          "id": "msg_1796841639492_leil",
+          "sender": "seller",
+          "senderName": "გოჩა (გამყიდველი)",
+          "text": "გამარჯობა,რით  შემიძლია დაგეხმაროთ?",
+          "productId": "",
+          "productName": "",
+          "createdAt": "2026-12-09T18:40:39.492Z"
         }
       ]
     }
