@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T18:41:02.817Z",
+  "updatedAt": "2026-12-09T18:41:50.947Z",
   "conversations": {
     "cust_1794286370366_z920of": {
       "sessionId": "cust_1794286370366_z920of",
@@ -10,10 +10,10 @@
       "customerAvatar": "",
       "productId": "prod-1794065968994",
       "productName": "MKF-02",
-      "unreadForSeller": 0,
+      "unreadForSeller": 1,
       "unreadForCustomer": 0,
       "createdAt": "2026-12-09T18:39:13.932Z",
-      "updatedAt": "2026-12-09T18:40:39.492Z",
+      "updatedAt": "2026-12-09T18:41:50.947Z",
       "messages": [
         {
           "id": "msg_1796841553932_r2jv",
@@ -32,6 +32,15 @@
           "productId": "",
           "productName": "",
           "createdAt": "2026-12-09T18:40:39.492Z"
+        },
+        {
+          "id": "msg_1796841710947_cdl4",
+          "sender": "customer",
+          "senderName": "გიორგი",
+          "text": "ეს  მიკროფონები გაქვთ?  ასეთიც  მინდა  სურათს  განახებთ.",
+          "productId": "prod-1794065968994",
+          "productName": "MKF-02",
+          "createdAt": "2026-12-09T18:41:50.947Z"
         }
       ]
     }
