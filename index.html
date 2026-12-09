@@ -445,11 +445,11 @@
       };
     </script>
 
-    <!-- Zone 2 (Compact & Neatly Organized White Info Banner): ზედა რიგში საათი/პირობები, ქვედა რიგში მენიუს ღილაკები -->
+    <!-- Zone 2 (Compact & Neatly Organized White Info Banner): ყველა ელემენტი ერთ ჰორიზონტალურ ზოლში -->
     <div id="live-info-banner" style="background-color: #ffffff; border-color: #e4e4e7;"
-      class="w-full lg:w-auto lg:max-w-[1080px] lg:ml-auto min-w-0 rounded-2xl text-zinc-900 px-3 py-2 shadow-sm border flex flex-col gap-1.5 text-xs transition-colors duration-150">
-      <!-- Row 1: Dynamic Clock, Weather & Custom Text Chips Container (Neatly aligned on one horizontal row) -->
-      <div id="live-info-banner-dynamic" class="w-full min-w-0 flex flex-wrap items-center justify-between gap-1.5">
+      class="w-full lg:w-auto lg:ml-auto min-w-0 rounded-2xl text-zinc-900 px-3 py-1.5 shadow-sm border flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 text-xs transition-colors duration-150">
+      <!-- Dynamic Trust Badges Container (Single Row) -->
+      <div id="live-info-banner-dynamic" class="min-w-0 flex flex-wrap lg:flex-nowrap items-center gap-1.5">
         <!-- Left: Store Trust Badges -->
         <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-zinc-100">
           <span
@@ -517,8 +517,8 @@
         </div>
       </div>
 
-      <!-- Row 2: Pinned Action & Navigation Controls Neatly Aligned in a Single Compact Bar -->
-      <div class="w-full pt-1.5 border-t border-zinc-200 flex flex-wrap items-center justify-end gap-1.5">
+      <!-- Pinned Action & Navigation Controls on the Same Horizontal Row -->
+      <div class="shrink-0 flex items-center gap-1.5 ml-auto">
         <!-- Compact Language Switcher Dropdown -->
         <div class="relative inline-flex items-center">
           <select id="header-lang-select" aria-label="ენის გადართვა"
@@ -787,6 +787,11 @@
             <h3 id="fb-banner-title" class="font-display text-sm sm:text-base font-extrabold text-white leading-tight">
               ჩვენი ოფიციალური გვერდები
             </h3>
+            <span class="inline-flex items-center gap-1.5 bg-black/25 px-2.5 py-1 rounded-xl border border-white/25 text-xs font-bold text-white whitespace-nowrap shrink-0">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <span>⏰</span>
+              <span id="live-clock" class="font-mono-num font-bold tracking-wider">00:00:00</span>
+            </span>
             <p id="fb-banner-subtitle" class="hidden"></p>
           </div>
 
