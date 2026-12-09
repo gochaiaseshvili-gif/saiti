@@ -519,16 +519,6 @@
 
       <!-- Row 2: Pinned Action & Navigation Controls Neatly Aligned in a Single Compact Bar -->
       <div class="w-full pt-1.5 border-t border-white/15 flex flex-wrap items-center justify-end gap-1.5">
-        <!-- Header Calculator Quick Access Button -->
-        <button id="header-calculator-btn" type="button"
-          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-          title="ფასის გამომთვლელი (კალკულატორი • 2+ ნივთის დაჯამება)" aria-label="ფასის გამომთვლელი კალკულატორი">
-          <span class="text-xs">🧮</span>
-          <span id="header-calculator-label" class="inline">კალკულატორი</span>
-          <span id="header-calc-badge"
-            class="calc-count-badge hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-amber-600 text-white leading-none">0</span>
-        </button>
-
         <!-- Header Wishlist Quick Access Button with Counter -->
         <button id="header-wishlist-btn" type="button"
           class="min-h-[30px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200/90 text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
@@ -923,16 +913,6 @@
             </svg>
             <span>Telegram</span>
           </a>
-
-          <!-- Calculator Quick View Button -->
-          <button id="toolbar-calculator-btn" type="button"
-            class="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex items-center gap-1.5 active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="ფასის გამომთვლელი (კალკულატორი • 2+ ნივთის დაჯამება)" aria-label="ფასის გამომთვლელი კალკულატორი">
-            <span>🧮</span>
-            <span id="toolbar-calculator-label">კალკულატორი</span>
-            <span id="toolbar-calc-badge"
-              class="calc-count-badge hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-amber-600 text-white leading-none">0</span>
-          </button>
 
           <!-- Wishlist Quick View Button -->
           <button id="toolbar-wishlist-btn" type="button"
@@ -2024,10 +2004,10 @@
           </div>
         </div>
 
-        <!-- MOVABLE BLOCK 5: SHOPPING PRICE CALCULATOR (ჩატანილია სულ ქვემოთ) -->
+        <!-- MOVABLE BLOCK 5: SHOPPING PRICE CALCULATOR (disabled) -->
         <div id="shopping-calculator-box" data-home-block="price-calculator"
           data-block-label="🧮 ფასის გამომთვლელი (კალკულატორი)"
-          class="movable-page-block max-w-4xl mx-auto rounded-2xl bg-white border border-amber-300 shadow-md p-2.5 sm:p-3.5 space-y-2.5 relative overflow-hidden transition-all duration-300">
+          class="hidden movable-page-block max-w-4xl mx-auto rounded-2xl bg-white border border-amber-300 shadow-md p-2.5 sm:p-3.5 space-y-2.5 relative overflow-hidden transition-all duration-300">
           <!-- Top Header & Badge -->
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-100">
             <div class="flex items-center gap-2 min-w-0">
@@ -4196,13 +4176,6 @@
               </a>
             </div>
           </div>
-
-          <!-- Add to Calculator from Modal -->
-          <button id="modal-add-to-calc-btn" type="button"
-            class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-2xs active:scale-[0.98] fast-transition cursor-pointer">
-            <span class="text-base">🧮</span>
-            <span>+ ფასის გამომთვლელში (კალკულატორში) დამატება</span>
-          </button>
 
           <!-- Message the Seller Button at the Very Bottom -->
           <button type="button" id="modal-quick-order-btn"
@@ -14244,17 +14217,6 @@
                           <span>${strings.cardShareBtn}</span>
                         </button>
                       </div>
-
-                      <!-- 1-Click Add to Shopping Price Calculator Button -->
-                      <button
-                        type="button"
-                        data-calc-add-id="${rawProduct.id}"
-                        class="w-full min-h-[36px] px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 fast-transition shadow-2xs cursor-pointer"
-                        title="დაამატეთ ფასის გამომთვლელში (კალკულატორში) 2 ან მეტი ნივთის დასაჯამებლად"
-                      >
-                        <span class="text-sm">🧮</span>
-                        <span>+ კალკულატორში დამატება</span>
-                      </button>
 
                       <!-- Dilo Delivery Official Courier Banner at the Very Bottom of Product Card -->
                       <div class="p-2.5 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border border-orange-200/90 flex items-center justify-between gap-2 shadow-2xs">
