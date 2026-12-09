@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-09T18:42:52.709Z",
+  "updatedAt": "2026-12-09T18:43:18.770Z",
   "conversations": {
     "cust_1794286370366_z920of": {
       "sessionId": "cust_1794286370366_z920of",
       "userId": "",
       "customerName": "გიორგი",
-      "customerPhone": "",
+      "customerPhone": "574579696",
       "customerEmail": "",
       "customerAvatar": "",
       "productId": "prod-1794065968994",
       "productName": "MKF-02",
-      "unreadForSeller": 0,
+      "unreadForSeller": 1,
       "unreadForCustomer": 0,
       "createdAt": "2026-12-09T18:39:13.932Z",
-      "updatedAt": "2026-12-09T18:42:46.511Z",
+      "updatedAt": "2026-12-09T18:43:18.770Z",
       "messages": [
         {
           "id": "msg_1796841553932_r2jv",
@@ -61,6 +61,15 @@
           "productId": "",
           "productName": "",
           "createdAt": "2026-12-09T18:42:46.511Z"
+        },
+        {
+          "id": "msg_1796841798770_5tp7",
+          "sender": "customer",
+          "senderName": "გიორგი",
+          "text": "მაშინ შევუკვეთავ.",
+          "productId": "prod-1794065968994",
+          "productName": "MKF-02",
+          "createdAt": "2026-12-09T18:43:18.770Z"
         }
       ]
     }
