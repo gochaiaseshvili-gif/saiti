@@ -532,31 +532,6 @@
             class="wishlist-count-badge px-1.5 py-0.5 text-[10px] font-black rounded-full bg-rose-600 text-white leading-none">0</span>
         </button>
 
-        <!-- Header About Us & Warranty/Policy Buttons -->
-        <button id="header-about-btn" type="button" data-open-info-page="about"
-          onclick="window.openAboutModal && window.openAboutModal()"
-          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-white/95 hover:bg-white text-zinc-950 border border-white/40 text-[11px] font-black inline-flex items-center gap-1 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-          title="ჩვენ შესახებ — მაღაზიის ინფორმაცია, გარანტიები და პოლიტიკა" aria-label="ჩვენ შესახებ">
-          <span class="text-xs">ℹ️</span>
-          <span class="hidden md:inline">ჩვენ შესახებ</span>
-        </button>
-
-        <button id="header-warranty-btn" type="button" data-open-info-page="warranty"
-          onclick="window.openWarrantyModal && window.openWarrantyModal()"
-          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-emerald-500/95 hover:bg-emerald-600 text-white border border-emerald-300/60 text-[11px] font-black inline-flex items-center gap-1 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-          title="ოფიციალური გარანტიები, მიწოდება და კონფიდენციალურობის პოლიტიკა" aria-label="გარანტია და პოლიტიკა">
-          <span class="text-xs">🛡️</span>
-          <span class="hidden lg:inline">გარანტია &amp; პოლიტიკა</span>
-        </button>
-
-        <button id="header-return-policy-btn" type="button" data-open-info-page="returns"
-          onclick="window.openReturnPolicyModal && window.openReturnPolicyModal()"
-          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-amber-500/95 hover:bg-amber-600 text-zinc-950 border border-amber-300 text-[11px] font-black inline-flex items-center gap-1 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-          title="ნივთის უკან დაბრუნებისა და შეცვლის პოლიტიკა (14 დღე)" aria-label="ნივთის უკან დაბრუნების პოლიტიკა">
-          <span class="text-xs">🔄</span>
-          <span class="hidden md:inline">დაბრუნების პოლიტიკა</span>
-        </button>
-
         <!-- Compact Language Switcher Dropdown -->
         <div class="relative inline-flex items-center">
           <select id="header-lang-select" aria-label="ენის გადართვა"
@@ -2417,6 +2392,33 @@
           ყველა ტრანზაქცია და პერსონალური მონაცემი დაცულია საქართველოს კანონმდებლობისა და საბანკო სტანდარტების
           შესაბამისად.
         </div>
+      </div>
+
+      <!-- Bottom About Us, Warranty & Return Policy Buttons (Moved from Header) -->
+      <div class="pt-4 mt-4 border-t border-zinc-200/60 flex flex-wrap items-center justify-center gap-2">
+        <button id="header-about-btn" type="button" data-open-info-page="about"
+          onclick="window.openAboutModal && window.openAboutModal()"
+          class="min-h-[34px] px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 border border-zinc-300 text-xs font-black inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap cursor-pointer"
+          title="ჩვენ შესახებ — მაღაზიის ინფორმაცია, გარანტიები და პოლიტიკა" aria-label="ჩვენ შესახებ">
+          <span>ℹ️</span>
+          <span>ჩვენ შესახებ</span>
+        </button>
+
+        <button id="header-warranty-btn" type="button" data-open-info-page="warranty"
+          onclick="window.openWarrantyModal && window.openWarrantyModal()"
+          class="min-h-[34px] px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white border border-emerald-400 text-xs font-black inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap cursor-pointer"
+          title="ოფიციალური გარანტიები, მიწოდება და კონფიდენციალურობის პოლიტიკა" aria-label="გარანტია და პოლიტიკა">
+          <span>🛡️</span>
+          <span>გარანტია &amp; პოლიტიკა</span>
+        </button>
+
+        <button id="header-return-policy-btn" type="button" data-open-info-page="returns"
+          onclick="window.openReturnPolicyModal && window.openReturnPolicyModal()"
+          class="min-h-[34px] px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 border border-amber-400 text-xs font-black inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap cursor-pointer"
+          title="ნივთის უკან დაბრუნებისა და შეცვლის პოლიტიკა (14 დღე)" aria-label="ნივთის უკან დაბრუნების პოლიტიკა">
+          <span>🔄</span>
+          <span>დაბრუნების პოლიტიკა</span>
+        </button>
       </div>
 
       <!-- Bottom Copyright & Quick Links Bar -->
