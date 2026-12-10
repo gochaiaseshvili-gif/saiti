@@ -24996,14 +24996,24 @@
 
         // Render Seller Customer Threads Bar
         if (chatActiveRole === 'seller' && threadsList) {
-          if (chatAllConversations.length === 0) {
+          const modalProdId = (prefix === 'modal' && activeModalProduct) ? String(activeModalProduct.id) : '';
+          const visibleThreads = modalProdId
+            ? chatAllConversations.filter((conv) =>
+                Array.isArray(conv.messages) &&
+                conv.messages.some((m) => String(m.productId || '') === modalProdId)
+              )
+            : chatAllConversations;
+
+          if (visibleThreads.length === 0) {
             threadsList.innerHTML = `
                 <span class="text-xs text-amber-900/80 py-1">
-                  ${currentLang === 'en' ? 'No customer conversations yet — write below to start or reply.' : currentLang === 'ru' ? 'Пока нет сообщений от клиентов — напишите ниже, чтобы начать общение или ответить.' : 'ჯერ კლიენტის მიმოწერა არ არის — შეგიძლიათ პირდაპირ ქვემოთ დაწეროთ ან გააგზავნოთ ფოტო/ვიდეო.'}
+                  ${modalProdId
+                    ? (currentLang === 'en' ? 'No messages for this product yet.' : currentLang === 'ru' ? 'По этому товару пока нет сообщений.' : 'ამ ნივთზე ჯერ კლიენტის მიმოწერა არ არის.')
+                    : (currentLang === 'en' ? 'No customer conversations yet — write below to start or reply.' : currentLang === 'ru' ? 'Пока нет сообщений от клиентов — напишите ниже, чтобы начать общение или ответить.' : 'ჯერ კლიენტის მიმოწერა არ არის — შეგიძლიათ პირდაპირ ქვემოთ დაწეროთ ან გააგზავნოთ ფოტო/ვიდეო.')}
                 </span>
               `;
           } else {
-            threadsList.innerHTML = chatAllConversations
+            threadsList.innerHTML = visibleThreads
               .map((conv) => {
                 const isSel = conv.sessionId === chatSellerSelectedSessionId;
                 const unread = Number(conv.unreadForSeller) || 0;
@@ -25039,9 +25049,12 @@
           }
         }
 
-        // Render Messages
+        // Render Messages (isolate per product inside product modal)
         const activeConv = getActiveConversationForCurrentRole();
-        const msgs = activeConv && Array.isArray(activeConv.messages) ? activeConv.messages : [];
+        const rawMsgs = activeConv && Array.isArray(activeConv.messages) ? activeConv.messages : [];
+        const msgs = (prefix === 'modal' && activeModalProduct)
+          ? rawMsgs.filter((m) => String(m.productId || '') === String(activeModalProduct.id))
+          : rawMsgs;
 
         if (msgs.length === 0) {
           const custEmptyText =
