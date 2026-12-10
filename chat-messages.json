@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T20:12:31.623Z",
+  "updatedAt": "2026-12-10T04:38:34.779Z",
   "conversations": {
     "cust_1794286370366_z920of": {
       "sessionId": "cust_1794286370366_z920of",
@@ -10,10 +10,10 @@
       "customerAvatar": "",
       "productId": "prod-1794065968994",
       "productName": "MKF-02",
-      "unreadForSeller": 0,
+      "unreadForSeller": 1,
       "unreadForCustomer": 0,
       "createdAt": "2026-12-09T18:39:13.932Z",
-      "updatedAt": "2026-12-09T18:46:06.666Z",
+      "updatedAt": "2026-12-10T04:38:34.778Z",
       "messages": [
         {
           "id": "msg_1796841553932_r2jv",
@@ -88,6 +88,15 @@
           "productId": "",
           "productName": "",
           "createdAt": "2026-12-09T18:46:06.666Z"
+        },
+        {
+          "id": "msg_1796877514778_20z2",
+          "sender": "customer",
+          "senderName": "გიორგი",
+          "text": "ადგილზე მიტანა გაქვთ და რამდენი ხანი სჭირდება?",
+          "productId": "",
+          "productName": "",
+          "createdAt": "2026-12-10T04:38:34.778Z"
         }
       ]
     }
