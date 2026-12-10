@@ -22623,6 +22623,21 @@
         shareWaLink.href = `https://api.whatsapp.com/send?text=${encText}`;
         shareTgLink.href = `https://t.me/share/url?url=${encUrl}&text=${encTitleOnly}`;
 
+        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+          navigator
+            .share({
+              title: currentShareTitle,
+              text: currentShareTitle,
+              url: currentShareUrl
+            })
+            .catch((err) => {
+              if (!err || err.name !== 'AbortError') {
+                shareModalBackdrop.classList.remove('hidden');
+              }
+            });
+          return;
+        }
+
         shareModalBackdrop.classList.remove('hidden');
       }
 
