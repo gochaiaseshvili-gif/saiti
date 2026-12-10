@@ -47,6 +47,10 @@
       "destination": "/api/share?product=:id"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/fb-catalog.xml",
       "destination": "/api/fb-catalog?format=xml"
     },
