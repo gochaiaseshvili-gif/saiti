@@ -1975,7 +1975,7 @@
               <span>მიწოდების სერვისი რეგიონებშიც (24–48 სთ)</span>
             </button>
             <button type="button" id="footer-dilo-tracking-btn"
-              class="owner-only-admin-el flex items-center gap-2 text-amber-800 hover:underline cursor-pointer text-left font-extrabold">
+              class="flex items-center gap-2 text-amber-800 hover:underline cursor-pointer text-left font-extrabold">
               <span>📦🚚</span>
               <span>საკურიერო პარტნიორი: Dilo Delivery (dilo.ge) • ამანათის თვალთვალი</span>
             </button>
@@ -3972,7 +3972,7 @@
         <!-- 7. AT THE VERY BOTTOM OF PRODUCT MODAL: იყიდე და მოგიტანთ (Dilo Delivery) -->
         <div id="modal-sec-dilo-delivery" data-modal-block="modal-dilo-delivery"
           data-block-label="იყიდე და მოგიტანთ (Dilo Delivery)"
-          class="owner-only-admin-el movable-modal-block rounded-2xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border-2 border-orange-300 p-4 sm:p-5 shadow-sm space-y-3">
+          class="movable-modal-block rounded-2xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border-2 border-orange-300 p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-orange-200">
             <div class="flex items-center gap-2.5">
               <div
@@ -4437,7 +4437,7 @@
 
           <!-- Dilo Delivery Service Banner in Quick Order Form -->
           <div
-            class="owner-only-admin-el p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 flex items-center justify-between gap-2.5 text-xs">
+            class="p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 flex items-center justify-between gap-2.5 text-xs">
             <div class="flex items-center gap-2">
               <span
                 class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-900 flex items-center justify-center text-sm font-black shrink-0">🚚</span>
@@ -4872,7 +4872,7 @@
               <path fill="#EA4335"
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
             </svg>
-            <span>Google-ით შესვლა (1-დაწკაპუნებით)</span>
+            <span>Google / Gmail-ით შესვლა</span>
           </button>
 
           <!-- Facebook Sign-In Button -->
@@ -4884,6 +4884,41 @@
             </svg>
             <span>Facebook-ით შესვლა</span>
           </button>
+
+          <!-- Inline Real Gmail / Facebook Input Panel -->
+          <form id="auth-social-input-panel"
+            class="hidden p-3.5 rounded-2xl bg-stone-50 border-2 border-violet-300 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span id="auth-social-panel-title" class="text-xs font-black text-zinc-900">
+                ✉️ შეიყვანეთ თქვენი Gmail
+              </span>
+              <button type="button" id="auth-social-panel-back-btn"
+                class="text-[11px] font-bold text-zinc-500 hover:text-zinc-900 cursor-pointer">
+                ✕ დახურვა
+              </button>
+            </div>
+            <div class="space-y-1">
+              <label for="auth-social-name-input" id="auth-social-name-label"
+                class="block text-[11px] font-bold text-zinc-700">
+                თქვენი სახელი და გვარი:
+              </label>
+              <input id="auth-social-name-input" type="text" placeholder="მაგ: გიორგი ბერიძე"
+                class="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-zinc-300 bg-white text-xs sm:text-sm font-semibold text-zinc-900 focus:outline-none focus:border-violet-600" />
+            </div>
+            <div class="space-y-1">
+              <label for="auth-social-contact-input" id="auth-social-contact-label"
+                class="block text-[11px] font-bold text-zinc-700">
+                თქვენი Gmail მისამართი:
+              </label>
+              <input id="auth-social-contact-input" type="text" placeholder="example@gmail.com"
+                class="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-zinc-300 bg-white text-xs sm:text-sm font-semibold text-zinc-900 focus:outline-none focus:border-violet-600" />
+            </div>
+            <button type="submit" id="auth-social-submit-btn"
+              class="w-full min-h-[40px] px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs active:scale-[0.98] fast-transition cursor-pointer">
+              <span>✓</span>
+              <span id="auth-social-submit-label">შესვლა</span>
+            </button>
+          </form>
         </div>
 
         <!-- Divider -->
@@ -14000,7 +14035,7 @@
                       </div>
 
                       <!-- Dilo Delivery Official Courier Banner at the Very Bottom of Product Card -->
-                      <div class="owner-only-admin-el p-2.5 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border border-orange-200/90 flex items-center justify-between gap-2 shadow-2xs">
+                      <div class="p-2.5 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border border-orange-200/90 flex items-center justify-between gap-2 shadow-2xs">
                         <div class="flex items-center gap-2 min-w-0 cursor-pointer" data-card-dilo-send="${rawProduct.id}">
                           <span class="w-7 h-7 rounded-lg bg-[#F6AA02] text-zinc-950 flex items-center justify-center text-sm shrink-0 shadow-2xs font-black">🚚</span>
                           <div class="min-w-0 leading-tight">
@@ -24479,9 +24514,13 @@
       function openUserAuthModal() {
         const m = document.getElementById('user-auth-modal');
         const err = document.getElementById('auth-error-msg');
+        const socialPanel = document.getElementById('auth-social-input-panel');
         if (err) {
           err.textContent = '';
           err.classList.add('hidden');
+        }
+        if (socialPanel) {
+          socialPanel.classList.add('hidden');
         }
         if (m) {
           m.classList.remove('hidden');
@@ -24530,47 +24569,19 @@
       }
 
       async function executeSocialLogin(authPayload) {
-        let data = null;
         try {
           const resp = await fetch('/api/auth/social-login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(authPayload)
           });
-          if (resp.ok) {
-            const json = await resp.json();
-            if (json && json.ok && json.user) {
-              data = json;
-            }
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || 'ავტორიზაცია ვერ მოხერხდა');
           }
-        } catch (e) { }
 
-        // Local fallback if serverless auth endpoint is unavailable
-        if (!data) {
-          const nowIso = new Date().toISOString();
-          const fallbackName = String(authPayload.name || '').trim() || 'მომხმარებელი';
-          const fallbackSessionId = authPayload.currentSessionId || chatCustomerSessionId || ('sess_' + Date.now());
-          data = {
-            ok: true,
-            user: {
-              id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-              name: fallbackName,
-              email: authPayload.email || '',
-              phone: authPayload.phone || '',
-              avatar: authPayload.avatar || '',
-              socialProvider: authPayload.provider || 'google',
-              socialId: authPayload.socialId || '',
-              sessionId: fallbackSessionId,
-              createdAt: nowIso,
-              lastLoginAt: nowIso
-            },
-            conversation: chatCustomerConversation || null
-          };
-        }
-
-        try {
           currentUser = data.user;
-          chatCustomerSessionId = data.user.sessionId || chatCustomerSessionId;
+          chatCustomerSessionId = data.user.sessionId;
           try {
             localStorage.setItem('vv_user_profile_v1', JSON.stringify(currentUser));
             localStorage.setItem('vv_chat_session_id', chatCustomerSessionId);
@@ -24649,40 +24660,129 @@
           });
         }
 
-        // 1-Click Google Sign-In
-        const googleBtn = document.getElementById('auth-login-google-btn');
-        if (googleBtn) {
-          googleBtn.addEventListener('click', () => {
-            const custDisplayName = chatCustomerName || 'Google მომხმარებელი';
-            const custEmail = custDisplayName.includes('@')
-              ? custDisplayName
-              : `user.${chatCustomerSessionId.slice(-4)}@gmail.com`;
-            executeSocialLogin({
-              provider: 'google',
-              socialId: 'goog_' + (currentUser?.socialId || chatCustomerSessionId),
-              name: custDisplayName,
-              email: custEmail,
-              phone: chatCustomerPhone || '',
-              avatar: 'https://lh3.googleusercontent.com/a/default-user=s96-c',
-              currentSessionId: chatCustomerSessionId
-            });
+        // Real Gmail & Facebook Sign-In Input Flow
+        const socialPanel = document.getElementById('auth-social-input-panel');
+        const socialPanelTitle = document.getElementById('auth-social-panel-title');
+        const socialPanelBackBtn = document.getElementById('auth-social-panel-back-btn');
+        const socialNameLabel = document.getElementById('auth-social-name-label');
+        const socialNameInput = document.getElementById('auth-social-name-input');
+        const socialContactLabel = document.getElementById('auth-social-contact-label');
+        const socialContactInput = document.getElementById('auth-social-contact-input');
+        const socialSubmitLabel = document.getElementById('auth-social-submit-label');
+        let activeSocialProvider = 'google';
+
+        function openSocialInputPanel(provider) {
+          activeSocialProvider = provider === 'facebook' ? 'facebook' : 'google';
+          const errEl = document.getElementById('auth-error-msg');
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+          if (socialPanel) {
+            socialPanel.classList.remove('hidden');
+          }
+          if (activeSocialProvider === 'google') {
+            if (socialPanelTitle) socialPanelTitle.textContent = '✉️ შეიყვანეთ თქვენი ნამდვილი Gmail';
+            if (socialNameLabel) socialNameLabel.textContent = 'თქვენი სახელი და გვარი:';
+            if (socialNameInput) socialNameInput.placeholder = 'მაგ: გიორგი ბერიძე';
+            if (socialContactLabel) socialContactLabel.textContent = 'თქვენი Gmail მისამართი (აუცილებელია):';
+            if (socialContactInput) {
+              socialContactInput.type = 'email';
+              socialContactInput.placeholder = 'example@gmail.com';
+            }
+            if (socialSubmitLabel) socialSubmitLabel.textContent = 'Gmail-ით შესვლა';
+          } else {
+            if (socialPanelTitle) socialPanelTitle.textContent = '📘 შეიყვანეთ თქვენი Facebook მონაცემები';
+            if (socialNameLabel) socialNameLabel.textContent = 'Facebook სახელი და გვარი (აუცილებელია):';
+            if (socialNameInput) socialNameInput.placeholder = 'მაგ: Giorgi Beridze';
+            if (socialContactLabel) socialContactLabel.textContent = 'Facebook ელ-ფოსტა, პროფილის ლინკი ან ტელეფონი:';
+            if (socialContactInput) {
+              socialContactInput.type = 'text';
+              socialContactInput.placeholder = 'მაგ: name@gmail.com ან facebook.com/profile';
+            }
+            if (socialSubmitLabel) socialSubmitLabel.textContent = 'Facebook-ით შესვლა';
+          }
+          if (socialNameInput && !socialNameInput.value && chatCustomerName && !chatCustomerName.includes('მომხმარებელი')) {
+            socialNameInput.value = chatCustomerName;
+          }
+          setTimeout(() => {
+            if (socialNameInput && !socialNameInput.value.trim()) socialNameInput.focus();
+            else if (socialContactInput) socialContactInput.focus();
+          }, 50);
+        }
+
+        if (socialPanelBackBtn && socialPanel) {
+          socialPanelBackBtn.addEventListener('click', () => {
+            socialPanel.classList.add('hidden');
           });
         }
 
-        // Facebook Sign-In
+        const googleBtn = document.getElementById('auth-login-google-btn');
+        if (googleBtn) {
+          googleBtn.addEventListener('click', () => openSocialInputPanel('google'));
+        }
+
         const fbBtn = document.getElementById('auth-login-fb-btn');
         if (fbBtn) {
-          fbBtn.addEventListener('click', () => {
-            const custDisplayName = chatCustomerName || 'Facebook მომხმარებელი';
-            executeSocialLogin({
-              provider: 'facebook',
-              socialId: 'fb_' + (currentUser?.socialId || chatCustomerSessionId),
-              name: custDisplayName,
-              email: `${custDisplayName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'user'}@facebook.com`,
-              phone: chatCustomerPhone || '',
-              avatar: 'https://graph.facebook.com/100000000000000/picture?type=square',
-              currentSessionId: chatCustomerSessionId
-            });
+          fbBtn.addEventListener('click', () => openSocialInputPanel('facebook'));
+        }
+
+        if (socialPanel) {
+          socialPanel.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('auth-error-msg');
+            const nameVal = (socialNameInput ? socialNameInput.value : '').trim();
+            const contactVal = (socialContactInput ? socialContactInput.value : '').trim();
+
+            if (!nameVal || nameVal.length < 2) {
+              if (errEl) {
+                errEl.textContent = 'გთხოვთ ჩაწეროთ თქვენი ნამდვილი სახელი და გვარი.';
+                errEl.classList.remove('hidden');
+              }
+              if (socialNameInput) socialNameInput.focus();
+              return;
+            }
+
+            if (activeSocialProvider === 'google') {
+              const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
+              if (!isValidEmail) {
+                if (errEl) {
+                  errEl.textContent = 'გთხოვთ ჩაწეროთ სწორი Gmail / ელ-ფოსტის მისამართი (მაგ: name@gmail.com).';
+                  errEl.classList.remove('hidden');
+                }
+                if (socialContactInput) socialContactInput.focus();
+                return;
+              }
+              executeSocialLogin({
+                provider: 'google',
+                socialId: 'goog_' + contactVal.toLowerCase(),
+                name: nameVal,
+                email: contactVal.toLowerCase(),
+                phone: chatCustomerPhone || '',
+                avatar: 'https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png',
+                currentSessionId: chatCustomerSessionId
+              });
+            } else {
+              if (!contactVal || contactVal.length < 3) {
+                if (errEl) {
+                  errEl.textContent = 'გთხოვთ ჩაწეროთ თქვენი Facebook ელ-ფოსტა, პროფილის ლინკი ან ტელეფონი.';
+                  errEl.classList.remove('hidden');
+                }
+                if (socialContactInput) socialContactInput.focus();
+                return;
+              }
+              const isEmail = contactVal.includes('@');
+              const isPhone = /^[+\d\s()-]{6,}$/.test(contactVal);
+              executeSocialLogin({
+                provider: 'facebook',
+                socialId: 'fb_' + contactVal.toLowerCase(),
+                name: nameVal,
+                email: isEmail ? contactVal.toLowerCase() : '',
+                phone: isPhone ? contactVal : (chatCustomerPhone || ''),
+                avatar: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg',
+                currentSessionId: chatCustomerSessionId
+              });
+            }
           });
         }
 
@@ -25024,24 +25124,14 @@
 
         // Render Seller Customer Threads Bar
         if (chatActiveRole === 'seller' && threadsList) {
-          const modalProdId = (prefix === 'modal' && activeModalProduct) ? String(activeModalProduct.id) : '';
-          const visibleThreads = modalProdId
-            ? chatAllConversations.filter((conv) =>
-                Array.isArray(conv.messages) &&
-                conv.messages.some((m) => String(m.productId || '') === modalProdId)
-              )
-            : chatAllConversations;
-
-          if (visibleThreads.length === 0) {
+          if (chatAllConversations.length === 0) {
             threadsList.innerHTML = `
                 <span class="text-xs text-amber-900/80 py-1">
-                  ${modalProdId
-                    ? (currentLang === 'en' ? 'No messages for this product yet.' : currentLang === 'ru' ? 'По этому товару пока нет сообщений.' : 'ამ ნივთზე ჯერ კლიენტის მიმოწერა არ არის.')
-                    : (currentLang === 'en' ? 'No customer conversations yet — write below to start or reply.' : currentLang === 'ru' ? 'Пока нет сообщений от клиентов — напишите ниже, чтобы начать общение или ответить.' : 'ჯერ კლიენტის მიმოწერა არ არის — შეგიძლიათ პირდაპირ ქვემოთ დაწეროთ ან გააგზავნოთ ფოტო/ვიდეო.')}
+                  ${currentLang === 'en' ? 'No customer conversations yet — write below to start or reply.' : currentLang === 'ru' ? 'Пока нет сообщений от клиентов — напишите ниже, чтобы начать общение или ответить.' : 'ჯერ კლიენტის მიმოწერა არ არის — შეგიძლიათ პირდაპირ ქვემოთ დაწეროთ ან გააგზავნოთ ფოტო/ვიდეო.'}
                 </span>
               `;
           } else {
-            threadsList.innerHTML = visibleThreads
+            threadsList.innerHTML = chatAllConversations
               .map((conv) => {
                 const isSel = conv.sessionId === chatSellerSelectedSessionId;
                 const unread = Number(conv.unreadForSeller) || 0;
@@ -25077,12 +25167,9 @@
           }
         }
 
-        // Render Messages (isolate per product inside product modal)
+        // Render Messages
         const activeConv = getActiveConversationForCurrentRole();
-        const rawMsgs = activeConv && Array.isArray(activeConv.messages) ? activeConv.messages : [];
-        const msgs = (prefix === 'modal' && activeModalProduct)
-          ? rawMsgs.filter((m) => String(m.productId || '') === String(activeModalProduct.id))
-          : rawMsgs;
+        const msgs = activeConv && Array.isArray(activeConv.messages) ? activeConv.messages : [];
 
         if (msgs.length === 0) {
           const custEmptyText =
