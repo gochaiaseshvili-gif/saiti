@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:38:54.882Z",
+  "updatedAt": "2026-12-10T04:39:09.453Z",
   "conversations": {
     "cust_1794286370366_z920of": {
       "sessionId": "cust_1794286370366_z920of",
@@ -10,10 +10,10 @@
       "customerAvatar": "",
       "productId": "prod-1794065968994",
       "productName": "MKF-02",
-      "unreadForSeller": 4,
+      "unreadForSeller": 5,
       "unreadForCustomer": 0,
       "createdAt": "2026-12-09T18:39:13.932Z",
-      "updatedAt": "2026-12-10T04:38:54.881Z",
+      "updatedAt": "2026-12-10T04:39:09.453Z",
       "messages": [
         {
           "id": "msg_1796841553932_r2jv",
@@ -124,6 +124,15 @@
           "productId": "",
           "productName": "",
           "createdAt": "2026-12-10T04:38:54.881Z"
+        },
+        {
+          "id": "msg_1796877549453_cgzq",
+          "sender": "customer",
+          "senderName": "გიორგი",
+          "text": "რა ღირს კარაოკე დინამიკები და რომელია საუკეთესო?",
+          "productId": "",
+          "productName": "",
+          "createdAt": "2026-12-10T04:39:09.453Z"
         }
       ]
     }
