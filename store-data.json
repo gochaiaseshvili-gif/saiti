@@ -93,20 +93,6 @@
         "fontSize": 12,
         "isBold": true,
         "isUnderline": false
-      },
-      {
-        "id": "clock",
-        "type": "clock",
-        "badgeTitle": "⏰ ცოცხალი საათი",
-        "text": "⏰",
-        "textColor": "#0f172a",
-        "bgColor": "rgba(15, 23, 42, 0.08)",
-        "offsetX": 0,
-        "offsetY": 0,
-        "align": "right",
-        "fontSize": 12,
-        "isBold": true,
-        "isUnderline": false
       }
     ],
     "homeBlocksOrder": [

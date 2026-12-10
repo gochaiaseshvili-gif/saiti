@@ -467,11 +467,11 @@
       };
     </script>
 
-    <!-- Zone 2 (Compact & Neatly Organized Green Info Banner): ზედა რიგში საათი/ამინდი/პირობები, ქვედა რიგში მენიუს ღილაკები -->
+    <!-- Zone 2 (Compact & Neatly Organized Info Banner): ყველაფერი ერთ ჰორიზონტალურ ზოლზე -->
     <div id="live-info-banner" style="background-color: #065f46; border-color: #047857;"
-      class="w-full lg:w-auto lg:max-w-[1080px] lg:ml-auto min-w-0 rounded-2xl text-white px-3 py-2 shadow-sm border flex flex-col gap-1.5 text-xs transition-colors duration-150">
-      <!-- Row 1: Dynamic Clock, Weather & Custom Text Chips Container (Neatly aligned on one horizontal row) -->
-      <div id="live-info-banner-dynamic" class="w-full min-w-0 flex flex-wrap items-center justify-between gap-1.5">
+      class="w-full lg:flex-1 min-w-0 rounded-2xl text-white px-3 py-2 shadow-sm border flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 text-xs transition-colors duration-150">
+      <!-- Dynamic Custom Text Chips Container -->
+      <div id="live-info-banner-dynamic" class="w-full lg:w-auto lg:flex-1 min-w-0 flex flex-wrap items-center justify-start gap-1.5">
         <!-- Left: Store Trust Badges -->
         <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-zinc-100">
           <span
@@ -492,13 +492,6 @@
             <span>📅</span>
             <span id="live-weekday" class="font-bold text-amber-300 capitalize">...</span><span>, </span><span
               id="live-date" class="text-white">...</span>
-          </div>
-
-          <div
-            class="inline-flex items-center gap-1.5 bg-black/25 px-2.5 py-1 rounded-xl border border-white/15 text-[11px] whitespace-nowrap">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="live-clock-label" class="hidden">ცოცხალი დრო:</span>
-            <span id="live-clock" class="font-mono-num font-bold text-white tracking-wider">00:00:00</span>
           </div>
 
           <div id="live-weather-widget"
@@ -539,8 +532,8 @@
         </div>
       </div>
 
-      <!-- Row 2: Pinned Action & Navigation Controls Neatly Aligned in a Single Compact Bar -->
-      <div class="w-full pt-1.5 border-t border-white/15 flex flex-wrap items-center justify-end gap-1.5">
+      <!-- Language Switcher & Login Controls aligned on the same row on desktop -->
+      <div class="w-full lg:w-auto pt-1.5 lg:pt-0 border-t lg:border-t-0 border-white/15 flex flex-wrap items-center justify-end gap-1.5 shrink-0">
         <!-- Compact Language Switcher Dropdown -->
         <div class="relative inline-flex items-center">
           <select id="header-lang-select" aria-label="ენის გადართვა"
