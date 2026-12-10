@@ -211,7 +211,7 @@
     body.customer-view-mode #quick-add-product-btn,
     body.customer-view-mode [data-direct-card-upload-label],
     body.customer-view-mode [data-card-visibility-label],
-    body.customer-view-mode [data-card-pin-id],
+    body.customer-view-mode [data-card-pin-label],
     body.customer-view-mode [data-card-move-up-id],
     body.customer-view-mode [data-card-move-down-id],
     body.customer-view-mode [data-quick-edit-id],
@@ -13964,15 +13964,14 @@
                       <!-- Direct 1-Click 5-Photos Multi-Upload + Visibility Checkbox + Quick Edit Buttons -->
                       ${rawProduct.hidden ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-lg bg-amber-500 text-zinc-950 text-[10px] font-black shadow-sm">👁️‍🗨️ დამალულია (მხოლოდ ჩემთან)</span>` : ''}
                       <div class="absolute top-3 right-3 flex flex-wrap items-center justify-end gap-1.5 max-w-[82%]">
-                        <button
-                          type="button"
-                          data-card-pin-id="${rawProduct.id}"
-                          title="${rawProduct.pinned ? 'მოხსენით ჩამაგრება' : 'ჩაამაგრეთ საწყის გვერდზე თავში (რჩეული)'}"
-                          class="min-h-[36px] px-2 py-1 rounded-lg ${rawProduct.pinned ? 'bg-amber-400 border-amber-500 text-zinc-950' : 'bg-white/95 border-zinc-200 text-zinc-800 hover:bg-amber-100'} border text-[11px] font-extrabold flex items-center gap-1 shadow-sm fast-transition cursor-pointer"
+                        <label
+                          data-card-pin-label="true"
+                          title="მონიშნეთ პტიჩკა, რომ ნივთი ეგრევე ზევით (საწყის გვერდზე თავში) გაჩნდეს"
+                          class="min-h-[36px] px-2 py-1 rounded-lg ${rawProduct.pinned ? 'bg-amber-300 border-amber-500 text-zinc-950' : 'bg-white/95 border-zinc-200 text-zinc-800 hover:bg-amber-100'} border text-[11px] font-extrabold flex items-center gap-1 shadow-sm cursor-pointer select-none fast-transition"
                         >
-                          <span>📌</span>
-                          <span>${rawProduct.pinned ? 'ჩამაგრებულია' : 'ჩამაგრება'}</span>
-                        </button>
+                          <input type="checkbox" data-card-pin-toggle="${rawProduct.id}" ${rawProduct.pinned ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-600 rounded cursor-pointer" />
+                          <span>📌 ზევით</span>
+                        </label>
                         <button
                           type="button"
                           data-card-move-up-id="${rawProduct.id}"
@@ -17982,6 +17981,25 @@
 
       // Event Listeners: Product Grid Click & Direct 1-Click 5-Photo Card Upload
       productGridEl.addEventListener('change', async (e) => {
+        const cardPinToggle = e.target.closest('[data-card-pin-toggle]');
+        if (cardPinToggle) {
+          const prodId = cardPinToggle.getAttribute('data-card-pin-toggle');
+          const idx = productsList.findIndex((p) => p.id === prodId);
+          if (idx !== -1) {
+            const prod = productsList[idx];
+            prod.pinned = Boolean(cardPinToggle.checked);
+            if (prod.pinned) {
+              productsList.splice(idx, 1);
+              productsList.unshift(prod);
+            }
+            renderProducts();
+            if (typeof renderCpProductsList === 'function') renderCpProductsList();
+            await saveStateEverywhere({ immediate: true });
+            showCpToast(prod.pinned ? '📌 ნივთი ეგრევე ზევით ჩამაგრდა!' : '📌 ზევით ჩამაგრება მოიხსნა.');
+          }
+          return;
+        }
+
         const cardVisToggle = e.target.closest('[data-card-visible-toggle]');
         if (cardVisToggle) {
           const prodId = cardVisToggle.getAttribute('data-card-visible-toggle');
@@ -18149,28 +18167,8 @@
           openQuickOrderModal(prodId);
           return;
         }
-        const pinBtn = e.target.closest('[data-card-pin-id]');
-        if (pinBtn) {
+        if (e.target.closest('[data-card-pin-label]')) {
           e.stopPropagation();
-          const prodId = pinBtn.getAttribute('data-card-pin-id');
-          const idx = productsList.findIndex((p) => p.id === prodId);
-          if (idx !== -1) {
-            const prod = productsList[idx];
-            prod.pinned = !prod.pinned;
-            if (prod.pinned) {
-              productsList.splice(idx, 1);
-              const firstUnpinnedIdx = productsList.findIndex((p) => !p.pinned);
-              if (firstUnpinnedIdx === -1) {
-                productsList.push(prod);
-              } else {
-                productsList.splice(firstUnpinnedIdx, 0, prod);
-              }
-            }
-            renderProducts();
-            if (typeof renderCpProductsList === 'function') renderCpProductsList();
-            saveStateEverywhere({ immediate: true });
-            showCpToast(prod.pinned ? '📌 ნივთი ჩამაგრდა საწყის გვერდზე თავში!' : '📌 ჩამაგრება მოიხსნა.');
-          }
           return;
         }
         const moveUpBtn = e.target.closest('[data-card-move-up-id]');
