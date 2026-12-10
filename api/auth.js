@@ -119,7 +119,10 @@ export default async function handler(req, res) {
         phone,
         avatar,
         currentSessionId,
+        localMessages,
       } = body || {};
+
+      const extraMsgs = Array.isArray(localMessages) ? localMessages : [];
 
       const cleanProvider = ["google", "facebook", "apple", "whatsapp", "email", "phone", "social"].includes(provider)
         ? provider
@@ -190,21 +193,40 @@ export default async function handler(req, res) {
           masterConv.socialProvider = user.socialProvider;
         }
 
+        if (!Array.isArray(masterConv.messages)) masterConv.messages = [];
+        const existingIds = new Set(masterConv.messages.map((m) => m.id));
+
         if (cleanSessionId && cleanSessionId !== masterSessionId && chatData.conversations[cleanSessionId]) {
           const anonConv = chatData.conversations[cleanSessionId];
-          const existingIds = new Set((masterConv.messages || []).map((m) => m.id));
           for (const msg of anonConv.messages || []) {
-            if (!existingIds.has(msg.id)) {
+            if (msg && !existingIds.has(msg.id)) {
               masterConv.messages.push(msg);
               existingIds.add(msg.id);
             }
           }
+          masterConv.unreadForSeller = Math.max(
+            Number(masterConv.unreadForSeller) || 0,
+            Number(anonConv.unreadForSeller) || 0
+          );
+          if (anonConv.productId && !masterConv.productId) masterConv.productId = anonConv.productId;
+          if (anonConv.productName && !masterConv.productName) masterConv.productName = anonConv.productName;
           masterConv.updatedAt = nowIso;
           delete chatData.conversations[cleanSessionId];
         }
 
+        for (const msg of extraMsgs) {
+          if (msg && msg.id && !existingIds.has(msg.id)) {
+            masterConv.messages.push(msg);
+            existingIds.add(msg.id);
+          }
+        }
+        masterConv.messages.sort(
+          (a, b) => new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime()
+        );
+
         usersData.users[user.id] = user;
-        await Promise.all([saveUsersStore(usersData, usersSha), saveChatStore(chatData, chatSha)]);
+        await saveUsersStore(usersData, usersSha);
+        await saveChatStore(chatData, chatSha);
 
         return res.status(200).json({
           ok: true,
@@ -257,7 +279,20 @@ export default async function handler(req, res) {
         conv.socialProvider = user.socialProvider;
       }
 
-      await Promise.all([saveUsersStore(usersData, usersSha), saveChatStore(chatData, chatSha)]);
+      if (!Array.isArray(conv.messages)) conv.messages = [];
+      const existingNewIds = new Set(conv.messages.map((m) => m.id));
+      for (const msg of extraMsgs) {
+        if (msg && msg.id && !existingNewIds.has(msg.id)) {
+          conv.messages.push(msg);
+          existingNewIds.add(msg.id);
+        }
+      }
+      conv.messages.sort(
+        (a, b) => new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime()
+      );
+
+      await saveUsersStore(usersData, usersSha);
+      await saveChatStore(chatData, chatSha);
 
       return res.status(200).json({
         ok: true,
