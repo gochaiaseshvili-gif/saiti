@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1796890766750,
+  "updatedAt": 1796891366055,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -255,9 +255,9 @@
       "oldPrice": 750,
       "newPrice": 650,
       "images": [
-        "/uploads/streetbeat-500w_slot_1_1793202174822_gita.jpg",
-        "/uploads/streetbeat-500w_slot_2_1793202177449_9frv.jpg",
         "/uploads/streetbeat-500w_slot_3_1793202179871_yzqb.jpg",
+        "/uploads/streetbeat-500w_slot_2_1793202177449_9frv.jpg",
+        "/uploads/streetbeat-500w_slot_1_1793202174822_gita.jpg",
         "/uploads/streetbeat-500w_slot_4_1793202182784_id1d.jpg",
         ""
       ],
@@ -4467,9 +4467,9 @@
   ],
   "imagesMap": {
     "streetbeat-500w": [
-      "/uploads/streetbeat-500w_slot_1_1793202174822_gita.jpg",
-      "/uploads/streetbeat-500w_slot_2_1793202177449_9frv.jpg",
       "/uploads/streetbeat-500w_slot_3_1793202179871_yzqb.jpg",
+      "/uploads/streetbeat-500w_slot_2_1793202177449_9frv.jpg",
+      "/uploads/streetbeat-500w_slot_1_1793202174822_gita.jpg",
       "/uploads/streetbeat-500w_slot_4_1793202182784_id1d.jpg",
       ""
     ],
