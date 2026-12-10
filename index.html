@@ -18,9 +18,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iyidebaa.ge/" />
   <meta property="og:site_name" content="იყიდება საინტერესო ნივთები" />
-  <meta property="og:image" content="https://iyidebaa.ge/uploads/solar-1.jpg" />
+  <meta property="og:image" content="https://www.iyidebaa.ge/iyidebaa-logo-1000x1000.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://iyidebaa.ge/uploads/solar-1.jpg" />
+  <meta name="twitter:image" content="https://www.iyidebaa.ge/iyidebaa-logo-1000x1000.png" />
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -14683,13 +14683,15 @@
         try {
           sessionStorage.setItem('vv_open_product_id', productId);
           const url = new URL(window.location.href);
-          url.searchParams.set('product', productId);
+          url.searchParams.delete('product');
+          url.pathname = `/p/${encodeURIComponent(productId)}`;
 
           if (fromPopState) {
             hasPushedProductHistoryEntry = true;
           } else if (!hasPushedProductHistoryEntry) {
             const homeUrl = new URL(window.location.href);
             homeUrl.searchParams.delete('product');
+            if (homeUrl.pathname.startsWith('/p/')) homeUrl.pathname = '/';
             window.history.replaceState({ view: 'home' }, '', homeUrl.toString());
             window.history.pushState({ view: 'product', productId }, '', url.toString());
             hasPushedProductHistoryEntry = true;
@@ -14728,6 +14730,7 @@
           } else {
             const url = new URL(window.location.href);
             url.searchParams.delete('product');
+            if (url.pathname.startsWith('/p/')) url.pathname = '/';
             window.history.replaceState({ view: 'home' }, '', url.toString());
           }
         } catch (e) { }
