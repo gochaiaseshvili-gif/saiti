@@ -24671,7 +24671,7 @@
         const socialContactInput = document.getElementById('auth-social-contact-input');
         const socialSubmitLabel = document.getElementById('auth-social-submit-label');
         let activeSocialProvider = 'google';
-        let oauthConfig = { googleClientId: '', facebookAppId: '' };
+        let oauthConfig = { googleClientId: '', facebookAppId: '', facebookLive: false };
 
         fetch('/api/auth/config')
           .then((r) => (r.ok ? r.json() : null))
@@ -24679,6 +24679,7 @@
             if (cfg && cfg.ok) {
               oauthConfig.googleClientId = String(cfg.googleClientId || '').trim();
               oauthConfig.facebookAppId = String(cfg.facebookAppId || '').trim();
+              oauthConfig.facebookLive = Boolean(cfg.facebookLive);
             }
           })
           .catch(() => { });
@@ -24806,7 +24807,7 @@
         const fbBtn = document.getElementById('auth-login-fb-btn');
         if (fbBtn) {
           fbBtn.addEventListener('click', async () => {
-            if (oauthConfig.facebookAppId) {
+            if (oauthConfig.facebookAppId && oauthConfig.facebookLive) {
               try {
                 const FB = await ensureFacebookSdkLoaded(oauthConfig.facebookAppId);
                 FB.login(

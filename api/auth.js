@@ -76,6 +76,7 @@ export default async function handler(req, res) {
         ok: true,
         googleClientId: String(process.env.GOOGLE_CLIENT_ID || "").trim(),
         facebookAppId: String(process.env.FACEBOOK_APP_ID || "").trim(),
+        facebookLive: String(process.env.FACEBOOK_APP_LIVE || "").toLowerCase().trim() === "true",
       });
     }
 
