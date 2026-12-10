@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:39:09.453Z",
+  "updatedAt": "2026-12-10T08:15:02.581Z",
   "conversations": {
     "cust_1794286370366_z920of": {
       "sessionId": "cust_1794286370366_z920of",
@@ -10,7 +10,7 @@
       "customerAvatar": "",
       "productId": "prod-1794065968994",
       "productName": "MKF-02",
-      "unreadForSeller": 5,
+      "unreadForSeller": 0,
       "unreadForCustomer": 0,
       "createdAt": "2026-12-09T18:39:13.932Z",
       "updatedAt": "2026-12-10T04:39:09.453Z",
