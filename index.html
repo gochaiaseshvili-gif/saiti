@@ -302,6 +302,19 @@
       text-decoration-thickness: 2px;
       text-underline-offset: 3px;
     }
+
+    /* Full-width main layout on desktop */
+    #top > .max-w-7xl,
+    #catalog.max-w-7xl,
+    footer .max-w-7xl {
+      max-width: 100% !important;
+    }
+
+    @media (min-width: 1500px) {
+      #product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
   </style>
 
   <!-- Meta Pixel Code -->
@@ -445,11 +458,11 @@
       };
     </script>
 
-    <!-- Zone 2 (Compact & Neatly Organized White Info Banner): ყველა ელემენტი ერთ ჰორიზონტალურ ზოლში -->
-    <div id="live-info-banner" style="background-color: #ffffff; border-color: #e4e4e7;"
-      class="w-full lg:w-auto lg:ml-auto min-w-0 rounded-2xl text-zinc-900 px-3 py-1.5 shadow-sm border flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 text-xs transition-colors duration-150">
-      <!-- Dynamic Trust Badges Container (Single Row) -->
-      <div id="live-info-banner-dynamic" class="min-w-0 flex flex-wrap lg:flex-nowrap items-center gap-1.5">
+    <!-- Zone 2 (Compact & Neatly Organized Green Info Banner): ზედა რიგში საათი/ამინდი/პირობები, ქვედა რიგში მენიუს ღილაკები -->
+    <div id="live-info-banner" style="background-color: #065f46; border-color: #047857;"
+      class="w-full lg:w-auto lg:max-w-[1080px] lg:ml-auto min-w-0 rounded-2xl text-white px-3 py-2 shadow-sm border flex flex-col gap-1.5 text-xs transition-colors duration-150">
+      <!-- Row 1: Dynamic Clock, Weather & Custom Text Chips Container (Neatly aligned on one horizontal row) -->
+      <div id="live-info-banner-dynamic" class="w-full min-w-0 flex flex-wrap items-center justify-between gap-1.5">
         <!-- Left: Store Trust Badges -->
         <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-zinc-100">
           <span
@@ -517,12 +530,60 @@
         </div>
       </div>
 
-      <!-- Pinned Action & Navigation Controls on the Same Horizontal Row -->
-      <div class="shrink-0 flex items-center gap-1.5 ml-auto">
+      <!-- Row 2: Pinned Action & Navigation Controls Neatly Aligned in a Single Compact Bar -->
+      <div class="w-full pt-1.5 border-t border-white/15 flex flex-wrap items-center justify-end gap-1.5">
+        <!-- Header Calculator Quick Access Button -->
+        <button id="header-calculator-btn" type="button"
+          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+          title="ფასის გამომთვლელი (კალკულატორი • 2+ ნივთის დაჯამება)" aria-label="ფასის გამომთვლელი კალკულატორი">
+          <span class="text-xs">🧮</span>
+          <span id="header-calculator-label" class="inline">კალკულატორი</span>
+          <span id="header-calc-badge"
+            class="calc-count-badge hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-amber-600 text-white leading-none">0</span>
+        </button>
+
+        <!-- Header Wishlist Quick Access Button with Counter -->
+        <button id="header-wishlist-btn" type="button"
+          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200/90 text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+          title="ჩემი შენახული" aria-label="ჩემი შენახული">
+          <svg class="w-3.5 h-3.5 text-rose-600 fill-current shrink-0" viewBox="0 0 24 24">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span id="header-wishlist-label" class="inline">ჩემი შენახული</span>
+          <span id="header-wishlist-badge"
+            class="wishlist-count-badge px-1.5 py-0.5 text-[10px] font-black rounded-full bg-rose-600 text-white leading-none">0</span>
+        </button>
+
+        <!-- Header About Us & Warranty/Policy Buttons -->
+        <button id="header-about-btn" type="button" data-open-info-page="about"
+          onclick="window.openAboutModal && window.openAboutModal()"
+          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-white/95 hover:bg-white text-zinc-950 border border-white/40 text-[11px] font-black inline-flex items-center gap-1 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+          title="ჩვენ შესახებ — მაღაზიის ინფორმაცია, გარანტიები და პოლიტიკა" aria-label="ჩვენ შესახებ">
+          <span class="text-xs">ℹ️</span>
+          <span class="hidden md:inline">ჩვენ შესახებ</span>
+        </button>
+
+        <button id="header-warranty-btn" type="button" data-open-info-page="warranty"
+          onclick="window.openWarrantyModal && window.openWarrantyModal()"
+          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-emerald-500/95 hover:bg-emerald-600 text-white border border-emerald-300/60 text-[11px] font-black inline-flex items-center gap-1 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+          title="ოფიციალური გარანტიები, მიწოდება და კონფიდენციალურობის პოლიტიკა" aria-label="გარანტია და პოლიტიკა">
+          <span class="text-xs">🛡️</span>
+          <span class="hidden lg:inline">გარანტია &amp; პოლიტიკა</span>
+        </button>
+
+        <button id="header-return-policy-btn" type="button" data-open-info-page="returns"
+          onclick="window.openReturnPolicyModal && window.openReturnPolicyModal()"
+          class="min-h-[30px] px-2.5 py-1 rounded-xl bg-amber-500/95 hover:bg-amber-600 text-zinc-950 border border-amber-300 text-[11px] font-black inline-flex items-center gap-1 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+          title="ნივთის უკან დაბრუნებისა და შეცვლის პოლიტიკა (14 დღე)" aria-label="ნივთის უკან დაბრუნების პოლიტიკა">
+          <span class="text-xs">🔄</span>
+          <span class="hidden md:inline">დაბრუნების პოლიტიკა</span>
+        </button>
+
         <!-- Compact Language Switcher Dropdown -->
         <div class="relative inline-flex items-center">
           <select id="header-lang-select" aria-label="ენის გადართვა"
-            class="appearance-none min-h-[30px] pl-2.5 pr-5 py-1 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-300 shadow-2xs text-[11px] font-black cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 fast-transition"
+            class="appearance-none min-h-[30px] pl-2.5 pr-5 py-1 rounded-xl bg-white/95 hover:bg-white text-zinc-900 border border-white/40 shadow-2xs text-[11px] font-black cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 fast-transition"
             title="ენის გადართვა">
             <option value="ka" selected>🇬🇪 ქართული</option>
             <option value="en">🇬🇧 English</option>
@@ -770,7 +831,79 @@
         </div>
       </div>
 
-      <!-- 2. მეორე რიგში (საათის ქვემოთ): ლურჯ ფონში "ჩვენი ოფიციალური გვერდები" + WhatsApp/Viber/Telegram ზოლი -->
+      <!-- "ყველა პროდუქტი" და კატეგორიების გრაფა + სორტირება (სულ ზევით) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="category-tabs-bar"
+          class="flex flex-wrap items-center gap-1.5 p-1.5 bg-stone-100 rounded-xl border border-zinc-200/70"
+          role="tablist" aria-label="კატეგორიების ფილტრი">
+          <button type="button" role="tab" aria-selected="true" data-category="all" id="cat-btn-all"
+            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition theme-bg shadow-sm cursor-pointer">
+            ყველა პროდუქტი
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="karaoke" id="cat-btn-karaoke"
+            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
+            კარაოკე დინამიკები
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="solar" id="cat-btn-solar"
+            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
+            სოლარ გენერატორები
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="bundle" id="cat-btn-bundle"
+            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
+            კომბო ნაკრები
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="microphone" id="cat-btn-microphone"
+            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
+            მიკროფონი
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="wishlist" id="cat-btn-wishlist"
+            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-rose-500 fill-current shrink-0" viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span id="cat-wishlist-label">ჩემი შენახული</span>
+            <span id="cat-wishlist-count-badge"
+              class="wishlist-count-badge px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-700 leading-none">0</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+          <button id="toggle-cat-manager-btn" type="button"
+            class="owner-only-admin-el min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-extrabold text-amber-950 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer shadow-xs"
+            title="გრაფების (კატეგორიების) დამატება, ნაწერის ფერის შეცვლა და უკან საღებავის ჩასხმა">
+            <span>📂🎨</span>
+            <span>+ გრაფის დამატება / ფერები</span>
+          </button>
+
+          <button id="top-open-live-banner-manager-btn" type="button"
+            class="owner-only-admin-el min-h-[38px] px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-xs font-extrabold text-blue-950 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer shadow-xs"
+            title="საათის და ამინდის გრაფის (შავი ზოლის) ფერის შეცვლა, ნაწერების გადაადგილება, წაშლა და ახლიდან დამატება">
+            <span>⏰☀️🎨</span>
+            <span>საათის/ამინდის გრაფის მართვა</span>
+          </button>
+
+          <button id="quick-add-product-btn" type="button"
+            class="min-h-[38px] px-3.5 py-1.5 rounded-xl border theme-border theme-bg-soft text-xs font-semibold text-zinc-900 hover:bg-stone-100 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer">
+            <svg class="w-4 h-4 theme-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span id="quick-add-btn-text">პროდუქტის დამატება</span>
+          </button>
+
+          <label id="sort-select-label" for="sort-select"
+            class="text-xs text-zinc-500 whitespace-nowrap hidden sm:inline">სორტირება:</label>
+          <select id="sort-select"
+            class="min-h-[38px] px-3 py-1.5 rounded-xl bg-stone-100 border border-zinc-200/80 text-xs font-semibold text-zinc-800 focus:outline-none focus:border-zinc-400">
+            <option id="sort-opt-featured" value="featured">პოპულარული</option>
+            <option id="sort-opt-price-asc" value="price-asc">ფასი: ზრდადი</option>
+            <option id="sort-opt-price-desc" value="price-desc">ფასი: კლებადი</option>
+            <option id="sort-opt-discount" value="discount">მაქსიმალური დანაზოგი</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ლურჯ ფონში "ჩვენი ოფიციალური გვერდები" + WhatsApp/Viber/Telegram ზოლი -->
       <div class="rounded-2xl overflow-hidden shadow-sm border border-blue-300/80">
         <div id="home-fb-callout-box"
           class="bg-gradient-to-r from-[#1877F2] via-[#166fe5] to-[#0d5bd9] text-white px-3.5 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
@@ -787,11 +920,6 @@
             <h3 id="fb-banner-title" class="font-display text-sm sm:text-base font-extrabold text-white leading-tight">
               ჩვენი ოფიციალური გვერდები
             </h3>
-            <span class="inline-flex items-center gap-1.5 bg-black/25 px-2.5 py-1 rounded-xl border border-white/25 text-xs font-bold text-white whitespace-nowrap shrink-0">
-              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-              <span>⏰</span>
-              <span id="live-clock" class="font-mono-num font-bold tracking-wider">00:00:00</span>
-            </span>
             <p id="fb-banner-subtitle" class="hidden"></p>
           </div>
 
@@ -881,17 +1009,14 @@
             <span>Telegram</span>
           </a>
 
-          <!-- Wishlist Quick View Button -->
-          <button id="toolbar-wishlist-btn" type="button"
-            class="min-h-[36px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-bold flex items-center gap-1.5 active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="ჩემი შენახული" aria-label="ჩემი შენახული">
-            <svg class="w-4 h-4 text-rose-600 fill-current shrink-0" viewBox="0 0 24 24">
-              <path
-                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-            <span id="toolbar-wishlist-label">ჩემი შენახული</span>
-            <span id="toolbar-wishlist-badge"
-              class="wishlist-count-badge px-1.5 py-0.5 text-[10px] font-black rounded-full bg-rose-600 text-white leading-none">0</span>
+          <!-- Calculator Quick View Button -->
+          <button id="toolbar-calculator-btn" type="button"
+            class="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex items-center gap-1.5 active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+            title="ფასის გამომთვლელი (კალკულატორი • 2+ ნივთის დაჯამება)" aria-label="ფასის გამომთვლელი კალკულატორი">
+            <span>🧮</span>
+            <span id="toolbar-calculator-label">კალკულატორი</span>
+            <span id="toolbar-calc-badge"
+              class="calc-count-badge hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-amber-600 text-white leading-none">0</span>
           </button>
 
           <!-- Store Share Button -->
@@ -906,112 +1031,14 @@
             <span>გაზიარება</span>
           </button>
 
-          <!-- Live In-Site Chat & AI Assistant Bot Button -->
-          <button id="toolbar-open-chat-btn" type="button"
-            class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border border-emerald-500/80 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="მისწერეთ გამყიდველს ან ხელოვნური ინტელექტის (AI) ბოტს პირდაპირ საიტზე">
-            <span>🤖💬</span>
-            <span id="toolbar-open-chat-label">ჩატი / AI ბოტი</span>
-            <span id="toolbar-chat-unread-badge"
-              class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-red-600 text-white leading-none">0</span>
-          </button>
-
-          <button id="toolbar-sales-notifications-btn" type="button"
-            class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white border border-amber-400/80 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="დამტკიცებული განვადებები და გაყიდვების შეტყობინებები">
-            <span>🔔🏦</span>
-            <span>განვადებები / გაყიდვები</span>
-            <span id="toolbar-sales-unread-badge"
-              class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-red-600 text-white leading-none animate-bounce">0</span>
-          </button>
-
           <button id="toolbar-visitors-stats-btn" type="button"
-            class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white border border-indigo-400/80 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
+            class="owner-only-admin-el min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white border border-indigo-400/80 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
             title="ვიზიტორების და ლოკაციების სტატისტიკა (საქართველოს რეგიონები, ქალაქები და მსოფლიო)">
             <span>🌍📊</span>
             <span>ვიზიტორები / ლოკაცია</span>
             <span id="toolbar-visitors-count-badge"
               class="px-1.5 py-0.5 text-[10px] font-black rounded-full bg-emerald-500 text-white leading-none">1</span>
           </button>
-
-          <button id="toolbar-dilo-tracking-btn" type="button"
-            class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F6AA02] via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-zinc-950 border border-amber-300 text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="ახალი შეკვეთა და თვალთვალი — Dilo Delivery (dilo.ge/send)">
-            <span>🚚📦</span>
-            <span>Dilo.ge შეკვეთა / გაგზავნა</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3. მესამე რიგში (ოფიციალური გვერდების ქვემოთ): "ყველა პროდუქტი" და კატეგორიების გრაფა + სორტირება -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div id="category-tabs-bar"
-          class="flex flex-wrap items-center gap-1.5 p-1.5 bg-stone-100 rounded-xl border border-zinc-200/70"
-          role="tablist" aria-label="კატეგორიების ფილტრი">
-          <button type="button" role="tab" aria-selected="true" data-category="all" id="cat-btn-all"
-            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition theme-bg shadow-sm cursor-pointer">
-            ყველა პროდუქტი
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="karaoke" id="cat-btn-karaoke"
-            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
-            კარაოკე დინამიკები
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="solar" id="cat-btn-solar"
-            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
-            სოლარ გენერატორები
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="bundle" id="cat-btn-bundle"
-            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
-            კომბო ნაკრები
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="microphone" id="cat-btn-microphone"
-            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 cursor-pointer">
-            მიკროფონი
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="wishlist" id="cat-btn-wishlist"
-            class="category-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 fast-transition text-zinc-600 hover:text-zinc-950 flex items-center gap-1.5 cursor-pointer">
-            <svg class="w-3.5 h-3.5 text-rose-500 fill-current shrink-0" viewBox="0 0 24 24">
-              <path
-                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-            <span id="cat-wishlist-label">ჩემი შენახული</span>
-            <span id="cat-wishlist-count-badge"
-              class="wishlist-count-badge px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-700 leading-none">0</span>
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
-          <button id="toggle-cat-manager-btn" type="button"
-            class="owner-only-admin-el min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-extrabold text-amber-950 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer shadow-xs"
-            title="გრაფების (კატეგორიების) დამატება, ნაწერის ფერის შეცვლა და უკან საღებავის ჩასხმა">
-            <span>📂🎨</span>
-            <span>+ გრაფის დამატება / ფერები</span>
-          </button>
-
-          <button id="top-open-live-banner-manager-btn" type="button"
-            class="owner-only-admin-el min-h-[38px] px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-xs font-extrabold text-blue-950 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer shadow-xs"
-            title="საათის და ამინდის გრაფის (შავი ზოლის) ფერის შეცვლა, ნაწერების გადაადგილება, წაშლა და ახლიდან დამატება">
-            <span>⏰☀️🎨</span>
-            <span>საათის/ამინდის გრაფის მართვა</span>
-          </button>
-
-          <button id="quick-add-product-btn" type="button"
-            class="min-h-[38px] px-3.5 py-1.5 rounded-xl border theme-border theme-bg-soft text-xs font-semibold text-zinc-900 hover:bg-stone-100 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer">
-            <svg class="w-4 h-4 theme-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span id="quick-add-btn-text">პროდუქტის დამატება</span>
-          </button>
-
-          <label id="sort-select-label" for="sort-select"
-            class="text-xs text-zinc-500 whitespace-nowrap hidden sm:inline">სორტირება:</label>
-          <select id="sort-select"
-            class="min-h-[38px] px-3 py-1.5 rounded-xl bg-stone-100 border border-zinc-200/80 text-xs font-semibold text-zinc-800 focus:outline-none focus:border-zinc-400">
-            <option id="sort-opt-featured" value="featured">პოპულარული</option>
-            <option id="sort-opt-price-asc" value="price-asc">ფასი: ზრდადი</option>
-            <option id="sort-opt-price-desc" value="price-desc">ფასი: კლებადი</option>
-            <option id="sort-opt-discount" value="discount">მაქსიმალური დანაზოგი</option>
-          </select>
         </div>
       </div>
 
@@ -1109,16 +1136,6 @@
                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
             <span>მართვის პანელი</span>
-          </button>
-
-          <!-- DIRECT OWNER CHAT INBOX BUTTON (💬 კლიენტების შეტყობინებები) -->
-          <button id="open-owner-chat-inbox-btn" type="button"
-            class="owner-only-admin-el min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="კლიენტების მოწერილი შეტყობინებების ნახვა და პასუხის გაცემა">
-            <span>💬</span>
-            <span>შეტყობინებები</span>
-            <span id="owner-chat-unread-badge"
-              class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">0</span>
           </button>
 
           <!-- DIRECT BANKS & INSTALLMENTS CODES ADMIN BUTTON (🏦 ბანკები & განვადება) -->
@@ -1981,10 +1998,10 @@
           </div>
         </div>
 
-        <!-- MOVABLE BLOCK 5: SHOPPING PRICE CALCULATOR (disabled) -->
+        <!-- MOVABLE BLOCK 5: SHOPPING PRICE CALCULATOR (ჩატანილია სულ ქვემოთ) -->
         <div id="shopping-calculator-box" data-home-block="price-calculator"
           data-block-label="🧮 ფასის გამომთვლელი (კალკულატორი)"
-          class="hidden movable-page-block max-w-4xl mx-auto rounded-2xl bg-white border border-amber-300 shadow-md p-2.5 sm:p-3.5 space-y-2.5 relative overflow-hidden transition-all duration-300">
+          class="movable-page-block max-w-4xl mx-auto rounded-2xl bg-white border border-amber-300 shadow-md p-2.5 sm:p-3.5 space-y-2.5 relative overflow-hidden transition-all duration-300">
           <!-- Top Header & Badge -->
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-100">
             <div class="flex items-center gap-2 min-w-0">
@@ -2384,33 +2401,6 @@
           ყველა ტრანზაქცია და პერსონალური მონაცემი დაცულია საქართველოს კანონმდებლობისა და საბანკო სტანდარტების
           შესაბამისად.
         </div>
-      </div>
-
-      <!-- Bottom About Us, Warranty & Return Policy Buttons (Moved from Header) -->
-      <div class="pt-4 mt-4 border-t border-zinc-200/60 flex flex-wrap items-center justify-center gap-2">
-        <button id="header-about-btn" type="button" data-open-info-page="about"
-          onclick="window.openAboutModal && window.openAboutModal()"
-          class="min-h-[34px] px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 border border-zinc-300 text-xs font-black inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap cursor-pointer"
-          title="ჩვენ შესახებ — მაღაზიის ინფორმაცია, გარანტიები და პოლიტიკა" aria-label="ჩვენ შესახებ">
-          <span>ℹ️</span>
-          <span>ჩვენ შესახებ</span>
-        </button>
-
-        <button id="header-warranty-btn" type="button" data-open-info-page="warranty"
-          onclick="window.openWarrantyModal && window.openWarrantyModal()"
-          class="min-h-[34px] px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white border border-emerald-400 text-xs font-black inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap cursor-pointer"
-          title="ოფიციალური გარანტიები, მიწოდება და კონფიდენციალურობის პოლიტიკა" aria-label="გარანტია და პოლიტიკა">
-          <span>🛡️</span>
-          <span>გარანტია &amp; პოლიტიკა</span>
-        </button>
-
-        <button id="header-return-policy-btn" type="button" data-open-info-page="returns"
-          onclick="window.openReturnPolicyModal && window.openReturnPolicyModal()"
-          class="min-h-[34px] px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 border border-amber-400 text-xs font-black inline-flex items-center gap-1.5 shadow-2xs active:scale-[0.98] fast-transition whitespace-nowrap cursor-pointer"
-          title="ნივთის უკან დაბრუნებისა და შეცვლის პოლიტიკა (14 დღე)" aria-label="ნივთის უკან დაბრუნების პოლიტიკა">
-          <span>🔄</span>
-          <span>დაბრუნების პოლიტიკა</span>
-        </button>
       </div>
 
       <!-- Bottom Copyright & Quick Links Bar -->
@@ -4180,6 +4170,13 @@
               </a>
             </div>
           </div>
+
+          <!-- Add to Calculator from Modal -->
+          <button id="modal-add-to-calc-btn" type="button"
+            class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-2xs active:scale-[0.98] fast-transition cursor-pointer">
+            <span class="text-base">🧮</span>
+            <span>+ ფასის გამომთვლელში (კალკულატორში) დამატება</span>
+          </button>
 
           <!-- Message the Seller Button at the Very Bottom -->
           <button type="button" id="modal-quick-order-btn"
@@ -6707,10 +6704,12 @@
     <div class="w-full max-w-md rounded-3xl bg-white shadow-2xl border-2 border-amber-400 overflow-hidden">
       <div class="bg-zinc-950 text-white px-5 py-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center text-lg font-black">📱</span>
+          <span
+            class="w-9 h-9 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center text-lg font-black">📱</span>
           <div>
             <h3 id="inst-phone-gate-title" class="text-sm sm:text-base font-black text-white">განვადებაზე გადასვლა</h3>
-            <p id="inst-phone-gate-bank" class="text-[11px] text-amber-300 font-semibold">შეიყვანეთ ნომერი და გადადით ბანკში</p>
+            <p id="inst-phone-gate-bank" class="text-[11px] text-amber-300 font-semibold">შეიყვანეთ ნომერი და გადადით
+              ბანკში</p>
           </div>
         </div>
         <button type="button" id="close-inst-phone-gate-btn"
@@ -6720,8 +6719,10 @@
       </div>
       <div class="p-5 space-y-4">
         <div class="rounded-2xl bg-stone-50 border border-zinc-200 p-3 flex items-center justify-between gap-2">
-          <span id="inst-phone-gate-prod" class="text-xs sm:text-sm font-black text-zinc-900 line-clamp-1">პროდუქტი</span>
-          <span id="inst-phone-gate-price" class="text-sm sm:text-base font-black text-emerald-700 font-mono-num shrink-0">0 ₾</span>
+          <span id="inst-phone-gate-prod"
+            class="text-xs sm:text-sm font-black text-zinc-900 line-clamp-1">პროდუქტი</span>
+          <span id="inst-phone-gate-price"
+            class="text-sm sm:text-base font-black text-emerald-700 font-mono-num shrink-0">0 ₾</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
           <div class="sm:col-span-5">
@@ -6735,7 +6736,8 @@
             <label for="inst-phone-gate-input" class="block text-xs font-extrabold text-zinc-700 mb-1.5">
               📱 ტელეფონის ნომერი <span class="text-rose-600">*</span>
             </label>
-            <input type="tel" id="inst-phone-gate-input" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
+            <input type="tel" id="inst-phone-gate-input" placeholder="მაგ: 551 58 85 79" inputmode="tel"
+              autocomplete="tel"
               class="w-full text-sm sm:text-base font-black text-zinc-950 bg-white px-3.5 py-2.5 rounded-xl border-2 border-zinc-300 focus:outline-none focus:border-amber-500 font-mono-num" />
           </div>
         </div>
@@ -7675,7 +7677,8 @@
               <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-700 mb-1">
                 📱 ტელეფონის ნომერი <span class="text-rose-600 font-black">*</span>:
               </label>
-              <input type="tel" id="bog-inst-customer-phone" placeholder="მაგ: 551 58 85 79" inputmode="tel" autocomplete="tel"
+              <input type="tel" id="bog-inst-customer-phone" placeholder="მაგ: 551 58 85 79" inputmode="tel"
+                autocomplete="tel"
                 class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num" />
             </div>
           </div>
@@ -14221,6 +14224,17 @@
                           <span>${strings.cardShareBtn}</span>
                         </button>
                       </div>
+
+                      <!-- 1-Click Add to Shopping Price Calculator Button -->
+                      <button
+                        type="button"
+                        data-calc-add-id="${rawProduct.id}"
+                        class="w-full min-h-[36px] px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 fast-transition shadow-2xs cursor-pointer"
+                        title="დაამატეთ ფასის გამომთვლელში (კალკულატორში) 2 ან მეტი ნივთის დასაჯამებლად"
+                      >
+                        <span class="text-sm">🧮</span>
+                        <span>+ კალკულატორში დამატება</span>
+                      </button>
 
                       <!-- Dilo Delivery Official Courier Banner at the Very Bottom of Product Card -->
                       <div class="p-2.5 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border border-orange-200/90 flex items-center justify-between gap-2 shadow-2xs">
@@ -25403,38 +25417,10 @@
           }
           renderAllChatWidgets();
           renderUserAuthUI();
-          const ownerUnreadBadge = document.getElementById('owner-chat-unread-badge');
-          if (ownerUnreadBadge) {
-            const totalSellerUnread = (chatAllConversations || []).reduce(
-              (sum, c) => sum + (Number(c && c.unreadForSeller) || 0),
-              0
-            );
-            ownerUnreadBadge.textContent = String(totalSellerUnread);
-            ownerUnreadBadge.classList.toggle('hidden', totalSellerUnread <= 0);
-          }
         } catch (err) {
           console.warn('Chat fetch warning:', err);
         }
       }
-
-      const openOwnerChatInboxBtn = document.getElementById('open-owner-chat-inbox-btn');
-      if (openOwnerChatInboxBtn) {
-        openOwnerChatInboxBtn.addEventListener('click', () => {
-          chatActiveRole = 'seller';
-          if (typeof renderAllChatWidgets === 'function') renderAllChatWidgets();
-          fetchChatStateFromServer();
-          const sellerBox = document.getElementById('home-seller-chat-box');
-          if (sellerBox) {
-            sellerBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-      }
-
-      setInterval(() => {
-        if (!document.hidden && !document.body.classList.contains('customer-view-mode')) {
-          fetchChatStateFromServer();
-        }
-      }, 12000);
 
       function markCurrentChatAsRead() {
         const targetSessionId =
