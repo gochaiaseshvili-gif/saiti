@@ -211,6 +211,9 @@
     body.customer-view-mode #quick-add-product-btn,
     body.customer-view-mode [data-direct-card-upload-label],
     body.customer-view-mode [data-card-visibility-label],
+    body.customer-view-mode [data-card-pin-id],
+    body.customer-view-mode [data-card-move-up-id],
+    body.customer-view-mode [data-card-move-down-id],
     body.customer-view-mode [data-quick-edit-id],
     body.customer-view-mode #modal-direct-5photo-label,
     body.customer-view-mode #modal-edit-product-btn,
@@ -13749,6 +13752,12 @@
           filtered.sort((a, b) => b.newPrice - a.newPrice);
         } else if (sortMode === 'discount') {
           filtered.sort((a, b) => b.oldPrice - b.newPrice - (a.oldPrice - a.newPrice));
+        } else {
+          filtered.sort((a, b) => {
+            const ap = a && a.pinned ? 1 : 0;
+            const bp = b && b.pinned ? 1 : 0;
+            return bp - ap;
+          });
         }
 
         resultsCountLabel.textContent = strings.resultsCount.replace('{count}', filtered.length);
@@ -13898,7 +13907,28 @@
                       />
                       <!-- Direct 1-Click 5-Photos Multi-Upload + Visibility Checkbox + Quick Edit Buttons -->
                       ${rawProduct.hidden ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-lg bg-amber-500 text-zinc-950 text-[10px] font-black shadow-sm">👁️‍🗨️ დამალულია (მხოლოდ ჩემთან)</span>` : ''}
-                      <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                      <div class="absolute top-3 right-3 flex flex-wrap items-center justify-end gap-1.5 max-w-[82%]">
+                        <button
+                          type="button"
+                          data-card-pin-id="${rawProduct.id}"
+                          title="${rawProduct.pinned ? 'მოხსენით ჩამაგრება' : 'ჩაამაგრეთ საწყის გვერდზე თავში (რჩეული)'}"
+                          class="min-h-[36px] px-2 py-1 rounded-lg ${rawProduct.pinned ? 'bg-amber-400 border-amber-500 text-zinc-950' : 'bg-white/95 border-zinc-200 text-zinc-800 hover:bg-amber-100'} border text-[11px] font-extrabold flex items-center gap-1 shadow-sm fast-transition cursor-pointer"
+                        >
+                          <span>📌</span>
+                          <span>${rawProduct.pinned ? 'ჩამაგრებულია' : 'ჩამაგრება'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-card-move-up-id="${rawProduct.id}"
+                          title="ზევით აწევა (1 პოზიციით წინ)"
+                          class="min-h-[36px] px-2 py-1 rounded-lg bg-white/95 hover:bg-zinc-900 text-zinc-800 hover:text-white border border-zinc-200 text-[11px] font-black flex items-center justify-center shadow-sm fast-transition cursor-pointer"
+                        >⬆️</button>
+                        <button
+                          type="button"
+                          data-card-move-down-id="${rawProduct.id}"
+                          title="ქვევით ჩამოწევა (1 პოზიციით უკან)"
+                          class="min-h-[36px] px-2 py-1 rounded-lg bg-white/95 hover:bg-zinc-900 text-zinc-800 hover:text-white border border-zinc-200 text-[11px] font-black flex items-center justify-center shadow-sm fast-transition cursor-pointer"
+                        >⬇️</button>
                         <label
                           data-card-visibility-label="true"
                           title="მოხსენით პტიჩკა, რომ ნივთი დაიმალოს მყიდველებისთვის და მხოლოდ თქვენთან ჩანდეს"
@@ -18061,6 +18091,62 @@
           e.stopPropagation();
           const prodId = quickOrderBtn.getAttribute('data-quick-order-id');
           openQuickOrderModal(prodId);
+          return;
+        }
+        const pinBtn = e.target.closest('[data-card-pin-id]');
+        if (pinBtn) {
+          e.stopPropagation();
+          const prodId = pinBtn.getAttribute('data-card-pin-id');
+          const idx = productsList.findIndex((p) => p.id === prodId);
+          if (idx !== -1) {
+            const prod = productsList[idx];
+            prod.pinned = !prod.pinned;
+            if (prod.pinned) {
+              productsList.splice(idx, 1);
+              const firstUnpinnedIdx = productsList.findIndex((p) => !p.pinned);
+              if (firstUnpinnedIdx === -1) {
+                productsList.push(prod);
+              } else {
+                productsList.splice(firstUnpinnedIdx, 0, prod);
+              }
+            }
+            renderProducts();
+            if (typeof renderCpProductsList === 'function') renderCpProductsList();
+            saveStateEverywhere({ immediate: true });
+            showCpToast(prod.pinned ? '📌 ნივთი ჩამაგრდა საწყის გვერდზე თავში!' : '📌 ჩამაგრება მოიხსნა.');
+          }
+          return;
+        }
+        const moveUpBtn = e.target.closest('[data-card-move-up-id]');
+        if (moveUpBtn) {
+          e.stopPropagation();
+          const prodId = moveUpBtn.getAttribute('data-card-move-up-id');
+          const idx = productsList.findIndex((p) => p.id === prodId);
+          if (idx > 0) {
+            const temp = productsList[idx - 1];
+            productsList[idx - 1] = productsList[idx];
+            productsList[idx] = temp;
+            renderProducts();
+            if (typeof renderCpProductsList === 'function') renderCpProductsList();
+            saveStateEverywhere({ immediate: true });
+            showCpToast('⬆️ ნივთი გადაადგილდა წინ!');
+          }
+          return;
+        }
+        const moveDownBtn = e.target.closest('[data-card-move-down-id]');
+        if (moveDownBtn) {
+          e.stopPropagation();
+          const prodId = moveDownBtn.getAttribute('data-card-move-down-id');
+          const idx = productsList.findIndex((p) => p.id === prodId);
+          if (idx !== -1 && idx < productsList.length - 1) {
+            const temp = productsList[idx + 1];
+            productsList[idx + 1] = productsList[idx];
+            productsList[idx] = temp;
+            renderProducts();
+            if (typeof renderCpProductsList === 'function') renderCpProductsList();
+            saveStateEverywhere({ immediate: true });
+            showCpToast('⬇️ ნივთი გადაადგილდა უკან!');
+          }
           return;
         }
         const quickEditBtn = e.target.closest('[data-quick-edit-id]');
