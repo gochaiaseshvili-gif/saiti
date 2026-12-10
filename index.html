@@ -11854,6 +11854,9 @@
         }
 
         document.documentElement.lang = currentLang;
+        if (currentLang !== 'ka' && typeof scheduleFullSiteTranslation === 'function') {
+          scheduleFullSiteTranslation(currentLang);
+        }
       }
 
       function setLanguage(lang) {
@@ -11879,7 +11882,276 @@
         if (wlModal && !wlModal.classList.contains('hidden')) {
           renderWishlistModalContent();
         }
+        if (typeof scheduleFullSiteTranslation === 'function') {
+          scheduleFullSiteTranslation(currentLang);
+        }
       }
+
+      // ========================================================================================
+      // FULL-SITE AUTO TRANSLATOR (KA <-> EN / RU) FOR ALL UI, PRODUCTS, DESCRIPTIONS & MODALS
+      // ========================================================================================
+      const __origKaTextMap = new WeakMap();
+      const __origKaAttrMap = new WeakMap();
+      let __i18nCache = {};
+      try {
+        __i18nCache = JSON.parse(localStorage.getItem('vv_auto_i18n_v1') || '{}') || {};
+      } catch (e) {
+        __i18nCache = {};
+      }
+
+      const __STATIC_I18N_DICT = {
+        en: {
+          'იყიდება საინტერესო ნივთები': 'Interesting Items for Sale',
+          'შესვლა': 'Sign In',
+          'გასვლა': 'Sign Out',
+          'ჩვენი ოფიციალური გვერდები': 'Our Official Pages',
+          'Facebook გვერდი': 'Facebook Page',
+          'გაზიარება': 'Share',
+          'ყველა პროდუქტი': 'All Products',
+          'კარაოკე დინამიკები': 'Karaoke Speakers',
+          'სოლარ გენერატორები': 'Solar Generators',
+          'კომბო ნაკრები': 'Combo Sets',
+          'მიკროფონი': 'Microphones',
+          'ჩემი შენახული': 'My Saved',
+          'პროდუქტის დამატება': 'Add Product',
+          'სორტირება:': 'Sort:',
+          'პოპულარული': 'Popular',
+          'ფასი: ზრდადი': 'Price: Low to High',
+          'ფასი: კლებადი': 'Price: High to Low',
+          'მაქსიმალური დანაზოგი': 'Max Discount',
+          'უკან': 'Back',
+          'AI ბოტი / ჩატი': 'AI Bot / Chat',
+          'დარეკვა': 'Call',
+          '🚚 სწრაფი მიწოდება მთელ საქართველოში': '🚚 Fast delivery across Georgia',
+          '💳 ონლაინ განვადება (BOG • TBC • კრედო)': '💳 Online Installment (BOG • TBC • Credo)',
+          '🛡️ 12-თვიანი ოფიციალური გარანტია': '🛡️ 12-Month Official Warranty',
+          'მიწოდება მთელ საქართველოში': 'Delivery across Georgia',
+          'განვადება / ადგილზე გადახდა': 'Installment / Cash on Delivery',
+          '24 თვე გარანტია': '24 Months Warranty',
+          'სწრაფი შეკვეთა 1 დაჭერით': '1-Click Quick Order',
+          'თქვენი სახელი': 'Your Name',
+          'ტელეფონის ნომერი *': 'Phone Number *',
+          'ქალაქი / მიწოდების მისამართი': 'City / Delivery Address',
+          'კომენტარი კურიერისთვის (არასავალდებულო)': 'Courier Note (Optional)',
+          'გადახდის ან განვადების მეთოდი (აირჩიეთ ბანკი)': 'Payment or Installment Method (Select Bank)',
+          'განვადების ვადის კალკულატორი:': 'Installment Term Calculator:',
+          'თვეში გადასახდელი:': 'Monthly Payment:',
+          'დახურვა': 'Close',
+          'გაგზავნა': 'Send',
+          'Google / Gmail-ით შესვლა': 'Sign in with Google / Gmail'
+        },
+        ru: {
+          'იყიდება საინტერესო ნივთები': 'Интересные товары на продажу',
+          'შესვლა': 'Войти',
+          'გასვლა': 'Выйти',
+          'ჩვენი ოფიციალური გვერდები': 'Наши официальные страницы',
+          'Facebook გვერდი': 'Страница Facebook',
+          'გაზიარება': 'Поделиться',
+          'ყველა პროდუქტი': 'Все товары',
+          'კარაოკე დინამიკები': 'Караоке колонки',
+          'სოლარ გენერატორები': 'Солнечные генераторы',
+          'კომბო ნაკრები': 'Комбо наборы',
+          'მიკროფონი': 'Микрофоны',
+          'ჩემი შენახული': 'Избранное',
+          'პროდუქტის დამატება': 'Добавить товар',
+          'სორტირება:': 'Сортировка:',
+          'პოპულარული': 'Популярные',
+          'ფასი: ზრდადი': 'Цена: по возрастанию',
+          'ფასი: კლებადი': 'Цена: по убыванию',
+          'მაქსიმალური დანაზოგი': 'Макс. скидка',
+          'უკან': 'Назад',
+          'AI ბოტი / ჩატი': 'AI Бот / Чат',
+          'დარეკვა': 'Позвонить',
+          '🚚 სწრაფი მიწოდება მთელ საქართველოში': '🚚 Быстрая доставка по всей Грузии',
+          '💳 ონლაინ განვადება (BOG • TBC • კრედო)': '💳 Онлайн рассрочка (BOG • TBC • Credo)',
+          '🛡️ 12-თვიანი ოფიციალური გარანტია': '🛡️ Официальная гарантия 12 месяцев',
+          'მიწოდება მთელ საქართველოში': 'Доставка по всей Грузии',
+          'განვადება / ადგილზე გადახდა': 'Рассрочка / Оплата при получении',
+          '24 თვე გარანტია': 'Гарантия 24 месяца',
+          'სწრაფი შეკვეთა 1 დაჭერით': 'Быстрый заказ в 1 клик',
+          'თქვენი სახელი': 'Ваше имя',
+          'ტელეფონის ნომერი *': 'Номер телефона *',
+          'ქალაქი / მიწოდების მისამართი': 'Город / Адрес доставки',
+          'კომენტარი კურიერისთვის (არასავალდებულო)': 'Комментарий курьеру (необязательно)',
+          'გადახდის ან განვადების მეთოდი (აირჩიეთ ბანკი)': 'Способ оплаты или рассрочки (выберите банк)',
+          'განვადების ვადის კალკულატორი:': 'Калькулятор срока рассрочки:',
+          'თვეში გადასახდელი:': 'Ежемесячный платеж:',
+          'დახურვა': 'Закрыть',
+          'გაგზავნა': 'Отправить',
+          'Google / Gmail-ით შესვლა': 'Войти через Google / Gmail'
+        }
+      };
+
+      const __KA_REGEX = /[\u10A0-\u10FF]/;
+      let __translateTimer = null;
+      let __isApplyingTranslation = false;
+
+      function isExcludedFromAutoTranslate(node) {
+        const el = node.nodeType === 1 ? node : node.parentElement;
+        if (!el) return true;
+        if (el.closest('script, style, noscript, textarea, [contenteditable="true"], #header-lang-select, .owner-only-admin-el, #admin-panel-modal, #inline-cat-manager-panel, #inline-site-colors-panel, #inline-live-banner-manager-panel')) {
+          return true;
+        }
+        return false;
+      }
+
+      function saveI18nCacheSoon() {
+        try {
+          localStorage.setItem('vv_auto_i18n_v1', JSON.stringify(__i18nCache));
+        } catch (e) { }
+      }
+
+      async function translateMissingStrings(stringsList, targetLang) {
+        if (!stringsList.length || (targetLang !== 'en' && targetLang !== 'ru')) return;
+        const langMap = __i18nCache[targetLang] || (__i18nCache[targetLang] = {});
+        const missing = stringsList.filter((s) => !langMap[s] && !(__STATIC_I18N_DICT[targetLang] && __STATIC_I18N_DICT[targetLang][s]));
+        if (!missing.length) return;
+
+        const unique = Array.from(new Set(missing)).slice(0, 60);
+        const batchSize = 10;
+        for (let i = 0; i < unique.length; i += batchSize) {
+          const chunk = unique.slice(i, i + batchSize);
+          await Promise.all(
+            chunk.map(async (src) => {
+              try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ka&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(src)}`;
+                const r = await fetch(url);
+                if (!r.ok) return;
+                const json = await r.json();
+                if (Array.isArray(json) && Array.isArray(json[0])) {
+                  const translated = json[0].map((part) => (part && part[0] ? part[0] : '')).join('').trim();
+                  if (translated) {
+                    langMap[src] = translated;
+                  }
+                }
+              } catch (e) { }
+            })
+          );
+        }
+        saveI18nCacheSoon();
+      }
+
+      function lookupTranslation(rawStr, targetLang) {
+        const trimmed = String(rawStr || '').trim();
+        if (!trimmed) return rawStr;
+        const dict = __STATIC_I18N_DICT[targetLang] || {};
+        if (dict[trimmed]) return rawStr.replace(trimmed, dict[trimmed]);
+        const cached = (__i18nCache[targetLang] && __i18nCache[targetLang][trimmed]) || '';
+        if (cached) return rawStr.replace(trimmed, cached);
+        return null;
+      }
+
+      async function runFullSiteTranslation(targetLang) {
+        if (__isApplyingTranslation) return;
+        __isApplyingTranslation = true;
+        try {
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+          const textNodes = [];
+          let n;
+          while ((n = walker.nextNode())) {
+            if (!n.nodeValue || !n.nodeValue.trim()) continue;
+            if (isExcludedFromAutoTranslate(n)) continue;
+            if (!__origKaTextMap.has(n) && __KA_REGEX.test(n.nodeValue)) {
+              __origKaTextMap.set(n, n.nodeValue);
+            }
+            if (__origKaTextMap.has(n)) {
+              textNodes.push(n);
+            }
+          }
+
+          const attrTargets = [];
+          document.querySelectorAll('input[placeholder], textarea[placeholder], [title], [aria-label]').forEach((el) => {
+            if (isExcludedFromAutoTranslate(el)) return;
+            let saved = __origKaAttrMap.get(el);
+            ['placeholder', 'title', 'aria-label'].forEach((attr) => {
+              const val = el.getAttribute(attr);
+              if (val && __KA_REGEX.test(val)) {
+                if (!saved) {
+                  saved = {};
+                  __origKaAttrMap.set(el, saved);
+                }
+                if (!saved[attr]) saved[attr] = val;
+              }
+            });
+            if (saved) attrTargets.push({ el, saved });
+          });
+
+          if (targetLang === 'ka') {
+            for (const tn of textNodes) {
+              const orig = __origKaTextMap.get(tn);
+              if (orig && tn.nodeValue !== orig) tn.nodeValue = orig;
+            }
+            for (const item of attrTargets) {
+              Object.keys(item.saved).forEach((attr) => {
+                if (item.el.getAttribute(attr) !== item.saved[attr]) {
+                  item.el.setAttribute(attr, item.saved[attr]);
+                }
+              });
+            }
+            return;
+          }
+
+          const toTranslate = [];
+          for (const tn of textNodes) {
+            const orig = __origKaTextMap.get(tn);
+            const hit = lookupTranslation(orig, targetLang);
+            if (hit) {
+              if (tn.nodeValue !== hit) tn.nodeValue = hit;
+            } else {
+              toTranslate.push(orig.trim());
+            }
+          }
+          for (const item of attrTargets) {
+            Object.keys(item.saved).forEach((attr) => {
+              const orig = item.saved[attr];
+              const hit = lookupTranslation(orig, targetLang);
+              if (hit) {
+                if (item.el.getAttribute(attr) !== hit) item.el.setAttribute(attr, hit);
+              } else {
+                toTranslate.push(orig.trim());
+              }
+            });
+          }
+
+          if (toTranslate.length > 0) {
+            await translateMissingStrings(toTranslate, targetLang);
+            if (currentLang === targetLang) {
+              for (const tn of textNodes) {
+                const orig = __origKaTextMap.get(tn);
+                const hit = lookupTranslation(orig, targetLang);
+                if (hit && tn.nodeValue !== hit) tn.nodeValue = hit;
+              }
+              for (const item of attrTargets) {
+                Object.keys(item.saved).forEach((attr) => {
+                  const orig = item.saved[attr];
+                  const hit = lookupTranslation(orig, targetLang);
+                  if (hit && item.el.getAttribute(attr) !== hit) {
+                    item.el.setAttribute(attr, hit);
+                  }
+                });
+              }
+            }
+          }
+        } finally {
+          __isApplyingTranslation = false;
+        }
+      }
+
+      function scheduleFullSiteTranslation(targetLang) {
+        if (__translateTimer) clearTimeout(__translateTimer);
+        __translateTimer = setTimeout(() => {
+          runFullSiteTranslation(targetLang || currentLang || 'ka');
+        }, 60);
+      }
+
+      try {
+        const __i18nObserver = new MutationObserver(() => {
+          if (!__isApplyingTranslation && currentLang && currentLang !== 'ka') {
+            scheduleFullSiteTranslation(currentLang);
+          }
+        });
+        __i18nObserver.observe(document.body, { childList: true, subtree: true });
+      } catch (e) { }
 
       function applyStoreSettingsToDOM() {
         const cleanDigits = String(storeSettings.phoneDigits || '995551588579').replace(/\D/g, '') || '995551588579';
