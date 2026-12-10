@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T05:34:51.032Z",
+  "updatedAt": "2026-12-10T05:35:42.111Z",
   "users": {
     "usr_1796880867292_5sy9g": {
       "id": "usr_1796880867292_5sy9g",
@@ -12,6 +12,17 @@
       "sessionId": "cust_1794286370366_z920of",
       "createdAt": "2026-12-10T05:34:27.292Z",
       "lastLoginAt": "2026-12-10T05:34:51.032Z"
+    },
+    "usr_1796880942110_8jcii": {
+      "id": "usr_1796880942110_8jcii",
+      "name": "Google მომხმარებელი",
+      "email": "user.piqx@gmail.com",
+      "avatar": "https://lh3.googleusercontent.com/a/default-user=s96-c",
+      "socialProvider": "google",
+      "socialId": "goog_cust_1796849078023_gvpiqx",
+      "sessionId": "cust_1796849078023_gvpiqx",
+      "createdAt": "2026-12-10T05:35:42.110Z",
+      "lastLoginAt": "2026-12-10T05:35:42.110Z"
     }
   }
 }
