@@ -71,6 +71,14 @@ export default async function handler(req, res) {
 
     const action = String((req.query && req.query.action) || "").toLowerCase().trim();
 
+    if (req.method === "GET" && action === "config") {
+      return res.status(200).json({
+        ok: true,
+        googleClientId: String(process.env.GOOGLE_CLIENT_ID || "").trim(),
+        facebookAppId: String(process.env.FACEBOOK_APP_ID || "").trim(),
+      });
+    }
+
     if (req.method === "POST" && action === "logout") {
       return res.status(200).json({ ok: true });
     }

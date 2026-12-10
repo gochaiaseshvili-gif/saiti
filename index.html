@@ -57,6 +57,7 @@
 
   <!-- Pre-compiled static Tailwind CSS (replaces slow runtime cdn.tailwindcss.com) -->
   <link rel="stylesheet" href="/styles.css?v=1" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     :root {
@@ -24670,6 +24671,43 @@
         const socialContactInput = document.getElementById('auth-social-contact-input');
         const socialSubmitLabel = document.getElementById('auth-social-submit-label');
         let activeSocialProvider = 'google';
+        let oauthConfig = { googleClientId: '', facebookAppId: '' };
+
+        fetch('/api/auth/config')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((cfg) => {
+            if (cfg && cfg.ok) {
+              oauthConfig.googleClientId = String(cfg.googleClientId || '').trim();
+              oauthConfig.facebookAppId = String(cfg.facebookAppId || '').trim();
+            }
+          })
+          .catch(() => { });
+
+        function ensureFacebookSdkLoaded(appId) {
+          return new Promise((resolve, reject) => {
+            if (window.FB) {
+              try {
+                window.FB.init({ appId, cookie: true, xfbml: false, version: 'v19.0' });
+              } catch (e) { }
+              resolve(window.FB);
+              return;
+            }
+            window.fbAsyncInit = function () {
+              window.FB.init({ appId, cookie: true, xfbml: false, version: 'v19.0' });
+              resolve(window.FB);
+            };
+            const existing = document.getElementById('facebook-jssdk');
+            if (!existing) {
+              const js = document.createElement('script');
+              js.id = 'facebook-jssdk';
+              js.src = 'https://connect.facebook.net/en_US/sdk.js';
+              js.async = true;
+              js.defer = true;
+              js.onerror = () => reject(new Error('Facebook SDK load failed'));
+              document.head.appendChild(js);
+            }
+          });
+        }
 
         function openSocialInputPanel(provider) {
           activeSocialProvider = provider === 'facebook' ? 'facebook' : 'google';
@@ -24719,12 +24757,90 @@
 
         const googleBtn = document.getElementById('auth-login-google-btn');
         if (googleBtn) {
-          googleBtn.addEventListener('click', () => openSocialInputPanel('google'));
+          googleBtn.addEventListener('click', () => {
+            if (
+              oauthConfig.googleClientId &&
+              window.google &&
+              window.google.accounts &&
+              window.google.accounts.oauth2
+            ) {
+              try {
+                const tokenClient = window.google.accounts.oauth2.initTokenClient({
+                  client_id: oauthConfig.googleClientId,
+                  scope: 'openid email profile',
+                  prompt: 'select_account',
+                  callback: async (tokenResp) => {
+                    if (!tokenResp || !tokenResp.access_token) {
+                      openSocialInputPanel('google');
+                      return;
+                    }
+                    try {
+                      const uResp = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: `Bearer ${tokenResp.access_token}` }
+                      });
+                      const u = await uResp.json();
+                      if (u && (u.email || u.name)) {
+                        executeSocialLogin({
+                          provider: 'google',
+                          socialId: 'goog_' + (u.sub || u.email),
+                          name: u.name || u.email.split('@')[0],
+                          email: u.email || '',
+                          phone: chatCustomerPhone || '',
+                          avatar: u.picture || 'https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png',
+                          currentSessionId: chatCustomerSessionId
+                        });
+                        return;
+                      }
+                    } catch (err) { }
+                    openSocialInputPanel('google');
+                  }
+                });
+                tokenClient.requestAccessToken({ prompt: 'select_account' });
+                return;
+              } catch (err) { }
+            }
+            openSocialInputPanel('google');
+          });
         }
 
         const fbBtn = document.getElementById('auth-login-fb-btn');
         if (fbBtn) {
-          fbBtn.addEventListener('click', () => openSocialInputPanel('facebook'));
+          fbBtn.addEventListener('click', async () => {
+            if (oauthConfig.facebookAppId) {
+              try {
+                const FB = await ensureFacebookSdkLoaded(oauthConfig.facebookAppId);
+                FB.login(
+                  (loginResp) => {
+                    if (loginResp && loginResp.authResponse) {
+                      FB.api('/me', { fields: 'id,name,email,picture.type(square)' }, (profile) => {
+                        if (profile && profile.id) {
+                          const picUrl =
+                            (profile.picture && profile.picture.data && profile.picture.data.url) ||
+                            'https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg';
+                          executeSocialLogin({
+                            provider: 'facebook',
+                            socialId: 'fb_' + profile.id,
+                            name: profile.name || 'Facebook მომხმარებელი',
+                            email: profile.email || '',
+                            phone: chatCustomerPhone || '',
+                            avatar: picUrl,
+                            currentSessionId: chatCustomerSessionId
+                          });
+                        } else {
+                          openSocialInputPanel('facebook');
+                        }
+                      });
+                    } else {
+                      openSocialInputPanel('facebook');
+                    }
+                  },
+                  { scope: 'public_profile,email' }
+                );
+                return;
+              } catch (err) { }
+            }
+            openSocialInputPanel('facebook');
+          });
         }
 
         if (socialPanel) {

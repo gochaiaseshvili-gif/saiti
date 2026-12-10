@@ -15,6 +15,10 @@
       "destination": "/api/share"
     },
     {
+      "source": "/api/auth/config",
+      "destination": "/api/auth?action=config"
+    },
+    {
       "source": "/api/auth/social-login",
       "destination": "/api/auth?action=social-login"
     },
