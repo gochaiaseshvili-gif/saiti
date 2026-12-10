@@ -961,16 +961,6 @@
             <span>Telegram</span>
           </a>
 
-          <!-- Calculator Quick View Button -->
-          <button id="toolbar-calculator-btn" type="button"
-            class="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex items-center gap-1.5 active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
-            title="ფასის გამომთვლელი (კალკულატორი • 2+ ნივთის დაჯამება)" aria-label="ფასის გამომთვლელი კალკულატორი">
-            <span>🧮</span>
-            <span id="toolbar-calculator-label">კალკულატორი</span>
-            <span id="toolbar-calc-badge"
-              class="calc-count-badge hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-amber-600 text-white leading-none">0</span>
-          </button>
-
           <!-- Store Share Button -->
           <button id="header-share-btn" type="button"
             class="min-h-[36px] px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
@@ -1950,142 +1940,6 @@
           </div>
         </div>
 
-        <!-- MOVABLE BLOCK 5: SHOPPING PRICE CALCULATOR (ჩატანილია სულ ქვემოთ) -->
-        <div id="shopping-calculator-box" data-home-block="price-calculator"
-          data-block-label="🧮 ფასის გამომთვლელი (კალკულატორი)"
-          class="movable-page-block max-w-4xl mx-auto rounded-2xl bg-white border border-amber-300 shadow-md p-2.5 sm:p-3.5 space-y-2.5 relative overflow-hidden transition-all duration-300">
-          <!-- Top Header & Badge -->
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-100">
-            <div class="flex items-center gap-2 min-w-0">
-              <div
-                class="flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500 text-white shadow-xs text-base shrink-0">
-                <span>🧮</span>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-xs sm:text-sm font-black text-zinc-950 tracking-tight flex items-center gap-1.5">
-                    <span>ფასის კალკულატორი</span>
-                    <span
-                      class="px-1.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-black uppercase tracking-wider">2+
-                      ნივთი</span>
-                  </h2>
-                  <span class="hidden md:inline text-[11px] text-zinc-500">• აირჩიეთ ნივთები საერთო ფასისა და განვადების
-                    დასათვლელად</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Top Action: Clear -->
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" id="calc-clear-btn"
-                class="min-h-[28px] px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-zinc-700 hover:text-red-700 text-[11px] font-bold flex items-center gap-1 cursor-pointer active:scale-95 fast-transition"
-                title="კალკულატორის გასუფთავება">
-                <span>🗑️</span>
-                <span>გასუფთავება</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Product Selection Row & 1-Click Popular Combos -->
-          <div class="space-y-1.5 bg-amber-50/60 p-2 sm:p-2.5 rounded-xl border border-amber-200/80">
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
-              <label for="calc-product-select"
-                class="text-[11px] font-extrabold text-amber-950 shrink-0 flex items-center gap-1">
-                <span>➕</span>
-                <span>ნივთის დამატება:</span>
-              </label>
-              <div class="flex-1 min-w-0 flex gap-1.5">
-                <select id="calc-product-select"
-                  class="flex-1 min-w-0 w-full min-h-[32px] px-2.5 py-1 bg-white rounded-lg border border-amber-300 text-xs font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-2xs">
-                  <option value="">-- აირჩიეთ პროდუქტი კატალოგიდან --</option>
-                </select>
-                <button type="button" id="calc-add-selected-btn"
-                  class="min-h-[32px] px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-black flex items-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer shrink-0">
-                  <span>+ დამატება</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Popular 1-Click Combo Presets -->
-            <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
-              <span class="text-zinc-500 font-bold text-[10px]">წყვილები:</span>
-              <button type="button" data-calc-combo="karaoke-mic"
-                class="px-2 py-0.5 rounded-md bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold shadow-2xs active:scale-95 fast-transition cursor-pointer">
-                🎤 კარაოკე + მიკროფონი
-              </button>
-              <button type="button" data-calc-combo="solar-karaoke"
-                class="px-2 py-0.5 rounded-md bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold shadow-2xs active:scale-95 fast-transition cursor-pointer">
-                ⚡ სოლარ გენერატორი + კარაოკე
-              </button>
-              <button type="button" data-calc-combo="double-karaoke"
-                class="px-2 py-0.5 rounded-md bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold shadow-2xs active:scale-95 fast-transition cursor-pointer">
-                🔊 2 ცალი დინამიკი (TWS)
-              </button>
-            </div>
-          </div>
-
-          <!-- Dynamic List of Added Items -->
-          <div id="calc-items-list" class="space-y-1.5 max-h-[220px] overflow-y-auto pr-1">
-            <!-- Rendered via JS -->
-          </div>
-
-          <!-- Summary & Grand Total Calculations Panel -->
-          <div id="calc-summary-panel"
-            class="rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-              <!-- Col 1: Quantity and Savings -->
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-amber-100 text-[11px]">
-                <div class="flex items-center gap-1">
-                  <span>არჩეული:</span>
-                  <strong id="calc-sum-items-count" class="text-white font-mono-num font-bold text-xs">0 ნივთი</strong>
-                </div>
-                <div class="flex items-center gap-1">
-                  <span>ეკონომია:</span>
-                  <strong id="calc-sum-savings" class="text-emerald-200 font-mono-num font-extrabold text-xs">0
-                    ₾</strong>
-                </div>
-              </div>
-
-              <!-- Col 2: Total Price and Monthly Installment -->
-              <div
-                class="bg-black/20 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between md:justify-start gap-2.5 border border-white/20">
-                <div class="flex items-baseline gap-1.5">
-                  <span class="text-[10px] text-amber-200 uppercase font-black tracking-wider">ჯამი:</span>
-                  <span id="calc-sum-total-price"
-                    class="text-lg sm:text-xl font-black font-mono-num tracking-tight text-white drop-shadow-xs">
-                    0 ₾
-                  </span>
-                  <span id="calc-sum-old-price"
-                    class="text-xs font-semibold text-amber-200/80 line-through decoration-red-400 decoration-2 font-mono-num hidden">
-                    0 ₾
-                  </span>
-                </div>
-                <div id="calc-installment-note" class="text-[11px] font-bold text-emerald-200">
-                  💳 განვადება: ~<span id="calc-sum-monthly" class="font-mono-num font-extrabold text-white">0
-                    ₾</span>/თვე
-                </div>
-              </div>
-
-              <!-- Col 3: 1-Click Order Buttons for Selected Items -->
-              <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
-                <button type="button" id="calc-order-whatsapp-btn"
-                  class="flex-1 sm:flex-initial min-h-[32px] px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-[11px] font-black flex items-center justify-center gap-1.5 shadow-xs active:scale-95 fast-transition cursor-pointer whitespace-nowrap">
-                  <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
-                    <path
-                      d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.983.536 1.777.814 2.796.814 3.179 0 5.767-2.587 5.767-5.766.001-3.181-2.585-5.766-5.767-5.766zm9.969 5.766c0 5.485-4.464 9.948-9.969 9.948-1.745 0-3.376-.452-4.797-1.241l-5.234 1.371 1.397-5.099c-.917-1.488-1.435-3.238-1.435-5.079 0-5.485 4.464-9.948 9.969-9.948s9.969 4.463 9.969 9.948z" />
-                  </svg>
-                  <span>WhatsApp შეკვეთა</span>
-                </button>
-
-                <a id="calc-call-gocha-link" href="tel:+995551588579"
-                  class="flex-1 sm:flex-initial min-h-[32px] px-2.5 py-1 rounded-lg bg-white/95 hover:bg-white text-zinc-900 text-[11px] font-extrabold flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition whitespace-nowrap">
-                  <span>📞</span>
-                  <span>+995 551 58 85 79</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -4122,13 +3976,6 @@
               </a>
             </div>
           </div>
-
-          <!-- Add to Calculator from Modal -->
-          <button id="modal-add-to-calc-btn" type="button"
-            class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-2xs active:scale-[0.98] fast-transition cursor-pointer">
-            <span class="text-base">🧮</span>
-            <span>+ ფასის გამომთვლელში (კალკულატორში) დამატება</span>
-          </button>
 
           <!-- Message the Seller Button at the Very Bottom -->
           <button type="button" id="modal-quick-order-btn"
@@ -14176,17 +14023,6 @@
                           <span>${strings.cardShareBtn}</span>
                         </button>
                       </div>
-
-                      <!-- 1-Click Add to Shopping Price Calculator Button -->
-                      <button
-                        type="button"
-                        data-calc-add-id="${rawProduct.id}"
-                        class="w-full min-h-[36px] px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 fast-transition shadow-2xs cursor-pointer"
-                        title="დაამატეთ ფასის გამომთვლელში (კალკულატორში) 2 ან მეტი ნივთის დასაჯამებლად"
-                      >
-                        <span class="text-sm">🧮</span>
-                        <span>+ კალკულატორში დამატება</span>
-                      </button>
 
                       <!-- Dilo Delivery Official Courier Banner at the Very Bottom of Product Card -->
                       <div class="p-2.5 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/70 border border-orange-200/90 flex items-center justify-between gap-2 shadow-2xs">
