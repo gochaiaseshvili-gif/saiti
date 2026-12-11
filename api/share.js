@@ -83,6 +83,11 @@ function resolveProductImage(prod, origin) {
 export default async function handler(req, res) {
   const origin = "https://www.iyidebaa.ge";
   const productId = String((req.query && (req.query.product || req.query.id)) || "").trim();
+  const ua = String((req.headers && req.headers["user-agent"]) || "");
+  const isBot =
+    /Googlebot|AdsBot-Google|Google-InspectionTool|Bingbot|YandexBot|DuckDuckBot|Applebot|Baiduspider|Slurp|facebookexternalhit|Facebot|WhatsApp|TelegramBot|Viber|Twitterbot|LinkedInBot|Slackbot|Discordbot/i.test(
+      ua
+    );
 
   if (!productId) {
     res.setHeader("Location", `${origin}/`);
@@ -106,11 +111,14 @@ export default async function handler(req, res) {
   let title = `${brandName} | iyidebaa.ge`;
   let description = `12-თვიანი გარანტია, ონლაინ განვადება და სწრაფი მიწოდება მთელ საქართველოში • ტელ: ${phone}`;
   let imageUrl = `${origin}/iyidebaa-logo-1000x1000.png`;
+  let prodName = brandName;
+  let priceNum = 0;
+  let fullDesc = description;
 
   if (prod) {
-    const priceNum = Number(prod.newPrice || prod.price || 0);
+    priceNum = Number(prod.newPrice || prod.price || 0);
     const priceText = priceNum > 0 ? `${priceNum} ₾` : "";
-    const prodName = String(prod.name || "პროდუქტი").trim();
+    prodName = String(prod.name || "პროდუქტი").trim();
     title = priceText ? `${prodName} — ${priceText} | ${brandName}` : `${prodName} | ${brandName}`;
 
     const descParts = [];
@@ -119,14 +127,37 @@ export default async function handler(req, res) {
     if (prod.description) descParts.push(String(prod.description).replace(/\s+/g, " ").trim().slice(0, 160));
     descParts.push(`ონლაინ განვადება (BOG • TBC • კრედო) • ტელ: ${phone}`);
     description = descParts.filter(Boolean).join(" • ").slice(0, 280);
+    fullDesc = String(prod.description || prod.shortMeta || description).replace(/\s+/g, " ").trim();
 
     imageUrl = resolveProductImage(prod, origin);
   }
+
+  const productSchema = prod
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: prodName,
+        image: [imageUrl],
+        description: fullDesc.slice(0, 500),
+        sku: String(prod.id || productId),
+        brand: { "@type": "Brand", name: brandName },
+        offers: {
+          "@type": "Offer",
+          url: shareUrl,
+          priceCurrency: "GEL",
+          price: priceNum > 0 ? String(priceNum) : undefined,
+          availability: prod.outOfStock
+            ? "https://schema.org/OutOfStock"
+            : "https://schema.org/InStock",
+        },
+      }
+    : null;
 
   const html = `<!doctype html>
 <html lang="ka">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
   <link rel="canonical" href="${escapeHtml(shareUrl)}" />
@@ -143,14 +174,22 @@ export default async function handler(req, res) {
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
+  ${productSchema ? `<script type="application/ld+json">${JSON.stringify(productSchema)}</script>` : ""}
 </head>
 <body>
-  <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
-  <noscript><a href="${escapeHtml(targetUrl)}">${escapeHtml(title)}</a></noscript>
+  <main style="font-family:sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;">
+    <h1>${escapeHtml(prodName)}</h1>
+    ${priceNum > 0 ? `<p><strong>ფასი: ${priceNum} ₾</strong></p>` : ""}
+    <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(prodName)}" style="max-width:100%;height:auto;" />
+    <p>${escapeHtml(fullDesc)}</p>
+    <p><a href="${escapeHtml(targetUrl)}">პროდუქტის ნახვა და შეძენა მაღაზიაში</a></p>
+  </main>
+  ${isBot ? "" : `<script>window.location.replace(${JSON.stringify(targetUrl)});</script>`}
 </body>
 </html>`;
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+  res.setHeader("Vary", "User-Agent");
+  res.setHeader("Cache-Control", "private, no-cache, no-store, must-revalidate");
   return res.status(200).send(html);
 }
