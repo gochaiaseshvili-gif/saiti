@@ -48,6 +48,8 @@ export default async function handler(req, res) {
 
   for (const prod of products) {
     if (!prod || !prod.id || prod.hidden) continue;
+    const price = Number(prod.newPrice || prod.price || 0);
+    if (!(price > 0)) continue;
     urls.push({
       loc: `${origin}/p/${encodeURIComponent(String(prod.id))}`,
       lastmod: today,

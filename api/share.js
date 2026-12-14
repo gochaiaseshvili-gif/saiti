@@ -80,6 +80,16 @@ function resolveProductImage(prod, origin) {
   return `${origin}/iyidebaa-logo-1000x1000.png`;
 }
 
+function parsePriceValue(raw) {
+  if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
+  if (typeof raw === "string") {
+    const cleaned = raw.replace(/[^\d.]/g, "");
+    const parsed = Number(cleaned);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+}
+
 export default async function handler(req, res) {
   const origin = "https://www.iyidebaa.ge";
   const productId = String((req.query && (req.query.product || req.query.id)) || "").trim();
@@ -99,6 +109,11 @@ export default async function handler(req, res) {
   const list = Array.isArray(store.productsList) ? store.productsList : [];
   const prod = list.find((p) => p && String(p.id) === productId);
 
+  if (!prod && !isBot) {
+    res.setHeader("Location", `${origin}/`);
+    return res.status(302).end();
+  }
+
   const shareUrl = `${origin}/p/${encodeURIComponent(productId)}`;
 
   const brandName =
@@ -116,7 +131,9 @@ export default async function handler(req, res) {
   let fullDesc = description;
 
   if (prod) {
-    priceNum = Number(prod.newPrice || prod.price || 0);
+    const rawNew = parsePriceValue(prod.newPrice);
+    const rawOld = parsePriceValue(prod.price);
+    priceNum = rawNew > 0 ? rawNew : rawOld;
     const priceText = priceNum > 0 ? `${priceNum} ₾` : "";
     prodName = String(prod.name || "პროდუქტი").trim();
     title = priceText ? `${prodName} — ${priceText} | ${brandName}` : `${prodName} | ${brandName}`;
@@ -132,7 +149,14 @@ export default async function handler(req, res) {
     imageUrl = resolveProductImage(prod, origin);
   }
 
-  const productSchema = prod
+  const isIndexableProduct = Boolean(prod && !prod.hidden && priceNum > 0);
+  const robotsMeta = !prod
+    ? "noindex, nofollow"
+    : !isIndexableProduct
+      ? "noindex, follow"
+      : "index, follow";
+
+  const productSchema = isIndexableProduct
     ? {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -145,7 +169,7 @@ export default async function handler(req, res) {
           "@type": "Offer",
           url: shareUrl,
           priceCurrency: "GEL",
-          price: priceNum > 0 ? String(priceNum) : undefined,
+          price: String(priceNum),
           availability: prod.outOfStock
             ? "https://schema.org/OutOfStock"
             : "https://schema.org/InStock",
@@ -158,9 +182,10 @@ export default async function handler(req, res) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="${robotsMeta}" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
-  <link rel="canonical" href="${escapeHtml(shareUrl)}" />
+  ${prod ? `<link rel="canonical" href="${escapeHtml(shareUrl)}" />` : ""}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${escapeHtml(brandName)}" />
   <meta property="og:title" content="${escapeHtml(title)}" />
@@ -191,5 +216,8 @@ export default async function handler(req, res) {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Vary", "User-Agent");
   res.setHeader("Cache-Control", "private, no-cache, no-store, must-revalidate");
-  return res.status(200).send(html);
+  if (!isIndexableProduct) {
+    res.setHeader("X-Robots-Tag", robotsMeta);
+  }
+  return res.status(prod ? 200 : 404).send(html);
 }

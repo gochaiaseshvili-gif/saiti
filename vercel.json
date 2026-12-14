@@ -1,6 +1,18 @@
 {
   "version": 2,
   "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/products",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -9,7 +21,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|WhatsApp|TelegramBot|Viber|Twitterbot|LinkedInBot|Slackbot|Discordbot).*"
+          "value": ".*(Googlebot|AdsBot-Google|Google-InspectionTool|Bingbot|YandexBot|facebookexternalhit|Facebot|WhatsApp|TelegramBot|Viber|Twitterbot|LinkedInBot|Slackbot|Discordbot).*"
         }
       ],
       "destination": "/api/share"
