@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:37:01.703Z",
+  "updatedAt": "2026-12-16T21:49:00.676Z",
   "sales": [
     {
       "id": "sale_1797457021702_8ln3",
@@ -67,8 +67,8 @@
       "sessionId": "",
       "bank": "bog",
       "mode": "installment",
-      "status": "started",
-      "rejectReason": "",
+      "status": "rejected",
+      "rejectReason": "expiration",
       "productName": "კარაოკე დინამიკი 2 მიკროფონით",
       "productId": "streetbeat-500w",
       "amount": 700,
@@ -85,10 +85,17 @@
           "label": "⏳ განაცხადი გაიხსნა ბანკში",
           "actor": "მყიდველი (544040712)",
           "detail": "საქართველოს ბანკი • 3 თვე • 700 ₾"
+        },
+        {
+          "at": "2026-12-16T21:49:00.676Z",
+          "status": "rejected",
+          "label": "❌ ბანკის უარი / არ დამტკიცდა",
+          "actor": "საქართველოს ბანკი",
+          "detail": "expiration"
         }
       ],
       "createdAt": "2026-12-16T21:33:04.657Z",
-      "updatedAt": "2026-12-16T21:33:04.657Z",
+      "updatedAt": "2026-12-16T21:49:00.676Z",
       "unread": true
     },
     {
