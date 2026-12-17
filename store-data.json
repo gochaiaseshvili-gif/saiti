@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1797525994567,
+  "updatedAt": 1797526044223,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -2686,7 +2686,7 @@
       "name": "ახალი პროდუქტი",
       "shortMeta": "",
       "oldPrice": 0,
-      "newPrice": 0,
+      "newPrice": 180,
       "images": [
         "/uploads/prod_slot_1_1793273458426_zv44.jpg",
         "/uploads/prod_slot_2_1793273461251_4k07.jpg",
@@ -2731,7 +2731,16 @@
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
       "instagramCaption": "ახალი პროდუქტი",
-      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>"
+      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>",
+      "descStyle": {
+        "fontSize": 15,
+        "isBold": false,
+        "isItalic": false,
+        "isUnderline": false,
+        "textColor": "",
+        "bgColor": ""
+      },
+      "youtubeUrl": ""
     },
     {
       "id": "prod-1793273394748",
@@ -2742,7 +2751,7 @@
       "name": "ახალი პროდუქტი",
       "shortMeta": "",
       "oldPrice": 0,
-      "newPrice": 0,
+      "newPrice": 70,
       "images": [
         "/uploads/prod_slot_3_1793273387424_64k7.jpg",
         "/uploads/prod_slot_2_1793273385332_6fbu.jpg",
@@ -2787,7 +2796,16 @@
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
       "instagramCaption": "ახალი პროდუქტი",
-      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>"
+      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>",
+      "descStyle": {
+        "fontSize": 15,
+        "isBold": false,
+        "isItalic": false,
+        "isUnderline": false,
+        "textColor": "",
+        "bgColor": ""
+      },
+      "youtubeUrl": ""
     },
     {
       "id": "prod-1793273327998",
@@ -2798,7 +2816,7 @@
       "name": "ახალი პროდუქტი",
       "shortMeta": "",
       "oldPrice": 0,
-      "newPrice": 0,
+      "newPrice": 150,
       "images": [
         "/uploads/prod_slot_1_1793273323111_to2v.jpg",
         "/uploads/prod_slot_2_1793273325561_35sp.jpg",
@@ -2843,7 +2861,16 @@
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
       "instagramCaption": "ახალი პროდუქტი",
-      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>"
+      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>",
+      "descStyle": {
+        "fontSize": 15,
+        "isBold": false,
+        "isItalic": false,
+        "isUnderline": false,
+        "textColor": "",
+        "bgColor": ""
+      },
+      "youtubeUrl": ""
     },
     {
       "id": "prod-1793272635129",
