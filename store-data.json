@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1797525955695,
+  "updatedAt": 1797525974408,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -2556,7 +2556,7 @@
       "name": "ახალი პროდუქტი",
       "shortMeta": "",
       "oldPrice": 0,
-      "newPrice": 0,
+      "newPrice": 250,
       "images": [
         "/uploads/prod_slot_1_1793274292569_z8ac.jpg",
         "/uploads/prod_slot_2_1793274295094_ib7e.jpg",
@@ -2601,7 +2601,16 @@
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
       "instagramCaption": "ახალი პროდუქტი",
-      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>"
+      "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>",
+      "descStyle": {
+        "fontSize": 15,
+        "isBold": false,
+        "isItalic": false,
+        "isUnderline": false,
+        "textColor": "",
+        "bgColor": ""
+      },
+      "youtubeUrl": ""
     },
     {
       "id": "prod-1793273529275",
