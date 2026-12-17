@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1797525907664,
+  "updatedAt": 1797525919026,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -2361,7 +2361,7 @@
       "name": "ახალი პროდუქტი",
       "shortMeta": "",
       "oldPrice": 0,
-      "newPrice": 0,
+      "newPrice": 110,
       "images": [
         "/uploads/prod_slot_1_1793274502755_5izk.jpg",
         "/uploads/prod_slot_2_1793274504970_9g2k.jpg",
@@ -2406,7 +2406,16 @@
       "facebookCaption": "ახალი პროდუქტი",
       "instagramUrl": "",
       "instagramCaption": "ახალი პროდუქტი",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "descHtml": "",
+      "descStyle": {
+        "fontSize": 15,
+        "isBold": false,
+        "isItalic": false,
+        "isUnderline": false,
+        "textColor": "",
+        "bgColor": ""
+      }
     },
     {
       "id": "prod-1793274435763",
