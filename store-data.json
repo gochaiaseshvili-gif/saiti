@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1797526070816,
+  "updatedAt": 1797526072152,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -2881,7 +2881,7 @@
       "name": "ახალი პროდუქტი",
       "shortMeta": "",
       "oldPrice": 0,
-      "newPrice": 12,
+      "newPrice": 0,
       "images": [
         "/uploads/prod_slot_1_1793272618275_0f7p.jpg",
         "/uploads/prod_slot_2_1793272620994_x0bv.jpg",
