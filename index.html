@@ -7651,28 +7651,32 @@
 
         <!-- Body -->
         <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 bg-stone-50">
-          <!-- 4-Card Live Statistics Summary -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="rounded-2xl bg-blue-50 border-2 border-blue-200 p-3 text-center">
+          <!-- 4-Card Live Statistics Summary (Clickable Filters) -->
+          <div id="sales-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" data-sales-filter="all"
+              class="rounded-2xl bg-blue-50 border-2 border-blue-200 hover:border-blue-400 hover:shadow-md transition p-3 text-center cursor-pointer">
               <div class="text-[11px] font-extrabold text-blue-800">📊 სულ მცდელობა</div>
               <div id="stat-total-attempts" class="text-2xl font-black text-blue-950 font-mono-num mt-0.5">0</div>
               <div class="text-[10px] font-semibold text-blue-600">რამდენმა შეავსო</div>
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-3 text-center">
+            </button>
+            <button type="button" data-sales-filter="approved"
+              class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 hover:border-emerald-500 hover:shadow-md transition p-3 text-center cursor-pointer">
               <div class="text-[11px] font-extrabold text-emerald-800">✅ დამტკიცდა</div>
               <div id="stat-approved-count" class="text-2xl font-black text-emerald-700 font-mono-num mt-0.5">0</div>
               <div id="stat-approved-sum" class="text-[10px] font-extrabold text-emerald-900 font-mono-num">ჯამი: 0 ₾</div>
-            </div>
-            <div class="rounded-2xl bg-rose-50 border-2 border-rose-300 p-3 text-center">
+            </button>
+            <button type="button" data-sales-filter="rejected"
+              class="rounded-2xl bg-rose-50 border-2 border-rose-300 hover:border-rose-500 hover:shadow-md transition p-3 text-center cursor-pointer">
               <div class="text-[11px] font-extrabold text-rose-800">❌ ბანკის უარი</div>
               <div id="stat-rejected-count" class="text-2xl font-black text-rose-600 font-mono-num mt-0.5">0</div>
               <div class="text-[10px] font-semibold text-rose-700">არ დაუმტკიცდა</div>
-            </div>
-            <div class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-3 text-center">
+            </button>
+            <button type="button" data-sales-filter="started"
+              class="rounded-2xl bg-amber-50 border-2 border-amber-300 hover:border-amber-500 hover:shadow-md transition p-3 text-center cursor-pointer">
               <div class="text-[11px] font-extrabold text-amber-900">⏳ პროცესშია</div>
               <div id="stat-started-count" class="text-2xl font-black text-amber-700 font-mono-num mt-0.5">0</div>
               <div class="text-[10px] font-semibold text-amber-800">გადავიდა ბანკში</div>
-            </div>
+            </button>
           </div>
 
           <!-- Filter Tabs + Test Buttons Bar -->
@@ -19923,13 +19927,31 @@
           if (elRejCount) elRejCount.textContent = String(rejectedItems.length);
           if (elStartCount) elStartCount.textContent = String(startedItems.length);
 
-          // Highlight active filter tab
-          document.querySelectorAll('[data-sales-filter]').forEach((btn) => {
+          // Highlight active filter tab (scoped to #sales-filter-tabs so summary cards keep their styling)
+          document.querySelectorAll('#sales-filter-tabs [data-sales-filter]').forEach((btn) => {
             const f = btn.getAttribute('data-sales-filter');
             if (f === activeSalesFilter) {
               btn.className = 'px-3 py-1.5 rounded-xl bg-zinc-900 text-white text-xs font-extrabold cursor-pointer';
             } else {
               btn.className = 'px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-700 text-xs font-extrabold cursor-pointer';
+            }
+          });
+
+          // Highlight active summary card with a ring while preserving its colored card layout
+          const cardActiveRing = {
+            all: ['ring-2', 'ring-blue-600', 'shadow-md'],
+            approved: ['ring-2', 'ring-emerald-600', 'shadow-md'],
+            rejected: ['ring-2', 'ring-rose-600', 'shadow-md'],
+            started: ['ring-2', 'ring-amber-500', 'shadow-md'],
+          };
+          document.querySelectorAll('#sales-summary-cards [data-sales-filter]').forEach((card) => {
+            const f = card.getAttribute('data-sales-filter');
+            Object.values(cardActiveRing).forEach((arr) => card.classList.remove(...arr));
+            if (f === activeSalesFilter) {
+              card.classList.add(...(cardActiveRing[f] || ['ring-2', 'ring-zinc-900', 'shadow-md']));
+              card.setAttribute('aria-pressed', 'true');
+            } else {
+              card.setAttribute('aria-pressed', 'false');
             }
           });
 
@@ -20117,6 +20139,17 @@
             if (!fBtn) return;
             activeSalesFilter = fBtn.getAttribute('data-sales-filter') || 'all';
             renderSalesNotificationsModalList();
+          });
+        }
+        const salesSummaryCardsEl = document.getElementById('sales-summary-cards');
+        if (salesSummaryCardsEl) {
+          salesSummaryCardsEl.addEventListener('click', (e) => {
+            const cBtn = e.target.closest('[data-sales-filter]');
+            if (!cBtn) return;
+            activeSalesFilter = cBtn.getAttribute('data-sales-filter') || 'all';
+            renderSalesNotificationsModalList();
+            const listEl = document.getElementById('sales-notifications-list');
+            if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
         }
         const refreshSalesBtn = document.getElementById('refresh-sales-notifications-btn');
