@@ -74,7 +74,25 @@
       },
       "lastViewedAt": "2026-11-11T20:52:56.514Z",
       "lastSoldAt": "2026-11-16T21:50:02.036Z"
+    },
+    "prod-1793210751898": {
+      "productId": "prod-1793210751898",
+      "productName": "ახალი პროდუქტი",
+      "views": {
+        "days": {},
+        "months": {},
+        "years": {},
+        "total": 0
+      },
+      "sales": {
+        "card": 0,
+        "installment": 1,
+        "total": 1,
+        "revenue": 380
+      },
+      "lastViewedAt": null,
+      "lastSoldAt": "2026-12-21T18:28:21.703Z"
     }
   },
-  "updatedAt": "2026-11-16T21:50:02.036Z"
+  "updatedAt": "2026-12-21T18:28:21.703Z"
 }
