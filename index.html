@@ -212,6 +212,7 @@
       body.customer-view-mode #owner-admin-toolbar-row,
       body.customer-view-mode #quick-add-product-btn,
       body.customer-view-mode [data-direct-card-upload-label],
+      body.customer-view-mode [data-card-visible-label],
       body.customer-view-mode [data-quick-edit-id],
       body.customer-view-mode #modal-direct-5photo-label,
       body.customer-view-mode #modal-edit-product-btn,
@@ -15108,7 +15109,9 @@
           const strings = UI_STRINGS[currentLang] || UI_STRINGS.ka;
           const query = searchQuery.trim().toLowerCase();
 
+          const isCustView = document.body.classList.contains('customer-view-mode');
           let filtered = productsList.filter((item) => {
+            if (isCustView && item.hidden) return false;
             const matchesCategory =
               activeCategory === 'all'
                 ? true
@@ -15254,7 +15257,7 @@
                   tabindex="0"
                   role="button"
                   aria-label="${product.name} - ${strings.cardOrderBtn}"
-                  class="product-card group bg-white rounded-2xl border border-zinc-200/90 hover:border-zinc-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 fast-transition flex flex-col justify-between overflow-hidden cursor-pointer text-left theme-ring relative"
+                  class="product-card group bg-white rounded-2xl border ${rawProduct.hidden ? 'border-amber-400 opacity-75 ring-2 ring-amber-300/60' : 'border-zinc-200/90 hover:border-zinc-300'} shadow-sm hover:shadow-md hover:-translate-y-0.5 fast-transition flex flex-col justify-between overflow-hidden cursor-pointer text-left theme-ring relative"
                 >
                   <div>
                     <!-- 4:3 Studio Hardware Image Container -->
@@ -15283,8 +15286,17 @@
                         loading="lazy"
                         class="card-img-el w-full h-full object-contain group-hover:scale-[1.02] fast-transition"
                       />
-                      <!-- Direct 1-Click 5-Photos Multi-Upload + Quick Edit Buttons -->
-                      <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                      <!-- Direct 1-Click 5-Photos Multi-Upload + Visibility Toggle + Quick Edit Buttons -->
+                      ${rawProduct.hidden ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-lg bg-amber-500 text-zinc-950 text-[10px] font-black shadow-sm">👁️‍🗨️ დამალულია (მხოლოდ ჩემთან)</span>` : ''}
+                      <div class="absolute top-3 right-3 flex flex-wrap items-center justify-end gap-1.5 max-w-[82%]">
+                        <label
+                          data-card-visible-label="true"
+                          title="მოხსენით პტიჩკა, რომ განცხადება დაიმალოს მყიდველებისთვის და მხოლოდ თქვენთან ჩანდეს"
+                          class="min-h-[36px] px-2 py-1 rounded-lg ${rawProduct.hidden ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-white/95 border-zinc-200 text-zinc-800'} border text-[11px] font-bold flex items-center gap-1 shadow-sm cursor-pointer select-none fast-transition"
+                        >
+                          <input type="checkbox" data-card-visible-toggle="${rawProduct.id}" ${rawProduct.hidden ? '' : 'checked'} class="w-3.5 h-3.5 accent-emerald-600 rounded cursor-pointer" />
+                          <span>${rawProduct.hidden ? 'დამალული' : 'ჩანს'}</span>
+                        </label>
                         <label
                           data-direct-card-upload-label="true"
                           title="${currentLang === 'en' ? 'Select up to 5 photos to upload at once' : currentLang === 'ru' ? 'Выберите до 5 фото для одновременной загрузки' : 'ერთი გახსნით მონიშნეთ 5 ფოტო და ატვირთეთ ერთდროულად'}"
@@ -17053,6 +17065,11 @@
                     <div class="space-y-2 min-w-0 flex-1">
                       <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
                         <span class="px-2 py-0.5 rounded-md bg-zinc-200/80 text-zinc-800 font-bold">#${idx + 1}</span>
+                        <label class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border ${prod.hidden ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-emerald-50 border-emerald-300 text-emerald-900'} font-bold cursor-pointer select-none"
+                          title="მოხსენით პტიჩკა, რომ განცხადება დაიმალოს მყიდველებისთვის და მხოლოდ თქვენთან ჩანდეს">
+                          <input type="checkbox" data-inline-visible="${prod.id}" ${prod.hidden ? '' : 'checked'} class="w-3.5 h-3.5 accent-emerald-600 rounded cursor-pointer" />
+                          <span>${prod.hidden ? '👁️‍🗨️ დამალულია (მხოლოდ ჩემთან)' : 'ჩანს საიტზე'}</span>
+                        </label>
                         <label class="inline-flex items-center gap-1 font-bold text-zinc-700">
                           <span>გრაფა:</span>
                           <select
@@ -17206,8 +17223,22 @@
             .join('');
         }
 
-        // Direct 1-Click 5-Photo Upload & Inline Category Switch from Control Panel Tab 1 List
+        // Direct 1-Click 5-Photo Upload & Inline Category/Visibility Switch from Control Panel Tab 1 List
         document.getElementById('cp-products-table-list').addEventListener('change', async (e) => {
+          const visChk = e.target.closest('[data-inline-visible]');
+          if (visChk) {
+            const prodId = visChk.getAttribute('data-inline-visible');
+            const prod = productsList.find((p) => p.id === prodId);
+            if (prod) {
+              prod.hidden = !visChk.checked;
+              renderProducts();
+              renderCpProductsList();
+              await saveStateEverywhere({ immediate: true });
+              showCpToast(prod.hidden ? '👁️‍🗨️ განცხადება გაითიშა (ჩანს მხოლოდ თქვენთან)!' : '✅ განცხადება ჩაირთო საიტზე ყველასთვის!');
+            }
+            return;
+          }
+
           const catSelect = e.target.closest('[data-inline-category]');
           if (catSelect) {
             const prodId = catSelect.getAttribute('data-inline-category');
@@ -19294,8 +19325,21 @@
           });
         }
 
-        // Event Listeners: Product Grid Click & Direct 1-Click 5-Photo Card Upload
+        // Event Listeners: Product Grid Click, Visibility Toggle & Direct 1-Click 5-Photo Card Upload
         productGridEl.addEventListener('change', async (e) => {
+          const cardVisToggle = e.target.closest('[data-card-visible-toggle]');
+          if (cardVisToggle) {
+            const prodId = cardVisToggle.getAttribute('data-card-visible-toggle');
+            const prod = productsList.find((p) => p.id === prodId);
+            if (prod) {
+              prod.hidden = !cardVisToggle.checked;
+              renderProducts();
+              if (typeof renderCpProductsList === 'function') renderCpProductsList();
+              await saveStateEverywhere({ immediate: true });
+              showCpToast(prod.hidden ? '👁️‍🗨️ განცხადება გაითიშა (ჩანს მხოლოდ თქვენთან)!' : '✅ განცხადება ჩაირთო საიტზე ყველასთვის!');
+            }
+            return;
+          }
           const directCardUpload = e.target.closest('[data-direct-card-upload]');
           if (!directCardUpload) return;
           const prodId = directCardUpload.getAttribute('data-direct-card-upload');
@@ -19322,6 +19366,11 @@
           }
           const phoneCallLink = e.target.closest('[data-card-phone-call]');
           if (phoneCallLink) {
+            e.stopPropagation();
+            return;
+          }
+          const cardVisibleLabel = e.target.closest('[data-card-visible-label]');
+          if (cardVisibleLabel) {
             e.stopPropagation();
             return;
           }
