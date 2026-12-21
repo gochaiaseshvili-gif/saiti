@@ -8726,17 +8726,30 @@
             </span>
           </div>
 
-          <!-- Customer Phone Input for Delivery & Approval Notification -->
-          <div class="rounded-xl border border-zinc-300 px-4 py-2.5 bg-stone-50/70">
-            <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-600 mb-1">
-              📱 თქვენი ტელეფონის ნომერი (დამტკიცების შემდეგ კურიერის დასაკავშირებლად):
-            </label>
-            <input
-              type="tel"
-              id="bog-inst-customer-phone"
-              placeholder="მაგ: 551 58 85 79"
-              class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-1.5 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num"
-            />
+          <!-- Customer Name & Phone Inputs for Delivery & Approval Notification -->
+          <div class="rounded-xl border border-zinc-300 px-4 py-2.5 bg-stone-50/70 space-y-2.5">
+            <div>
+              <label for="bog-inst-customer-name" class="block text-[11px] sm:text-xs font-bold text-zinc-600 mb-1">
+                👤 თქვენი სახელი და გვარი:
+              </label>
+              <input
+                type="text"
+                id="bog-inst-customer-name"
+                placeholder="მაგ: გიორგი ბერიძე"
+                class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-1.5 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00]"
+              />
+            </div>
+            <div>
+              <label for="bog-inst-customer-phone" class="block text-[11px] sm:text-xs font-bold text-zinc-600 mb-1">
+                📱 თქვენი ტელეფონის ნომერი (დამტკიცების შემდეგ კურიერის დასაკავშირებლად):
+              </label>
+              <input
+                type="tel"
+                id="bog-inst-customer-phone"
+                placeholder="მაგ: 551 58 85 79"
+                class="w-full text-sm sm:text-base font-bold text-zinc-900 bg-white px-3 py-1.5 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#FE5F00] font-mono-num"
+              />
+            </div>
           </div>
 
           <!-- Peach Installment Benefits Box -->
@@ -19829,9 +19842,12 @@
           activeBogInstMonth = 3;
           updateBogInstModalUi(3);
 
+          const nameEl = document.getElementById('bog-inst-customer-name');
           const phoneEl = document.getElementById('bog-inst-customer-phone');
           try {
-            const savedPh = localStorage.getItem('vv_customer_phone') || '';
+            const savedName = localStorage.getItem('vv_customer_name') || localStorage.getItem('vv_qo_name') || '';
+            const savedPh = localStorage.getItem('vv_customer_phone') || localStorage.getItem('vv_qo_phone') || '';
+            if (nameEl && !nameEl.value && savedName) nameEl.value = savedName;
             if (phoneEl && !phoneEl.value && savedPh) phoneEl.value = savedPh;
           } catch (e) {}
           const modalEl = document.getElementById('bog-installment-calc-modal');
@@ -20000,6 +20016,8 @@
                 ? new Date(s.updatedAt || s.createdAt).toLocaleString('ka-GE', { timeZone: 'Asia/Tbilisi' })
                 : '';
               const phoneClean = String(s.customerPhone || '').replace(/[^0-9+]/g, '');
+              const safeCustName = String(s.customerName || '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+              const safeCustPhone = String(s.customerPhone || '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
               return `
                 <div class="rounded-2xl bg-white border-2 ${borderClass} p-4 shadow-xs space-y-2.5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -20016,8 +20034,9 @@
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                     <div>
                       <div class="text-sm sm:text-base font-black text-zinc-950">${s.productName || 'პროდუქტი'}</div>
-                      ${s.customerPhone
-                        ? `<div class="text-xs font-extrabold ${st === 'rejected' ? 'text-rose-700' : 'text-emerald-800'} mt-0.5">📞 მყიდველის ტელეფონი: <span class="font-mono-num">${s.customerPhone}</span></div>`
+                      ${safeCustName ? `<div class="text-xs font-extrabold text-zinc-900 mt-0.5">👤 მყიდველი: ${safeCustName}</div>` : ''}
+                      ${safeCustPhone
+                        ? `<div class="text-xs font-extrabold ${st === 'rejected' ? 'text-rose-700' : 'text-emerald-800'} mt-0.5">📞 მყიდველის ტელეფონი: <span class="font-mono-num">${safeCustPhone}</span></div>`
                         : '<div class="text-[11px] text-zinc-500">ტელეფონის ნომერი მითითებული არ არის</div>'}
                     </div>
                     <div class="text-left sm:text-right">
@@ -22581,6 +22600,7 @@
                   productName: activeBogInstProduct.name,
                   productId: activeBogInstProduct.id,
                   amount: rawPrice,
+                  customerName: (document.getElementById('bog-inst-customer-name')?.value || '').trim(),
                   customerPhone: (document.getElementById('bog-inst-customer-phone')?.value || '').trim(),
                   originUrl: window.location.origin,
                 }),
