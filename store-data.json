@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1797612310447,
+  "updatedAt": 1797877740144,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -3514,7 +3514,16 @@
       "instagramUrl": "",
       "instagramCaption": "ახალი პროდუქტი",
       "descHtml": "<b><span style=\"color: rgb(228, 12, 34);\"><span style=\"font-size: 16px; line-height: 1.4;\">გვაქვს კარაოკე დინამიკების დიდი არჩევანი, დაგვირეკეთ და თქვენთვის სასურველს შეგარჩევინებთ. კარაოკე დინამიკებზე ვმუშაობთ 14 წელია. (პატივისცემით, გოჩა: 551 588-579 • VIBER / WHATSAPP / TELEGRAM)</span></span></b>",
-      "hidden": true
+      "hidden": true,
+      "descStyle": {
+        "fontSize": 15,
+        "isBold": false,
+        "isItalic": false,
+        "isUnderline": false,
+        "textColor": "",
+        "bgColor": ""
+      },
+      "youtubeUrl": ""
     },
     {
       "id": "prod-1793210699164",
