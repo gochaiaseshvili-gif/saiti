@@ -65,74 +65,10 @@ function computeGitBlobSha(buf: Buffer): string {
 let isSyncingIndexHtml = false;
 let lastPushedIndexBlobSha = '';
 
-async function syncIndexHtmlToGithub(reason = 'Auto-sync index.html from AI Studio'): Promise<{ ok: boolean; pushed: boolean; sha?: string }> {
-  if (isSyncingIndexHtml) {
-    return { ok: true, pushed: false };
-  }
-  const token = getGithubCloudToken();
-  if (!token || !fs.existsSync(INDEX_HTML_FILE)) {
-    return { ok: false, pushed: false };
-  }
-  isSyncingIndexHtml = true;
-  try {
-    const contentBuf = fs.readFileSync(INDEX_HTML_FILE);
-    const localBlobSha = computeGitBlobSha(contentBuf);
-    if (localBlobSha === lastPushedIndexBlobSha) {
-      return { ok: true, pushed: false, sha: localBlobSha };
-    }
-
-    const apiUrl = `https://api.github.com/repos/${GH_REPO_SLUG}/contents/index.html`;
-    const headers: Record<string, string> = {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    };
-
-    let remoteSha = '';
-    try {
-      const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, { method: 'GET', headers });
-      if (getRes.ok) {
-        const meta: any = await getRes.json();
-        if (meta && meta.sha) {
-          remoteSha = meta.sha;
-        }
-      }
-    } catch (e) { }
-
-    if (remoteSha && remoteSha === localBlobSha) {
-      lastPushedIndexBlobSha = localBlobSha;
-      return { ok: true, pushed: false, sha: remoteSha };
-    }
-
-    const putBody: Record<string, any> = {
-      message: reason,
-      content: contentBuf.toString('base64'),
-      branch: 'main',
-    };
-    if (remoteSha) {
-      putBody.sha = remoteSha;
-    }
-
-    const putRes = await fetch(apiUrl, {
-      method: 'PUT',
-      headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify(putBody),
-    });
-
-    if (putRes.ok) {
-      const resJson: any = await putRes.json();
-      lastPushedIndexBlobSha = localBlobSha;
-      console.log(`[iyidebaa.ge Sync] Pushed index.html to ${GH_REPO_SLUG} (${resJson?.commit?.sha?.slice(0, 7) || 'ok'})`);
-      return { ok: true, pushed: true, sha: resJson?.commit?.sha || localBlobSha };
-    } else {
-      console.warn(`[iyidebaa.ge Sync] PUT index.html status: ${putRes.status}`);
-    }
-  } catch (err) {
-    console.warn('[iyidebaa.ge Sync] Error syncing index.html:', err);
-  } finally {
-    isSyncingIndexHtml = false;
-  }
-  return { ok: false, pushed: false };
+async function syncIndexHtmlToGithub(_reason = 'Auto-sync index.html from AI Studio'): Promise<{ ok: boolean; pushed: boolean; blocked?: boolean; sha?: string }> {
+  // Permanently disabled to prevent AI Studio from overwriting the live iyidebaa.ge index.html on GitHub.
+  console.log('[iyidebaa.ge Sync] Blocked: AI Studio auto-sync of index.html to GitHub is disabled.');
+  return { ok: false, pushed: false, blocked: true };
 }
 
 async function pullGithubStoreDataToLocal() {
@@ -1709,10 +1645,9 @@ async function startServer() {
     res.json({ hasSavedState: false });
   });
 
-  // Trigger manual or automated GitHub sync to iyidebaa.ge
+  // AI Studio -> GitHub auto-sync is permanently disabled to protect iyidebaa.ge
   app.post('/api/sync-github', async (_req, res) => {
-    const result = await syncIndexHtmlToGithub('Sync index.html to iyidebaa.ge from AI Studio');
-    res.json(result);
+    res.json({ ok: false, pushed: false, blocked: true, message: 'AI Studio auto-sync is disabled.' });
   });
 
   const SALES_FILE = path.join(UPLOADS_DIR, 'sales-notifications.json');
@@ -2856,14 +2791,7 @@ async function startServer() {
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://0.0.0.0:${PORT}`);
     pullGithubStoreDataToLocal();
-    syncIndexHtmlToGithub('Auto-sync index.html from AI Studio');
-
-    // Automatically push any edits made to index.html directly to iyidebaa.ge (gochaiaseshvili-gif/saiti)
-    fs.watchFile(INDEX_HTML_FILE, { interval: 1500 }, (curr, prev) => {
-      if (curr.mtimeMs !== prev.mtimeMs) {
-        syncIndexHtmlToGithub('Auto-sync index.html changes from AI Studio to iyidebaa.ge');
-      }
-    });
+    // AI Studio auto-sync to GitHub is permanently disabled so opening AI Studio cannot overwrite index.html.
   });
 
   if (process.env.NODE_ENV !== 'production') {
