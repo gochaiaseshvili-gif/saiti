@@ -43,14 +43,22 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
   <link rel="dns-prefetch" href="https://api.github.com" />
+  <link rel="dns-prefetch" href="https://res.cloudinary.com" />
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
 
   <!-- Google Fonts: Outfit (Display), Plus Jakarta Sans + Noto Sans Georgian (Body), JetBrains Mono (Tabular Specs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+  </noscript>
 
   <!-- Preload store catalog JSON in parallel with HTML -->
   <link rel="preload" href="/store-data.json" as="fetch" crossorigin />
@@ -13982,7 +13990,7 @@
         const displayPhone = formatPhoneDisplay(cleanDigits);
 
         productGridEl.innerHTML = filtered
-          .map((rawProduct) => {
+          .map((rawProduct, cardIdx) => {
             const product = getLocalizedProduct(rawProduct, currentLang);
             const savings = Math.max(0, Number(rawProduct.oldPrice) - Number(rawProduct.newPrice));
             const imgSrc = getProductImageSrc(rawProduct, activeThemeColor);
@@ -14031,7 +14039,7 @@
                         src="${imgSrc}"
                         alt="${product.name}"
                         referrerPolicy="no-referrer"
-                        loading="lazy"
+                        ${cardIdx < 2 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}
                         decoding="async"
                         class="card-img-el w-full h-full object-contain group-hover:scale-[1.02] fast-transition"
                       />
@@ -19516,8 +19524,12 @@
         saleDetailModalEl.classList.remove('hidden');
       }
 
-      setTimeout(() => fetchSalesNotifications(false), 1200);
-      setInterval(() => fetchSalesNotifications(true), 15000);
+      setTimeout(() => {
+        if (!document.body.classList.contains('customer-view-mode')) fetchSalesNotifications(false);
+      }, 1500);
+      setInterval(() => {
+        if (!document.hidden && !document.body.classList.contains('customer-view-mode')) fetchSalesNotifications(true);
+      }, 45000);
 
       // =========================================================================
       // DILO DELIVERY (dilo.ge/send) LIVE PARTNER API INTEGRATION CONTROLLER
@@ -21422,8 +21434,10 @@
         });
       }
 
-      setTimeout(() => detectAndRecordCurrentVisitor(), 1500);
-      setInterval(() => fetchVisitorsStats(), 30000);
+      setTimeout(() => detectAndRecordCurrentVisitor(), 2000);
+      setInterval(() => {
+        if (!document.hidden && !document.body.classList.contains('customer-view-mode')) fetchVisitorsStats();
+      }, 60000);
 
       // =========================================================================
       // PRODUCT SPECIFIC ANALYTICS SYSTEM (Views: Day, Month, Year & Sales: Card, Installment)
@@ -21761,8 +21775,12 @@
       }
 
       loadLocalCachedProductAnalytics();
-      setTimeout(() => fetchServerProductAnalytics(), 1800);
-      setInterval(() => fetchServerProductAnalytics(), 30000);
+      setTimeout(() => {
+        if (!document.hidden && !document.body.classList.contains('customer-view-mode')) fetchServerProductAnalytics();
+      }, 2500);
+      setInterval(() => {
+        if (!document.hidden && !document.body.classList.contains('customer-view-mode')) fetchServerProductAnalytics();
+      }, 60000);
 
       const closeBogInstCalcBtn = document.getElementById('close-bog-inst-calc-btn');
       const bogInstCalcModalEl = document.getElementById('bog-installment-calc-modal');
