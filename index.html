@@ -8256,6 +8256,26 @@
               <input id="cp-prod-sku" type="text" placeholder="მაგ: VV-1200"
                 class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-zinc-300 text-sm font-mono-num focus:outline-none focus:border-zinc-900" />
             </div>
+
+            <div class="space-y-1.5 sm:col-span-2 p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <label for="cp-prod-slug" class="block text-xs font-semibold text-zinc-800">
+                ბმულის ID / URL Slug (მაგ: <span class="font-mono">streetbeat-200w</span>)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="cp-prod-slug" type="text" placeholder="მაგ: streetbeat-200w"
+                  class="flex-1 min-h-[42px] px-3.5 py-2 rounded-xl border border-zinc-300 bg-white text-sm font-mono focus:outline-none focus:border-zinc-900" />
+                <button type="button" id="cp-apply-slug-btn"
+                  class="min-h-[42px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold shrink-0">
+                  ID / ლინკის შეცვლა
+                </button>
+              </div>
+              <p id="cp-prod-slug-preview" class="text-[11px] text-zinc-500 font-mono break-all">
+                https://www.iyidebaa.ge/p/
+              </p>
+              <p class="text-[11px] text-amber-700">
+                შენიშვნა: ID-ის შეცვლისას პროდუქტის ბმული განახლდება — ძველი ბმული აღარ გაიხსნება.
+              </p>
+            </div>
           </div>
 
           <!-- Short Card Meta & Full Description -->
@@ -9684,12 +9704,12 @@
           tiktokCaption: 'NomadPower 300W — სარეზერვო 220V ნებისმიერ დროს'
         },
         {
-          id: 'streetbeat-500w',
+          id: 'streetbeat-200w',
           sku: '500W IPX5',
           category: 'karaoke',
           categoryLabel: 'კარაოკე სისტემა',
           badgeText: 'IPX5 წყალგამძლე',
-          name: 'StreetBeat 500W კომპაქტური კარაოკე დინამიკი 2 მიკროფონით',
+          name: 'StreetBeat 200W კომპაქტური კარაოკე დინამიკი 2 მიკროფონით',
           shortMeta: '500W სიმძლავრე • IPX5 დაცვა • 16 სთ ელემენტი',
           oldPrice: 650,
           newPrice: 460,
@@ -9706,9 +9726,9 @@
           ],
           youtubeId: 'M7lc1UVf-VE',
           youtubeDuration: '06:15',
-          youtubeCaption: 'StreetBeat 500W კომპაქტური კარაოკეს ტესტი',
+          youtubeCaption: 'StreetBeat 200W კომპაქტური კარაოკეს ტესტი',
           tiktokUrl: 'https://www.tiktok.com/embed/v2/7234567890123456789',
-          tiktokCaption: 'StreetBeat 500W ბუნებაში მეგობრებთან ერთად'
+          tiktokCaption: 'StreetBeat 200W ბუნებაში მეგობრებთან ერთად'
         },
         {
           id: 'offgrid-event-combo',
@@ -10351,8 +10371,8 @@
           tiktokCaption: 'NomadPower 300W — Backup 220V Anytime Anywhere',
           instagramCaption: 'NomadPower 300W Portable Power Demo'
         },
-        'streetbeat-500w': {
-          name: 'StreetBeat 500W Compact Karaoke Speaker with 2 Microphones',
+        'streetbeat-200w': {
+          name: 'StreetBeat 200W Compact Karaoke Speaker with 2 Microphones',
           categoryLabel: 'Karaoke System',
           badgeText: 'IPX5 Waterproof',
           shortMeta: '500W Power • IPX5 Splashproof • 16h Battery',
@@ -10366,9 +10386,9 @@
             { label: 'Weather Protection', value: 'IPX5 Splashproof' },
             { label: 'Weight', value: '6.8 kg' }
           ],
-          youtubeCaption: 'StreetBeat 500W Portable Karaoke Field Test',
-          tiktokCaption: 'StreetBeat 500W Outdoors with Friends',
-          instagramCaption: 'StreetBeat 500W Portable Audio Demo'
+          youtubeCaption: 'StreetBeat 200W Portable Karaoke Field Test',
+          tiktokCaption: 'StreetBeat 200W Outdoors with Friends',
+          instagramCaption: 'StreetBeat 200W Portable Audio Demo'
         },
         'offgrid-event-combo': {
           name: 'Off-Grid Event Combo: StageMax 1200W Karaoke + SunCore 600W Solar Station',
@@ -10507,8 +10527,8 @@
           tiktokCaption: 'NomadPower 300W — розетка 220V всегда с собой',
           instagramCaption: 'Компактная станция NomadPower 300W'
         },
-        'streetbeat-500w': {
-          name: 'StreetBeat 500W Компактная Караоке Колонка с 2 Микрофонами',
+        'streetbeat-200w': {
+          name: 'StreetBeat 200W Компактная Караоке Колонка с 2 Микрофонами',
           categoryLabel: 'Караоке система',
           badgeText: 'Влагозащита IPX5',
           shortMeta: '500W Мощность • IPX5 защита • 16ч Автономия',
@@ -10522,9 +10542,9 @@
             { label: 'Защита от влаги', value: 'IPX5 брызгозащитный корпус' },
             { label: 'Вес', value: '6.8 кг' }
           ],
-          youtubeCaption: 'Полевой тест караоке StreetBeat 500W',
-          tiktokCaption: 'StreetBeat 500W на пикнике с друзьями',
-          instagramCaption: 'StreetBeat 500W портативная караоке колонка'
+          youtubeCaption: 'Полевой тест караоке StreetBeat 200W',
+          tiktokCaption: 'StreetBeat 200W на пикнике с друзьями',
+          instagramCaption: 'StreetBeat 200W портативная караоке колонка'
         },
         'offgrid-event-combo': {
           name: 'Off-Grid Event Комплект: StageMax 1200W Караоке + SunCore 600W Солнечная Станция',
@@ -10944,7 +10964,7 @@
             .replace(/^\(?გვაქვს კარაოკე დინამიკების დიდი არჩევანი[\s\S]*?TELEGRAM\)?\s*/i, '')
             .trim();
           if (rawDesc === 'ახალი პროდუქტი') rawDesc = '';
-          // Fix minor typo in streetbeat-500w body if present
+          // Fix minor typo in streetbeat-200w body if present
           if (rawDesc.includes('უძლიერი ხმის მქონე')) {
             rawDesc = rawDesc
               .replace('უძლიერი ხმის მქონე კარაოკე დინამიკი მოყვება 2_ცალი', 'უძლიერესი ხმის მქონე კარაოკე დინამიკი, მოყვება 2 ცალი')
@@ -14862,6 +14882,9 @@
 
       // Form Fields
       const fId = document.getElementById('cp-prod-id');
+      const fSlug = document.getElementById('cp-prod-slug');
+      const fSlugPreview = document.getElementById('cp-prod-slug-preview');
+      const fApplySlugBtn = document.getElementById('cp-apply-slug-btn');
       const fName = document.getElementById('cp-prod-name');
       const fCategory = document.getElementById('cp-prod-category');
       const fOldPrice = document.getElementById('cp-prod-old-price');
@@ -15544,6 +15567,8 @@
               : (cats[0] && cats[0].id) || 'karaoke';
 
         fId.value = '';
+        if (fSlug) fSlug.value = '';
+        if (fSlugPreview) fSlugPreview.textContent = 'https://www.iyidebaa.ge/p/';
         fName.value = '';
         populateCategorySelectOptions(fCategory, targetCat);
         if (fCategoryLabel) fCategoryLabel.value = getCategoryLabelById(targetCat);
@@ -15583,6 +15608,8 @@
         formFiveImages = prod.images.slice(0, 5);
 
         fId.value = prod.id;
+        if (fSlug) fSlug.value = prod.id;
+        if (fSlugPreview) fSlugPreview.textContent = `https://www.iyidebaa.ge/p/${prod.id}`;
         fName.value = prod.name || '';
         populateCategorySelectOptions(fCategory, prod.category || 'karaoke');
         if (fCategoryLabel) fCategoryLabel.value = prod.categoryLabel || getCategoryLabelById(prod.category || 'karaoke');
@@ -15715,13 +15742,84 @@
         });
       });
 
+      function sanitizeProductSlug(raw) {
+        return String(raw || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[\s_]+/g, '-')
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      if (fSlug && fSlugPreview) {
+        fSlug.addEventListener('input', () => {
+          const clean = sanitizeProductSlug(fSlug.value);
+          fSlugPreview.textContent = `https://www.iyidebaa.ge/p/${clean}`;
+        });
+        fSlug.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (fApplySlugBtn) fApplySlugBtn.click();
+          }
+        });
+      }
+
+      if (fApplySlugBtn && fSlug) {
+        fApplySlugBtn.addEventListener('click', () => {
+          const newId = sanitizeProductSlug(fSlug.value);
+          if (!newId) {
+            showCpToast('შეიყვანე სწორი ლათინური ID / slug (მაგ: streetbeat-200w)');
+            return;
+          }
+          const oldId = fId.value.trim();
+          fSlug.value = newId;
+          if (fSlugPreview) fSlugPreview.textContent = `https://www.iyidebaa.ge/p/${newId}`;
+
+          if (!oldId) {
+            fId.value = newId;
+            autoSaveFormProductLive({ immediate: true });
+            showCpToast(`ახალი ID დაყენდა: ${newId}`);
+            return;
+          }
+          if (oldId === newId) {
+            showCpToast('ID უკვე იგივეა');
+            return;
+          }
+          if (productsList.some((p) => p.id === newId)) {
+            showCpToast(`ID „${newId}“ უკვე გამოიყენება სხვა პროდუქტზე!`);
+            return;
+          }
+          const idx = productsList.findIndex((p) => p.id === oldId);
+          if (idx !== -1) {
+            productsList[idx] = { ...productsList[idx], id: newId };
+            const imgs = productsList[idx].images || [];
+            imgs.forEach((img, i) => {
+              recordProductSlotInLocalBackup(newId, i, img || '');
+            });
+          }
+          fId.value = newId;
+          if (activeModalProduct && activeModalProduct.id === oldId) {
+            activeModalProduct.id = newId;
+          }
+          if (typeof renderProductAnalyticsUI === 'function') {
+            renderProductAnalyticsUI(newId, 'cp');
+          }
+          saveStateEverywhere({ immediate: true });
+          preserveScroll(() => renderProducts());
+          showCpToast(`ბმული განახლდა: /p/${newId}`);
+        });
+      }
+
       cpProductForm.addEventListener('input', (e) => {
         if (e.target.closest('[data-slot-file]')) return;
+        if (e.target.closest('#cp-prod-slug')) return;
         if (e.target.closest('[data-desc-text-color]') || e.target.closest('[data-desc-bg-color]')) return;
         autoSaveFormProductLive();
       });
       cpProductForm.addEventListener('change', (e) => {
         if (e.target.closest('[data-slot-file]')) return;
+        if (e.target.closest('#cp-prod-slug')) return;
         if (
           e.target.closest('[data-desc-size-select]') ||
           e.target.closest('[data-desc-text-color]') ||

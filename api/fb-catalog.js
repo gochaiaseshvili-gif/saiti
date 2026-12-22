@@ -14,7 +14,7 @@ const LEGACY_FB_RETAILER_IDS = new Set([
   "41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64",
   "65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","7zf1kkxswa","80","81","83","84","85",
   "9wyv3fxkte","acousticpro-titan-1500w","ctkhemu7wn","ecovolt-1200w-solar","nomadpower-300w","ovil3o8b5a",
-  "streetbeat-500w","suncore-mini-600w","voxmaster-800w","wjqjd3ju73","wr2857b2tp","x5g4btk8nc"
+  "streetbeat-200w","suncore-mini-600w","voxmaster-800w","wjqjd3ju73","wr2857b2tp","x5g4btk8nc"
 ]);
 
 function decodeXorToken(encStr) {

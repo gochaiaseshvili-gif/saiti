@@ -245,7 +245,7 @@
   },
   "productsList": [
     {
-      "id": "streetbeat-500w",
+      "id": "streetbeat-200w",
       "sku": "",
       "category": "karaoke",
       "categoryLabel": "კარაოკე დინამიკები",
@@ -290,9 +290,9 @@
       ],
       "youtubeId": "N6NCOpY1zZs",
       "youtubeDuration": "06:15",
-      "youtubeCaption": "StreetBeat 500W კომპაქტური კარაოკეს ტესტი",
+      "youtubeCaption": "StreetBeat 200W კომპაქტური კარაოკეს ტესტი",
       "tiktokUrl": "https://www.tiktok.com/@iyidebaiyide/video/7686174947995176212?is_from_webapp=1&sender_device=pc&web_id=7633047889417881095",
-      "tiktokCaption": "StreetBeat 500W ბუნებაში მეგობრებთან ერთად",
+      "tiktokCaption": "StreetBeat 200W ბუნებაში მეგობრებთან ერთად",
       "closedFields": {
         "sku": true,
         "spec_1": true,
@@ -4662,7 +4662,7 @@
     }
   ],
   "imagesMap": {
-    "streetbeat-500w": [
+    "streetbeat-200w": [
       "/uploads/streetbeat-500w_slot_3_1793202179871_yzqb.jpg",
       "/uploads/streetbeat-500w_slot_2_1793202177449_9frv.jpg",
       "/uploads/streetbeat-500w_slot_1_1793202174822_gita.jpg",
