@@ -4919,6 +4919,25 @@
         <div id="auth-error-msg"
           class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800 text-center">
         </div>
+
+        <!-- Admin PIN Login Section inside "შესვლა" modal -->
+        <div class="pt-3 mt-1 border-t border-zinc-200/80">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-extrabold text-zinc-700">🔑 ადმინის შესვლა</span>
+          </div>
+          <form id="auth-admin-pin-form" class="flex items-center gap-2">
+            <input id="auth-admin-pin-input" type="password" inputmode="numeric" autocomplete="current-password"
+              placeholder="ადმინის პაროლი..."
+              class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl border border-zinc-300 bg-stone-50 focus:bg-white text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:border-amber-500" />
+            <button type="submit" id="auth-admin-login-btn"
+              class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-amber-400 border border-amber-500/40 text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer active:scale-95 fast-transition">
+              შესვლა
+            </button>
+          </form>
+          <div id="auth-admin-pin-error" class="hidden text-[11px] font-bold text-rose-600 mt-1.5">
+            არასწორი ადმინის პაროლი
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -16549,6 +16568,41 @@
             pendingPinEditProductId = null;
             ownerPinModal.classList.remove('hidden');
             setTimeout(() => { if (ownerPinInput) ownerPinInput.focus(); }, 60);
+          }
+        });
+      }
+
+      // Admin PIN login directly inside the header "შესვლა" (#user-auth-modal) dialog
+      const authAdminPinForm = document.getElementById('auth-admin-pin-form');
+      const authAdminPinInput = document.getElementById('auth-admin-pin-input');
+      const authAdminPinError = document.getElementById('auth-admin-pin-error');
+      if (authAdminPinInput) {
+        authAdminPinInput.addEventListener('input', () => {
+          if (authAdminPinError) authAdminPinError.classList.add('hidden');
+        });
+      }
+      if (authAdminPinForm) {
+        authAdminPinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = authAdminPinInput ? authAdminPinInput.value.trim() : '';
+          if (entered !== OWNER_PIN) {
+            if (authAdminPinError) authAdminPinError.classList.remove('hidden');
+            if (authAdminPinInput) authAdminPinInput.focus();
+            return;
+          }
+          if (authAdminPinError) authAdminPinError.classList.add('hidden');
+          if (authAdminPinInput) authAdminPinInput.value = '';
+          const userAuthModalEl = document.getElementById('user-auth-modal');
+          if (userAuthModalEl) userAuthModalEl.classList.add('hidden');
+          if (floatingQuickContactEl) floatingQuickContactEl.classList.remove('hidden');
+          try {
+            sessionStorage.setItem('vv_owner_unlocked', '1');
+            localStorage.setItem('vv_owner_unlocked', '1');
+            sessionStorage.removeItem('vv_forced_customer_preview');
+          } catch (err) { }
+          setCustomerViewMode(false);
+          if (typeof showWishlistToast === 'function') {
+            showWishlistToast('🔑 ადმინის რეჟიმი ჩართულია!');
           }
         });
       }
