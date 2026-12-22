@@ -401,6 +401,52 @@
       src="https://www.facebook.com/tr?id=1762190030755658&ev=PageView&noscript=1" />
   </noscript>
   <!-- End Meta Pixel Code -->
+<style id="qa-layout-fixes">
+  html, body {
+    overflow-x: clip;
+  }
+  #header-lang-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none !important;
+  }
+  @media (max-width: 640px) {
+    header {
+      overflow-x: clip;
+    }
+    #header-phone-link,
+    #header-zone1-clock-pill {
+      max-width: 100%;
+    }
+    #header-zone1-clock {
+      font-size: 11px;
+    }
+    #live-info-banner {
+      overflow: hidden;
+    }
+    #live-info-banner span {
+      white-space: normal !important;
+      line-height: 1.25;
+    }
+  }
+  #bog-installment-calc-modal {
+    overflow-y: auto;
+    align-items: safe center;
+  }
+  #bog-installment-calc-modal > div {
+    max-height: calc(100dvh - 1.5rem);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  #bog-installment-calc-modal > div > div:first-child {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+  }
+</style>
 </head>
 
 <body
@@ -437,23 +483,23 @@
   <header
     class="sticky top-0 z-30 min-h-[60px] py-2 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 px-3 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3.5">
     <!-- Zone 1 (Left): Prominent Official Brand Logo + Brand Wordmark + Owner Phone Number -->
-    <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+    <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
       <button type="button" onclick="window.openTbcLogoPreviewModal && window.openTbcLogoPreviewModal()"
         title="iyidebaa.ge — იყიდე მარტივად და სწრაფად (დააჭირეთ გასადიდებლად)"
-        class="group relative w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl overflow-hidden border-2 border-[#00AEEF] shadow-lg bg-[#041f56] shrink-0 block cursor-pointer">
+        class="group relative w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl overflow-hidden border-2 border-[#00AEEF] shadow-lg bg-[#041f56] shrink-0 block cursor-pointer">
         <img id="header-active-logo-img" src="/iyidebaa-logo-1000x1000.png?v=final1"
           alt="iyidebaa.ge — იყიდე მარტივად და სწრაფად" referrerPolicy="no-referrer"
           class="w-full h-full object-contain group-hover:scale-105 fast-transition" />
       </button>
-      <div class="flex flex-col items-start justify-center gap-1.5 shrink-0">
+      <div class="flex flex-col items-start justify-center gap-1.5 min-w-0 flex-1">
         <a href="#catalog" id="header-brand-name"
-          class="font-display text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-zinc-950 leading-tight shrink-0 theme-ring rounded">
+          class="font-display text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-zinc-950 leading-tight max-w-full theme-ring rounded">
           იყიდება საინტერესო ნივთები
         </a>
 
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5 max-w-full">
           <a id="header-phone-link" href="tel:+995551588579"
-            class="theme-bg min-h-[32px] sm:min-h-[34px] px-3 sm:px-3.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-white inline-flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 theme-ring"
+            class="theme-bg min-h-[32px] sm:min-h-[34px] px-2.5 sm:px-3.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-white inline-flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-[0.98] fast-transition whitespace-nowrap shrink-0 theme-ring"
             aria-label="დარეკვა ნომერზე +995 551 58 85 79">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
               stroke-width="2.4">
@@ -463,8 +509,8 @@
             <span id="header-phone-label" class="font-mono-num tracking-tight">+995 551 58 85 79</span>
           </a>
 
-          <div
-            class="min-h-[32px] sm:min-h-[34px] px-2.5 sm:px-3 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 inline-flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 text-xs sm:text-sm">
+          <div id="header-zone1-clock-pill"
+            class="min-h-[30px] sm:min-h-[34px] px-2 sm:px-3 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 inline-flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 text-[11px] sm:text-sm">
             <span class="h-2 w-2 rounded-full bg-white animate-pulse shrink-0"></span>
             <span id="header-zone1-clock" class="font-mono-num font-extrabold tracking-wider">00:00:00</span>
           </div>
@@ -490,7 +536,7 @@
             class="w-full h-full object-contain" />
         </div>
         <div class="text-xs text-zinc-600">ფორმატი: <strong>PNG</strong> • ზომა: <strong>1000 × 1000 px</strong></div>
-        <a href="/api/download-logo" download="iyidebaa-logo-1000x1000.png"
+        <a href="/iyidebaa-logo-1000x1000.png?v=final1" download="iyidebaa-logo-1000x1000.png"
           onclick="window.downloadTbcLogoPng && window.downloadTbcLogoPng(event)"
           class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#00AEEF] hover:bg-[#0284c7] text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-md active:scale-95 fast-transition cursor-pointer">
           <span>⬇️</span>
@@ -521,7 +567,7 @@
             URL.revokeObjectURL(url);
           }, 400);
         } catch (e) {
-          window.location.href = '/api/download-logo';
+          window.location.href = '/iyidebaa-logo-1000x1000.png?v=final1';
         }
       };
     </script>
@@ -2208,7 +2254,7 @@
       <div
         class="pt-4 mt-4 border-t border-zinc-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
         <div class="flex items-center gap-2">
-          <span>© 2026</span>
+          <span class="whitespace-nowrap">© 2026</span>
           <strong class="text-zinc-800">„იყიდება საინტერესო ნივთები“ (iyidebaa.ge)</strong>
           <span>• ყველა უფლება დაცულია.</span>
         </div>
@@ -4528,12 +4574,12 @@
       <span id="floating-back-label">უკან</span>
     </button>
 
-    <!-- Floating AI Bot & Live Store Chat Button -->
+    <!-- Floating Live Store Chat Button -->
     <button id="floating-open-chat-btn" type="button"
       class="min-h-[40px] sm:min-h-[44px] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-lg border border-white/30 active:scale-95 fast-transition cursor-pointer shrink-0"
-      title="მისწერეთ გამყიდველს ან AI ასისტენტ ბოტს პირდაპირ საიტზე">
-      <span>🤖💬</span>
-      <span id="floating-open-chat-label">AI ბოტი / ჩატი</span>
+      title="მისწერეთ გოჩას პირდაპირ საიტზე">
+      <span>💬</span>
+      <span id="floating-open-chat-label">ონლაინ ჩატი</span>
       <span id="floating-chat-unread-badge"
         class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black leading-none">0</span>
     </button>
@@ -4566,7 +4612,7 @@
   <!-- ======================================================================================== -->
   <div id="home-seller-chat-box"
     class="fixed bottom-16 right-2 sm:bottom-20 sm:right-4 z-[65] hidden w-[96vw] sm:w-[460px] rounded-3xl bg-white border-2 theme-border shadow-2xl overflow-hidden"
-    role="dialog" aria-label="მისწერე გამყიდველს ან AI ასისტენტ ბოტს">
+    role="dialog" aria-label="ონლაინ ჩატი — შეტყობინება გოჩას">
     <!-- Header -->
     <div class="bg-zinc-950 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
@@ -4576,14 +4622,14 @@
         </span>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h3 class="text-xs sm:text-sm font-extrabold text-white">🤖💬 ჩატი & AI ასისტენტი</h3>
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">💬 ონლაინ ჩატი — გოჩა</h3>
             <span data-ai-bot-status-pill="1"
               class="px-2 py-0.5 rounded-md bg-emerald-950 border border-emerald-500/50 text-emerald-300 text-[10px] font-extrabold">
-              <span data-ai-bot-status-text="1">AI ბოტი ჩართულია</span>
+              <span data-ai-bot-status-text="1">შეტყობინება გამყიდველს</span>
             </span>
           </div>
           <p class="text-[10px] text-amber-400 truncate">
-            გოჩა ან ნასწავლი AI ბოტი გიპასუხებთ მყისიერად
+            დატოვეთ კითხვა ან ნომერი — გოჩა მალე გიპასუხებთ
           </p>
         </div>
       </div>
@@ -4716,7 +4762,7 @@
         <button type="button" id="home-chat-attach-video-btn"
           class="min-h-[36px] px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-800 border border-zinc-300 text-xs font-bold cursor-pointer"
           title="ვიდეოს გაგზავნა">🎬</button>
-        <input id="home-chat-text-input" type="text" placeholder="დაწერეთ კითხვა (გიპასუხებთ გოჩა ან AI ბოტი)..."
+        <input id="home-chat-text-input" type="text" placeholder="დაწერეთ კითხვა ან დატოვეთ ნომერი..."
           class="flex-1 min-w-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-stone-50 border border-zinc-300 text-xs text-zinc-900 focus:outline-none focus:bg-white focus:border-zinc-900" />
         <button type="button" id="home-chat-send-btn"
           class="min-h-[36px] px-3.5 py-1.5 rounded-xl theme-bg text-white text-xs font-extrabold cursor-pointer shrink-0">გაგზავნა</button>
@@ -11831,7 +11877,8 @@
           'ფასი: კლებადი': 'Price: High to Low',
           'მაქსიმალური დანაზოგი': 'Max Discount',
           'უკან': 'Back',
-          'AI ბოტი / ჩატი': 'AI Bot / Chat',
+          'AI ბოტი / ჩატი': 'Online Chat',
+        'ონლაინ ჩატი': 'Online Chat',
           'დარეკვა': 'Call',
           '🚚 სწრაფი მიწოდება მთელ საქართველოში': '🚚 Fast delivery across Georgia',
           '💳 ონლაინ განვადება (BOG • TBC • კრედო)': '💳 Online Installment (BOG • TBC • Credo)',
@@ -11871,7 +11918,8 @@
           'ფასი: კლებადი': 'Цена: по убыванию',
           'მაქსიმალური დანაზოგი': 'Макс. скидка',
           'უკან': 'Назад',
-          'AI ბოტი / ჩატი': 'AI Бот / Чат',
+          'AI ბოტი / ჩატი': 'Онлайн чат',
+        'ონლაინ ჩატი': 'Онлайн чат',
           'დარეკვა': 'Позвонить',
           '🚚 სწრაფი მიწოდება მთელ საქართველოში': '🚚 Быстрая доставка по всей Грузии',
           '💳 ონლაინ განვადება (BOG • TBC • კრედო)': '💳 Онлайн рассрочка (BOG • TBC • Credo)',
@@ -18819,11 +18867,21 @@
           .join('');
       }
 
+      function isOwnerSalesSession() {
+        try {
+          if (document.body.classList.contains('customer-view-mode')) return false;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       async function fetchSalesNotifications(playAlertOnNew = true) {
+        if (!isOwnerSalesSession()) return;
         try {
           const res = await fetch('/api/bog-pay', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
             body: JSON.stringify({ action: 'get_sales_notifications' }),
           });
           if (!res.ok) return;
@@ -18868,7 +18926,7 @@
         fetchSalesNotifications(false);
         fetch('/api/bog-pay', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
           body: JSON.stringify({ action: 'mark_sales_read' }),
         })
           .then((r) => r.json())
@@ -18992,7 +19050,7 @@
           try {
             const r = await fetch('/api/bog-pay', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
               body: JSON.stringify({ action: 'clear_all_sales_notifications' }),
             });
             const d = await r.json();
@@ -19013,7 +19071,7 @@
             try {
               const r = await fetch('/api/bog-pay', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
                 body: JSON.stringify({ action: 'delete_sale_notification', saleId }),
               });
               const d = await r.json();
@@ -19304,7 +19362,7 @@
             try {
               const r = await fetch('/api/bog-pay', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
                 body: JSON.stringify({
                   action: 'update_sale_note',
                   saleId: s.id,
@@ -20525,7 +20583,7 @@
           try {
             const res = await fetch('/api/bog-pay', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
               body: JSON.stringify({
                 action: 'update_sale_tracking',
                 saleId: activeDispatchSale.id,
@@ -23066,6 +23124,11 @@
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          const bogInstModalEsc = document.getElementById('bog-installment-calc-modal');
+          if (bogInstModalEsc && !bogInstModalEsc.classList.contains('hidden')) {
+            bogInstModalEsc.classList.add('hidden');
+            return;
+          }
           if (typeof quickOrderBackdrop !== 'undefined' && quickOrderBackdrop && !quickOrderBackdrop.classList.contains('hidden')) {
             closeQuickOrderModal();
             return;
@@ -26311,11 +26374,11 @@
       // AI ASSISTANT BOT & OWNER TRAINING STUDIO ENGINE
       // =========================================================================
       const DEFAULT_CLIENT_AI_BOT_CONFIG = {
-        enabled: true,
-        mode: 'when_away',
-        sellerAway: true,
-        universalGeminiMode: true,
-        botName: '🤖 AI ასისტენტი (Gemini)',
+        enabled: false,
+        mode: 'off',
+        sellerAway: false,
+        universalGeminiMode: false,
+        botName: '💬 ონლაინ ჩატი',
         greetingMessage:
           'გამარჯობა! მე ვარ მაღაზია „იყიდება საინტერესო ნივთები“-ს ხელოვნური ინტელექტის ასისტენტი. გოჩა ამ წუთას საიტზე არ იმყოფება, თუმცა მე შემიძლია გაგცეთ ზუსტი პასუხი ნებისმიერ პროდუქტზე, ფასზე, მიწოდებასა და გარანტიაზე!',
         customInstructions:
@@ -26455,13 +26518,13 @@
         const isBotActiveNow = shouldClientBotReplyNow();
         document.querySelectorAll('[data-ai-bot-status-text="1"]').forEach((el) => {
           if (!aiBotConfig.enabled || aiBotConfig.mode === 'off') {
-            el.textContent = 'AI ბოტი გამორთულია';
+            el.textContent = 'პირდაპირი ჩატი';
           } else if (aiBotConfig.mode === 'always') {
             el.textContent = 'AI ბოტი ჩართულია 24/7';
           } else if (aiBotConfig.sellerAway) {
             el.textContent = 'AI ბოტი პასუხობს (ავტო-რეჟიმი)';
           } else {
-            el.textContent = 'გოჩა ხაზზეა (ბოტი მოლოდინშია)';
+            el.textContent = 'გოჩა ხაზზეა';
           }
         });
 

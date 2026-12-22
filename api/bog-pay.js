@@ -565,12 +565,28 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    const isAuthorizedSalesAdmin = () => {
+      const configuredKey = String(process.env.ADMIN_API_KEY || "").trim();
+      const authHeader = String((req.headers && req.headers.authorization) || "").trim();
+      const keyHeader = String((req.headers && req.headers["x-admin-key"]) || "").trim();
+      if (configuredKey) {
+        return authHeader === `Bearer ${configuredKey}` || keyHeader === configuredKey;
+      }
+      return String((req.headers && req.headers["x-iyidebaa-owner"]) || "") === "1";
+    };
+
     if (body.action === "get_sales_notifications") {
+      if (!isAuthorizedSalesAdmin()) {
+        return res.status(403).json({ ok: false, error: "Unauthorized" });
+      }
       const loaded = await loadSalesFromGithub();
       return res.status(200).json({ ok: true, sales: loaded.sales || [] });
     }
 
     if (body.action === "mark_sales_read") {
+      if (!isAuthorizedSalesAdmin()) {
+        return res.status(403).json({ ok: false, error: "Unauthorized" });
+      }
       const loaded = await loadSalesFromGithub();
       const updated = (loaded.sales || []).map((s) => ({ ...s, unread: false }));
       await saveSalesToGithub(updated, loaded.sha);
@@ -578,6 +594,9 @@ export default async function handler(req, res) {
     }
 
     if (body.action === "delete_sale_notification") {
+      if (!isAuthorizedSalesAdmin()) {
+        return res.status(403).json({ ok: false, error: "Unauthorized" });
+      }
       const targetId = String(body.saleId || "").trim();
       const loaded = await loadSalesFromGithub();
       const updated = (loaded.sales || []).filter((s) => s.id !== targetId);
@@ -586,6 +605,9 @@ export default async function handler(req, res) {
     }
 
     if (body.action === "update_sale_tracking") {
+      if (!isAuthorizedSalesAdmin()) {
+        return res.status(403).json({ ok: false, error: "Unauthorized" });
+      }
       const targetId = String(body.saleId || "").trim();
       const code = String(body.diloTrackingCode || body.trackingCode || "").trim();
       const loaded = await loadSalesFromGithub();
@@ -604,6 +626,9 @@ export default async function handler(req, res) {
     }
 
     if (body.action === "update_sale_note") {
+      if (!isAuthorizedSalesAdmin()) {
+        return res.status(403).json({ ok: false, error: "Unauthorized" });
+      }
       const targetId = String(body.saleId || "").trim();
       const notes = String(body.notes || "").trim();
       const loaded = await loadSalesFromGithub();
@@ -907,6 +932,9 @@ export default async function handler(req, res) {
     }
 
     if (body.action === "clear_all_sales_notifications") {
+      if (!isAuthorizedSalesAdmin()) {
+        return res.status(403).json({ ok: false, error: "Unauthorized" });
+      }
       const loaded = await loadSalesFromGithub();
       await saveSalesToGithub([], loaded.sha);
       return res.status(200).json({ ok: true, sales: [] });
