@@ -6485,7 +6485,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
           <div class="sm:col-span-5">
             <label for="inst-phone-gate-name" class="block text-xs font-extrabold text-zinc-700 mb-1.5">
-              👤 სახელი
+              👤 სახელი <span class="text-rose-600">*</span>
             </label>
             <input type="text" id="inst-phone-gate-name" placeholder="მაგ: გიორგი" autocomplete="given-name"
               class="w-full text-sm sm:text-base font-bold text-zinc-950 bg-white px-3 py-2.5 rounded-xl border-2 border-zinc-300 focus:outline-none focus:border-amber-500" />
@@ -6500,6 +6500,9 @@
           </div>
         </div>
         <div>
+          <div id="inst-phone-gate-name-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">
+            გთხოვთ შეიყვანოთ თქვენი სახელი
+          </div>
           <div id="inst-phone-gate-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">
             გთხოვთ შეიყვანოთ სწორი ტელეფონის ნომერი (მინიმუმ 9 ციფრი)
           </div>
@@ -18644,6 +18647,8 @@
 
       async function openBogInstallmentCalculatorModal(prod) {
         if (!prod) return false;
+        const gateRes = await askInstallmentPhone(prod, 'საქართველოს ბანკი');
+        if (!gateRes) return false;
         activeBogInstProduct = prod;
         activeBogInstDiscounts = [];
         activeBogInstMonth = 3;
@@ -18652,10 +18657,10 @@
         const phoneEl = document.getElementById('bog-inst-customer-phone');
         const nameEl = document.getElementById('bog-inst-customer-name');
         try {
-          const savedPh = localStorage.getItem('vv_customer_phone') || '';
-          const savedName = localStorage.getItem('vv_customer_name') || '';
-          if (phoneEl && !phoneEl.value && savedPh) phoneEl.value = savedPh;
-          if (nameEl && !nameEl.value && savedName) nameEl.value = savedName;
+          const savedPh = gateRes.phone || localStorage.getItem('vv_customer_phone') || '';
+          const savedName = gateRes.name || localStorage.getItem('vv_customer_name') || '';
+          if (phoneEl && savedPh) phoneEl.value = savedPh;
+          if (nameEl && savedName) nameEl.value = savedName;
         } catch (e) { }
         const modalEl = document.getElementById('bog-installment-calc-modal');
         if (modalEl) modalEl.classList.remove('hidden');
@@ -21678,6 +21683,11 @@
           if (!activeBogInstProduct) return;
           const rawPhone = (bogInstPhoneInputEl?.value || '').trim();
           const rawName = (bogInstNameInputEl?.value || '').trim();
+          if (rawName.length < 2) {
+            if (bogInstPhoneBoxEl) bogInstPhoneBoxEl.classList.add('border-rose-500', 'bg-rose-50/40');
+            if (bogInstNameInputEl) bogInstNameInputEl.focus();
+            return;
+          }
           if (rawPhone.replace(/\D/g, '').length < 9) {
             if (bogInstPhoneErrEl) bogInstPhoneErrEl.classList.remove('hidden');
             if (bogInstPhoneBoxEl) bogInstPhoneBoxEl.classList.add('border-rose-500', 'bg-rose-50/40');
@@ -21763,6 +21773,7 @@
           const inputEl = document.getElementById('inst-phone-gate-input');
           const nameInputEl = document.getElementById('inst-phone-gate-name');
           const errEl = document.getElementById('inst-phone-gate-error');
+          const nameErrEl = document.getElementById('inst-phone-gate-name-error');
           const submitBtn = document.getElementById('inst-phone-gate-submit-btn');
           const closeBtn = document.getElementById('close-inst-phone-gate-btn');
           const bankEl = document.getElementById('inst-phone-gate-bank');
@@ -21773,10 +21784,11 @@
             resolve({ phone: '', name: '', bankTab: tab });
             return;
           }
-          if (bankEl) bankEl.textContent = `${bankLabel} • შეიყვანეთ ნომერი და გადადით განვადებაზე`;
+          if (bankEl) bankEl.textContent = `${bankLabel} • შეიყვანეთ სახელი და ნომერი`;
           if (prodEl) prodEl.textContent = prod?.name || 'პროდუქტი';
           if (priceEl) priceEl.textContent = `${Math.max(1, Number(prod?.newPrice) || 1)} ₾`;
           if (errEl) errEl.classList.add('hidden');
+          if (nameErrEl) nameErrEl.classList.add('hidden');
           try {
             const savedPh = localStorage.getItem('vv_customer_phone') || '';
             const savedName = localStorage.getItem('vv_customer_name') || '';
@@ -21799,6 +21811,13 @@
           const onSubmit = () => {
             const raw = String(inputEl.value || '').trim();
             const rawName = String(nameInputEl ? nameInputEl.value : '').trim();
+            if (nameErrEl) nameErrEl.classList.add('hidden');
+            if (errEl) errEl.classList.add('hidden');
+            if (nameInputEl && rawName.length < 2) {
+              if (nameErrEl) nameErrEl.classList.remove('hidden');
+              nameInputEl.focus();
+              return;
+            }
             if (raw.replace(/\D/g, '').length < 9) {
               if (errEl) errEl.classList.remove('hidden');
               inputEl.focus();
@@ -21815,6 +21834,8 @@
           const onBackdrop = (ev) => { if (ev.target === modalEl) finish(null); };
           const onKey = (ev) => {
             if (errEl) errEl.classList.add('hidden');
+            if (nameErrEl) nameErrEl.classList.add('hidden');
+            if (ev.key === 'Escape') { ev.preventDefault(); finish(null); return; }
             if (ev.key === 'Enter') { ev.preventDefault(); onSubmit(); }
           };
 
