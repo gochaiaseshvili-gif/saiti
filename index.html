@@ -2254,7 +2254,7 @@
       <div
         class="pt-4 mt-4 border-t border-zinc-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
         <div class="flex items-center gap-2">
-          <span class="whitespace-nowrap">© 2026</span>
+          <span id="footer-copy-year" class="whitespace-nowrap select-none">© 2026</span>
           <strong class="text-zinc-800">„იყიდება საინტერესო ნივთები“ (iyidebaa.ge)</strong>
           <span>• ყველა უფლება დაცულია.</span>
         </div>
@@ -16527,6 +16527,28 @@
       const ownerPinCloseBtn = document.getElementById('owner-pin-close-btn');
       let pendingPinEditProductId = null;
       let pendingPinInlineEdit = false;
+
+      // Hidden owner login trigger: tap/click "© 2026" in the footer 5 times within 2.5s
+      const footerCopyYearEl = document.getElementById('footer-copy-year');
+      if (footerCopyYearEl && ownerPinModal) {
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+        footerCopyYearEl.addEventListener('click', () => {
+          secretTapCount += 1;
+          if (secretTapTimer) clearTimeout(secretTapTimer);
+          secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2500);
+          if (secretTapCount >= 5) {
+            secretTapCount = 0;
+            clearTimeout(secretTapTimer);
+            if (ownerPinError) ownerPinError.classList.add('hidden');
+            if (ownerPinInput) ownerPinInput.value = '';
+            pendingPinInlineEdit = false;
+            pendingPinEditProductId = null;
+            ownerPinModal.classList.remove('hidden');
+            setTimeout(() => { if (ownerPinInput) ownerPinInput.focus(); }, 60);
+          }
+        });
+      }
 
       if (ownerPinCloseBtn && ownerPinModal) {
         ownerPinCloseBtn.addEventListener('click', () => {
