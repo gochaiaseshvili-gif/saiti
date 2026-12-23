@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1798048168242,
+  "updatedAt": 1798052053599,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -39,7 +39,7 @@
     "tiktokHandle": "https://www.tiktok.com/@iyidebaiyide?is_from_webapp=1&sender_device=pc",
     "youtubeUrl": "https://www.youtube.com/@iyidebasainteresonivtebi",
     "igHandle": "https://www.instagram.com/iyideba_saintereso_nivtebi/",
-    "weatherMode": "off",
+    "weatherMode": "snow",
     "weatherAutoSync": false,
     "weatherIntensity": 60,
     "pageBgColor": "#fafaf9",
