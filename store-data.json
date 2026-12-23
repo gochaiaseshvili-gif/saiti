@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1798010301623,
+  "updatedAt": 1798010424648,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -3009,7 +3009,8 @@
         "textColor": "",
         "bgColor": ""
       },
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "hidden": true
     },
     {
       "id": "prod-1793270177848",
