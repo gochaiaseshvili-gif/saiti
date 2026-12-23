@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1798048150563,
+  "updatedAt": 1798048158750,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -41,7 +41,7 @@
     "igHandle": "https://www.instagram.com/iyideba_saintereso_nivtebi/",
     "weatherMode": "snow",
     "weatherAutoSync": false,
-    "weatherIntensity": 100,
+    "weatherIntensity": 20,
     "pageBgColor": "#fafaf9",
     "cardBgColor": "#fffbeb",
     "headerBgColor": "#ffffff",
