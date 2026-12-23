@@ -4872,6 +4872,14 @@
                         >
                           <span>${strings.cardEditBtn}</span>
                         </button>
+                        <button
+                          type="button"
+                          data-card-delete-id="${rawProduct.id}"
+                          title="${currentLang === 'en' ? 'Delete product' : currentLang === 'ru' ? 'Удалить товар' : 'განცხადების წაშლა'}"
+                          class="min-h-[36px] px-2.5 py-1 rounded-lg bg-rose-600/95 hover:bg-rose-700 text-white border border-rose-700 text-[11px] font-bold flex items-center gap-1 shadow-sm active:scale-95 fast-transition cursor-pointer"
+                        >
+                          <span>🗑️ წაშლა</span>
+                        </button>
                       </div>
                     </div>
 
@@ -9169,6 +9177,21 @@
           const prodId = quickEditBtn.getAttribute('data-quick-edit-id');
           openProductModal(prodId);
           openInlineProductEditor();
+          return;
+        }
+        const cardDeleteBtn = e.target.closest('[data-card-delete-id]');
+        if (cardDeleteBtn) {
+          e.stopPropagation();
+          const prodId = cardDeleteBtn.getAttribute('data-card-delete-id');
+          const prod = productsList.find((p) => p.id === prodId);
+          if (!prod) return;
+          const label = prod.name || prod.id;
+          if (!confirm(`ნამდვილად გსურთ განცხადების წაშლა?\n\n„${label}“`)) return;
+          productsList = productsList.filter((p) => p.id !== prodId);
+          saveStateEverywhere({ immediate: true });
+          preserveScroll(() => renderProducts());
+          if (typeof renderCpProductsList === 'function') renderCpProductsList();
+          showCpToast('🗑️ განცხადება წაიშალა!');
           return;
         }
         const card = e.target.closest('[data-product-id]');
