@@ -2760,7 +2760,7 @@
       function isExcludedFromAutoTranslate(node) {
         const el = node.nodeType === 1 ? node : node.parentElement;
         if (!el) return true;
-        if (el.closest('script, style, noscript, textarea, [contenteditable="true"], #header-lang-select, .owner-only-admin-el, #admin-panel-modal, #inline-cat-manager-panel, #inline-site-colors-panel, #inline-live-banner-manager-panel')) {
+        if (el.closest('script, style, noscript, textarea, [contenteditable="true"], #header-lang-select, .owner-only-admin-el, #admin-panel-modal, #inline-site-colors-panel')) {
           return true;
         }
         return false;
@@ -3187,12 +3187,6 @@
         });
 
         updateCategoryTabCounts();
-        if (typeof renderLiveInfoBanner === 'function') {
-          renderLiveInfoBanner();
-        }
-        if (typeof syncWeatherStateFromSettings === 'function') {
-          syncWeatherStateFromSettings();
-        }
         if (typeof applySavedLayoutOrderAndOffsets === 'function') {
           applySavedLayoutOrderAndOffsets();
         }
@@ -3407,7 +3401,6 @@
       function renderCategoryManagerLists() {
         const cats = ensureStoreCategories();
         const containers = [
-          document.getElementById('inline-cat-manager-list'),
           document.getElementById('cp-cat-manager-list'),
           document.getElementById('theme-cat-colors-list')
         ].filter(Boolean);
@@ -3727,813 +3720,6 @@
         }
       }
 
-      const LIVE_BANNER_DEFAULT_WIDGETS = [
-        { id: 'delivery', type: 'text', badgeTitle: '🚚 მიწოდების წარწერა', text: '🚚 მიწოდება მთელ საქართველოში', textColor: '#fde047', bgColor: '#047857', offsetX: 0, offsetY: 0, align: 'left', fontSize: 12, isBold: true, isUnderline: false },
-        { id: 'installment', type: 'text', badgeTitle: '💳 განვადების წარწერა', text: '💳 განვადება / ადგილზე გადახდა', textColor: '#ffffff', bgColor: '#047857', offsetX: 0, offsetY: 0, align: 'left', fontSize: 12, isBold: true, isUnderline: false },
-        { id: 'warranty', type: 'text', badgeTitle: '🛡️ გარანტიის წარწერა', text: '🛡️ 24 თვე გარანტია', textColor: '#6ee7b7', bgColor: '#047857', offsetX: 0, offsetY: 0, align: 'left', fontSize: 12, isBold: true, isUnderline: false },
-        { id: 'date', type: 'date', badgeTitle: '📅 თარიღი და კვირის დღე', text: '📅', textColor: '#fde047', bgColor: '#172554', offsetX: 0, offsetY: 0, align: 'right', fontSize: 12, isBold: true, isUnderline: false },
-        { id: 'weather', type: 'weather', badgeTitle: '☀️ ამინდის პროგნოზი', text: '', textColor: '#fde047', bgColor: '#059669', offsetX: 0, offsetY: 0, align: 'right', fontSize: 12, isBold: true, isUnderline: false },
-        { id: 'clock', type: 'clock', badgeTitle: '⏰ საათი (ცოცხალი დრო)', text: '⏰', textColor: '#ffffff', bgColor: '#172554', offsetX: 0, offsetY: 0, align: 'right', fontSize: 12, isBold: true, isUnderline: false },
-        { id: 'cities', type: 'cities', badgeTitle: '🏙️ ქალაქების ღილაკები', text: 'თბილისი, ბათუმი, ქუთაისი', textColor: '#ffffff', bgColor: '#172554', offsetX: 0, offsetY: 0, align: 'right', fontSize: 11, isBold: false, isUnderline: false }
-      ];
-
-      function ensureLiveBannerItems() {
-        if (!storeSettings.liveBannerBgColor) {
-          storeSettings.liveBannerBgColor = '#065f46';
-        }
-        if (!Array.isArray(storeSettings.liveBannerItems)) {
-          storeSettings.liveBannerItems = LIVE_BANNER_DEFAULT_WIDGETS.map((w) => ({ ...w }));
-        } else if (storeSettings.liveBannerItems.length === 0 && !storeSettings.liveBannerCustomized) {
-          storeSettings.liveBannerItems = LIVE_BANNER_DEFAULT_WIDGETS.map((w) => ({ ...w }));
-        } else {
-          storeSettings.liveBannerItems = storeSettings.liveBannerItems
-            .filter((it) => it && it.id)
-            .map((it) => {
-              const def = LIVE_BANNER_DEFAULT_WIDGETS.find((w) => w.id === it.id);
-              const cleanType = it.type || (def ? def.type : 'text');
-              return {
-                id: String(it.id).trim(),
-                type: cleanType,
-                badgeTitle: it.badgeTitle || (def ? def.badgeTitle : '✨ დამატებული ნაწერი'),
-                text: it.text !== undefined ? String(it.text) : (def ? def.text : ''),
-                textColor: it.textColor ? String(it.textColor).trim() : '',
-                bgColor: it.bgColor ? String(it.bgColor).trim() : '',
-                offsetX: Number(it.offsetX) || 0,
-                offsetY: Number(it.offsetY) || 0,
-                align: it.align === 'center' || it.align === 'right' || it.align === 'left' ? it.align : (def ? def.align : 'left'),
-                fontSize: Number(it.fontSize) || 0,
-                isBold: Boolean(it.isBold),
-                isUnderline: Boolean(it.isUnderline)
-              };
-            });
-        }
-
-        // One-time tidy-up of previously uneven font sizes and negative Y offsets in the green header box
-        if (!storeSettings._neatGreenBannerV2) {
-          storeSettings.liveBannerItems = storeSettings.liveBannerItems.map((it) => {
-            const def = LIVE_BANNER_DEFAULT_WIDGETS.find((w) => w.id === it.id);
-            return {
-              ...it,
-              bgColor: it.id === 'date' && it.bgColor === '#e927ec' ? '#172554' : (it.bgColor || (def ? def.bgColor : '#047857')),
-              textColor: it.textColor || (def ? def.textColor : '#ffffff'),
-              offsetX: 0,
-              offsetY: 0,
-              fontSize: 12,
-              isBold: true
-            };
-          });
-          storeSettings._neatGreenBannerV2 = true;
-        }
-
-        return storeSettings.liveBannerItems;
-      }
-
-      function escapeHtmlSimple(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function renderSingleLiveBannerItemHtml(item, idx, totalCount, showInlineControls) {
-        const safeId = escapeHtmlSimple(item.id);
-        const safeText = escapeHtmlSimple(item.text);
-        const hasBg = Boolean(item.bgColor);
-        const hasTextCol = Boolean(item.textColor);
-        const effTextCol = hasTextCol ? item.textColor : hasBg ? getAutoContrastTextColor(item.bgColor) : '';
-        const fSize = Number(item.fontSize) || 0;
-        const isBold = Boolean(item.isBold);
-        const isUnderline = Boolean(item.isUnderline);
-
-        const styleParts = [];
-        if (hasBg) {
-          styleParts.push(`background-color: ${item.bgColor} !important`);
-          styleParts.push(`border-color: rgba(255,255,255,0.22)`);
-        } else {
-          styleParts.push(`background-color: rgba(255,255,255,0.12)`);
-          styleParts.push(`border-color: rgba(255,255,255,0.18)`);
-        }
-        if (effTextCol) {
-          styleParts.push(`color: ${effTextCol} !important`);
-        }
-        if (fSize >= 8) {
-          const clampedSize = Math.min(14, Math.max(11, fSize));
-          styleParts.push(`font-size: ${clampedSize}px !important`);
-          styleParts.push(`line-height: 1.2 !important`);
-        }
-        if (isBold) {
-          styleParts.push(`font-weight: 800 !important`);
-        }
-        if (isUnderline) {
-          styleParts.push(`text-decoration-line: underline !important`);
-          styleParts.push(`text-decoration-thickness: 2px !important`);
-          styleParts.push(`text-underline-offset: 3px !important`);
-          styleParts.push(`text-decoration-skip-ink: none !important`);
-        }
-        const ox = Number(item.offsetX) || 0;
-        const oy = Number(item.offsetY) || 0;
-        if (ox || oy) {
-          styleParts.push(`transform: translate(${ox}px, ${oy}px)`);
-          styleParts.push(`position: relative`);
-          styleParts.push(`z-index: 10`);
-        }
-        const styleAttr = styleParts.length > 0 ? `style="${styleParts.join('; ')};"` : '';
-        const fmtDataAttrs = [
-          fSize >= 8 ? 'data-has-custom-fontsize="1"' : '',
-          isBold ? 'data-has-custom-bold="1"' : '',
-          isUnderline ? 'data-has-custom-underline="1"' : ''
-        ].filter(Boolean).join(' ');
-        const extraFmtClass = `${isBold ? 'word-bold-active' : ''} ${isUnderline ? 'word-underline-active' : ''}`.trim();
-
-        const inlineControlsHtml = showInlineControls
-          ? `<span class="owner-only-admin-el inline-flex items-center gap-0.5 ml-1 pl-1 border-l border-white/25">
-                ${idx > 0 ? `<button type="button" data-lb-inline-move="${safeId}" data-lb-dir="-1" title="მარცხნივ გადაწევა" class="px-1 py-0.5 rounded bg-black/40 hover:bg-black/70 text-white text-[10px] leading-none cursor-pointer">⬅️</button>` : ''}
-                ${idx < totalCount - 1 ? `<button type="button" data-lb-inline-move="${safeId}" data-lb-dir="1" title="მარჯვნივ გადაწევა" class="px-1 py-0.5 rounded bg-black/40 hover:bg-black/70 text-white text-[10px] leading-none cursor-pointer">➡️</button>` : ''}
-                <button type="button" data-lb-inline-delete="${safeId}" title="ამ ნაწერის წაშლა" class="px-1 py-0.5 rounded bg-rose-600/90 hover:bg-rose-500 text-white text-[10px] leading-none font-bold cursor-pointer">✕</button>
-              </span>`
-          : '';
-
-        if (item.type === 'date') {
-          return `
-              <div
-                data-lb-chip-id="${safeId}"
-                ${fmtDataAttrs}
-                draggable="true"
-                ${styleAttr}
-                class="lb-draggable-chip inline-flex items-center gap-1.5 min-h-[28px] px-2.5 py-1 rounded-xl border shadow-2xs text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-transform ${extraFmtClass}"
-              >
-                ${safeText ? `<span>${safeText}</span>` : ''}
-                <span id="live-weekday" style="${effTextCol ? `color:${effTextCol} !important;` : ''}" class="font-bold capitalize">...</span><span>, </span><span id="live-date" style="${effTextCol ? `color:${effTextCol} !important;` : ''}">...</span>
-                ${inlineControlsHtml}
-              </div>
-            `;
-        }
-
-        if (item.type === 'clock') {
-          return `
-              <div
-                data-lb-chip-id="${safeId}"
-                ${fmtDataAttrs}
-                draggable="true"
-                ${styleAttr}
-                class="lb-draggable-chip inline-flex items-center gap-1.5 min-h-[28px] px-2.5 py-1 rounded-xl border shadow-2xs text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-transform ${extraFmtClass}"
-              >
-                <span class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
-                ${safeText ? `<span class="font-bold">${safeText}</span>` : ''}
-                <span id="live-clock-label" class="hidden">ცოცხალი დრო:</span>
-                <span id="live-clock" style="${effTextCol ? `color:${effTextCol} !important;` : ''}" class="font-mono-num font-bold tracking-wider">00:00:00</span>
-                ${inlineControlsHtml}
-              </div>
-            `;
-        }
-
-        if (item.type === 'weather') {
-          const isAutoSyncOn = Boolean(storeSettings.weatherAutoSync);
-          const autoBtnStyle = isAutoSyncOn
-            ? 'bg-emerald-500 text-white border-emerald-300 ring-1 ring-emerald-200 shadow-2xs'
-            : 'bg-black/30 hover:bg-black/45 text-emerald-200 border-emerald-400/50';
-          return `
-              <div
-                id="live-weather-widget"
-                data-lb-chip-id="${safeId}"
-                ${fmtDataAttrs}
-                draggable="true"
-                ${styleAttr}
-                class="lb-draggable-chip inline-flex items-center gap-1.5 min-h-[28px] px-2.5 py-1 rounded-xl border shadow-2xs text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-transform ${extraFmtClass}"
-              >
-                <span id="live-weather-icon" class="text-sm">☀️</span>
-                ${safeText ? `<span class="font-bold">${safeText}</span>` : ''}
-                <span id="live-weather-temp" style="${effTextCol ? `color:${effTextCol} !important;` : ''}" class="font-mono-num font-bold">--°C</span>
-                <span id="live-weather-city" style="${effTextCol ? `color:${effTextCol} !important;` : ''}" class="font-semibold">თბილისი</span>
-                <span id="live-weather-desc" class="hidden"></span>
-                <span id="live-weather-details" class="hidden"></span>
-                <button
-                  type="button"
-                  data-weather-auto-sync-btn="1"
-                  data-weather-auto-compact="1"
-                  class="px-1.5 py-0.5 rounded-lg border text-[10px] font-extrabold inline-flex items-center gap-1 cursor-pointer active:scale-95 fast-transition whitespace-nowrap ${autoBtnStyle}"
-                  title="როცა ჩართულია, საიტის ამინდი (მზე ☀️ / წვიმა 🌧️ / თოვლი ❄️) ავტომატურად სინქრონიზდება რეალურ ამინდის პროგნოზთან"
-                >
-                  <span>🔄</span>
-                  <span data-weather-auto-sync-label="1">${isAutoSyncOn ? 'ავტომატური ✓' : 'ავტომატური'}</span>
-                </button>
-                ${inlineControlsHtml}
-              </div>
-            `;
-        }
-
-        if (item.type === 'cities') {
-          const parts = String(item.text || 'თბილისი, ბათუმი, ქუთაისი').split(',').map((s) => s.trim());
-          const lblTbilisi = escapeHtmlSimple(parts[0] || 'თბილისი');
-          const lblBatumi = escapeHtmlSimple(parts[1] || 'ბათუმი');
-          const lblKutaisi = escapeHtmlSimple(parts[2] || 'ქუთაისი');
-          return `
-              <div
-                data-lb-chip-id="${safeId}"
-                ${fmtDataAttrs}
-                draggable="true"
-                ${styleAttr}
-                class="lb-draggable-chip inline-flex items-center gap-1 min-h-[28px] px-2 py-0.5 rounded-xl border shadow-2xs whitespace-nowrap transition-transform ${extraFmtClass}"
-              >
-                <button
-                  type="button"
-                  data-city-choice="tbilisi"
-                  id="weather-city-btn-tbilisi"
-                  style="${effTextCol ? `color:${effTextCol} !important;` : ''}"
-                  class="weather-city-btn px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/30 border border-amber-400/50 cursor-pointer"
-                >${lblTbilisi}</button>
-                <button
-                  type="button"
-                  data-city-choice="batumi"
-                  id="weather-city-btn-batumi"
-                  style="${effTextCol ? `color:${effTextCol} !important;` : ''}"
-                  class="weather-city-btn px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-black/25 border border-white/15 cursor-pointer"
-                >${lblBatumi}</button>
-                <button
-                  type="button"
-                  data-city-choice="kutaisi"
-                  id="weather-city-btn-kutaisi"
-                  style="${effTextCol ? `color:${effTextCol} !important;` : ''}"
-                  class="weather-city-btn px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-black/25 border border-white/15 cursor-pointer"
-                >${lblKutaisi}</button>
-                <button
-                  type="button"
-                  data-city-choice-geo="1"
-                  id="weather-geo-btn"
-                  style="${effTextCol ? `color:${effTextCol} !important;` : ''}"
-                  class="px-1.5 py-0.5 rounded-lg text-[11px] bg-black/25 border border-white/15 cursor-pointer"
-                  title="ჩემი ლოკაციის ამინდი"
-                >
-                  <span>📍</span>
-                  <span id="weather-geo-btn-text" class="hidden">ჩემი ქალაქი</span>
-                </button>
-                <button
-                  type="button"
-                  id="weather-refresh-btn"
-                  style="${effTextCol ? `color:${effTextCol} !important;` : ''}"
-                  class="px-1.5 py-0.5 rounded-lg text-[11px] bg-black/25 hover:opacity-100 border border-white/15 cursor-pointer"
-                  title="ამინდის განახლება"
-                >🔄</button>
-                ${inlineControlsHtml}
-              </div>
-            `;
-        }
-
-        // Standard / Custom Text Item
-        return `
-            <div
-              data-lb-chip-id="${safeId}"
-              ${fmtDataAttrs}
-              draggable="true"
-              ${styleAttr}
-              class="lb-draggable-chip inline-flex items-center gap-1 min-h-[28px] px-2.5 py-1 rounded-xl border shadow-2xs text-[11px] sm:text-xs font-bold whitespace-nowrap transition-transform ${extraFmtClass}"
-            >
-              <span>${safeText}</span>
-              ${inlineControlsHtml}
-            </div>
-          `;
-      }
-
-      function renderLiveInfoBanner() {
-        const bannerEl = document.getElementById('live-info-banner');
-        const hiddenNoticeEl = document.getElementById('live-info-banner-hidden-notice');
-        const inlinePanelEl = document.getElementById('inline-live-banner-manager-panel');
-        const items = ensureLiveBannerItems();
-        const bgHex = storeSettings.liveBannerBgColor || '#065f46';
-        const borderHex = /^#[0-9a-fA-F]{6}$/.test(bgHex) ? darkenHex(bgHex, 0.82) : '#047857';
-        const barDefaultTextCol = /^#[0-9a-fA-F]{6}$/.test(bgHex) ? getAutoContrastTextColor(bgHex) : '#ffffff';
-
-        // Sync pickers and hex readouts across all panels
-        document.querySelectorAll('[data-lb-bar-bg-picker]').forEach((inp) => {
-          if (/^#[0-9a-fA-F]{6}$/.test(bgHex)) inp.value = bgHex;
-        });
-        document.querySelectorAll('[data-lb-bar-bg-hex]').forEach((el) => {
-          el.textContent = String(bgHex).toUpperCase();
-        });
-        document.querySelectorAll('.lb-visibility-toggle-btn').forEach((btn) => {
-          btn.textContent = storeSettings.liveBannerHidden
-            ? '👁️ გრაფის გამოჩენა (ახლა დამალულია)'
-            : '👁️ გრაფის დამალვა';
-        });
-
-        if (bannerEl) {
-          if (storeSettings.liveBannerHidden) {
-            bannerEl.classList.add('hidden');
-            if (hiddenNoticeEl) hiddenNoticeEl.classList.remove('hidden');
-          } else {
-            bannerEl.classList.remove('hidden');
-            if (hiddenNoticeEl) hiddenNoticeEl.classList.add('hidden');
-          }
-
-          bannerEl.style.backgroundColor = bgHex;
-          bannerEl.style.borderColor = borderHex;
-          bannerEl.style.color = barDefaultTextCol;
-
-          const showInlineControls =
-            Boolean(inlinePanelEl && !inlinePanelEl.classList.contains('hidden')) ||
-            (typeof isMoveBlocksModeActive !== 'undefined' && Boolean(isMoveBlocksModeActive));
-
-          const leftItems = [];
-          const centerItems = [];
-          const rightItems = [];
-
-          items.forEach((it, idx) => {
-            const html = renderSingleLiveBannerItemHtml(it, idx, items.length, showInlineControls);
-            if (it.align === 'center') centerItems.push(html);
-            else if (it.align === 'right') rightItems.push(html);
-            else leftItems.push(html);
-          });
-
-          const adminBtnHtml = `
-              <button
-                type="button"
-                data-lb-open-manager="1"
-                class="owner-only-admin-el min-h-[28px] px-2.5 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 border border-amber-500 text-[11px] font-extrabold inline-flex items-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer shrink-0 whitespace-nowrap"
-                title="ამ გრაფის ფერის შეცვლა, ნაწერების გადაადგილება, წაშლა და ახლიდან დამატება"
-              >
-                <span>🎨⚙️</span>
-                <span>გრაფის ფერები / გადაადგილება / +დამატება</span>
-              </button>
-            `;
-
-          const dynamicEl = document.getElementById('live-info-banner-dynamic') || bannerEl;
-          dynamicEl.innerHTML = `
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${leftItems.join('')}
-              </div>
-              ${centerItems.length > 0
-              ? `<div class="flex flex-wrap items-center justify-center gap-1.5 mx-auto">${centerItems.join('')}</div>`
-              : ''
-            }
-              <div class="flex flex-wrap items-center gap-1.5 ml-auto">
-                ${rightItems.join('')}
-                ${adminBtnHtml}
-              </div>
-            `;
-        }
-
-        if (typeof updateLiveDateTime === 'function') {
-          updateLiveDateTime();
-        }
-        if (typeof renderWeatherDisplay === 'function') {
-          renderWeatherDisplay();
-        }
-        renderLiveBannerManagerLists();
-        if (typeof applyWordFormattingToDOM === 'function') {
-          applyWordFormattingToDOM();
-        }
-      }
-
-      function renderLiveBannerManagerLists() {
-        const items = ensureLiveBannerItems();
-        const restoreBars = [
-          document.getElementById('inline-lb-restore-widgets-bar'),
-          document.getElementById('theme-lb-restore-widgets-bar'),
-          document.getElementById('cp-lb-restore-widgets-bar')
-        ].filter(Boolean);
-
-        if (restoreBars.length > 0) {
-          const restoreHtml = `
-              <span class="text-[11px] font-extrabold text-zinc-600 mr-1">სწრაფი ჩასმა / აღდგენა:</span>
-              ${LIVE_BANNER_DEFAULT_WIDGETS.map((def) => {
-            const exists = items.some((it) => it.id === def.id || (def.type !== 'text' && it.type === def.type));
-            const btnStyle = exists
-              ? 'bg-stone-100 hover:bg-stone-200 text-zinc-700 border-zinc-300'
-              : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-400 ring-1 ring-emerald-300';
-            return `
-                  <button
-                    type="button"
-                    data-lb-restore-widget="${escapeHtmlSimple(def.id)}"
-                    class="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold cursor-pointer active:scale-95 fast-transition ${btnStyle}"
-                    title="${exists ? 'უკვე ჩასმულია (დააჭირეთ კიდევ დასამატებლად ან აღსადგენად)' : 'წაშლილია — დააჭირეთ ახლიდან დასამატებლად'}"
-                  >
-                    ${exists ? '✓ ' : '+ ახლიდან დამატება: '}${escapeHtmlSimple(def.badgeTitle)}
-                  </button>
-                `;
-          }).join('')}
-            `;
-          restoreBars.forEach((bar) => {
-            bar.innerHTML = restoreHtml;
-          });
-        }
-
-        const listContainers = [
-          document.getElementById('inline-live-banner-items-list'),
-          document.getElementById('theme-live-banner-items-list'),
-          document.getElementById('cp-live-banner-items-list')
-        ].filter(Boolean);
-        if (listContainers.length === 0) return;
-
-        const barBgHex = storeSettings.liveBannerBgColor || '#1e3a8a';
-
-        const cardsHtml =
-          items.length === 0
-            ? `<div class="col-span-full p-4 rounded-xl bg-amber-50 border border-amber-300 text-center text-xs font-bold text-amber-950">
-                  ამ გრაფაში ყველა ნაწერი წაშლილია. ზემოთ დააჭირეთ „+ ახალი ნაწერის დამატება“-ს ან „სწრაფი ჩასმა / აღდგენა“-ს ღილაკებს!
-                </div>`
-            : items
-              .map((item, idx) => {
-                const safeId = escapeHtmlSimple(item.id);
-                const safeText = escapeHtmlSimple(item.text);
-                const safeTitle = escapeHtmlSimple(item.badgeTitle || `ელემენტი #${idx + 1}`);
-                const pickerTextVal = /^#[0-9a-fA-F]{6}$/.test(item.textColor)
-                  ? item.textColor
-                  : item.bgColor && /^#[0-9a-fA-F]{6}$/.test(item.bgColor)
-                    ? getAutoContrastTextColor(item.bgColor)
-                    : '#ffffff';
-                const pickerBgVal = /^#[0-9a-fA-F]{6}$/.test(item.bgColor) ? item.bgColor : barBgHex;
-                const previewBg = item.bgColor || barBgHex;
-                const previewText = item.textColor || getAutoContrastTextColor(previewBg);
-                const fSize = Number(item.fontSize) || 0;
-                const isBold = Boolean(item.isBold);
-                const isUnderline = Boolean(item.isUnderline);
-                const hasCustomColors = Boolean(item.textColor || item.bgColor || fSize || isBold || isUnderline);
-                const ox = Number(item.offsetX) || 0;
-                const oy = Number(item.offsetY) || 0;
-                const activeFontSize = fSize >= 8 ? fSize : 12;
-
-                const sizeOptionsHtml = WORD_FONT_SIZES_LIST.map(
-                  (sz) => `<option value="${sz}" ${sz === activeFontSize ? 'selected' : ''}>${sz}</option>`
-                ).join('');
-
-                const textSwatchesHtml = CAT_QUICK_TEXT_SWATCHES.map(
-                  (sw) =>
-                    `<button type="button" data-lb-quick-text="${safeId}" data-color-hex="${sw.hex}" title="${sw.title}" style="background-color:${sw.hex};" class="w-4 h-4 rounded-full border border-zinc-400 shadow-2xs hover:scale-125 fast-transition cursor-pointer shrink-0"></button>`
-                ).join('');
-
-                const bgSwatchesHtml = CAT_QUICK_BG_SWATCHES.map(
-                  (sw) =>
-                    `<button type="button" data-lb-quick-bg="${safeId}" data-color-hex="${sw.hex}" title="${sw.title}" style="background-color:${sw.hex};" class="w-4 h-4 rounded-md border border-zinc-300 shadow-2xs hover:scale-125 fast-transition cursor-pointer shrink-0"></button>`
-                ).join('');
-
-                let inputPlaceholder = 'ჩაწერეთ ტექსტი...';
-                if (item.type === 'clock') inputPlaceholder = 'საათის წინა წარწერა (მაგ: ⏰ დრო:)';
-                else if (item.type === 'weather') inputPlaceholder = 'ამინდის წინა წარწერა (არასავალდებულო)';
-                else if (item.type === 'date') inputPlaceholder = 'თარიღის სიმბოლო / წარწერა (მაგ: 📅)';
-                else if (item.type === 'cities') inputPlaceholder = 'თბილისი, ბათუმი, ქუთაისი';
-
-                const previewLabel =
-                  item.type === 'clock'
-                    ? `${safeText ? safeText + ' ' : ''}14:30:00`
-                    : item.type === 'weather'
-                      ? `☀️ ${safeText ? safeText + ' ' : ''}+21°C თბილისი`
-                      : item.type === 'date'
-                        ? `${safeText || '📅'} ორშაბათი, 29 ოქტ`
-                        : safeText || safeTitle;
-
-                const previewExtraStyle = [
-                  `background-color: ${previewBg}`,
-                  `color: ${previewText}`,
-                  fSize >= 8 ? `font-size: ${fSize}px` : '',
-                  isBold ? 'font-weight: 900' : '',
-                  isUnderline ? 'text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; text-decoration-skip-ink: none' : ''
-                ].filter(Boolean).join('; ');
-
-                return `
-                      <div class="p-3 rounded-xl bg-white border border-blue-200/90 shadow-2xs flex flex-col gap-2">
-                        <div class="flex items-center justify-between gap-1.5">
-                          <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-950 border border-blue-200 text-[11px] font-extrabold truncate">
-                            #${idx + 1} • ${safeTitle}
-                          </span>
-                          <div class="flex items-center gap-1 shrink-0">
-                            ${hasCustomColors
-                    ? `<button type="button" data-lb-reset-color="${safeId}" title="საკუთარი ფერის და შრიფტის მოხსნა" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-zinc-700 border border-zinc-300 text-[10px] font-bold cursor-pointer">↺ სტილის მოხსნა</button>`
-                    : ''
-                  }
-                            <button
-                              type="button"
-                              data-lb-delete-id="${safeId}"
-                              title="ამ ნაწერის წაშლა ზოლიდან"
-                              class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold cursor-pointer"
-                            >✕ წაშლა</button>
-                          </div>
-                        </div>
-
-                        <!-- Live Color Preview -->
-                        <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-stone-50 border border-zinc-200/80">
-                          <span class="text-[10px] font-bold text-zinc-500">ნიმუში:</span>
-                          <span
-                            data-lb-preview-pill="${safeId}"
-                            style="${previewExtraStyle};"
-                            class="px-2.5 py-1 rounded-lg text-xs font-extrabold shadow-2xs border border-black/10 truncate max-w-[200px]"
-                          >${previewLabel}</span>
-                        </div>
-
-                        <!-- Move / Reorder & Alignment & X/Y Nudge Controls -->
-                        <div class="p-2 rounded-lg bg-indigo-50/60 border border-indigo-200/80 space-y-1.5">
-                          <div class="flex items-center justify-between gap-1">
-                            <span class="text-[10px] font-extrabold text-indigo-950">1. გადაადგილება (რიგითობა და მხარე):</span>
-                            <div class="flex items-center gap-1">
-                              <button type="button" data-lb-move-order="${safeId}" data-lb-dir="-1" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-100 text-indigo-950 border border-indigo-300 text-[11px] font-extrabold cursor-pointer" title="მარცხნივ / წინ გადაწევა">⬅️ მარცხნივ</button>
-                              <button type="button" data-lb-move-order="${safeId}" data-lb-dir="1" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-100 text-indigo-950 border border-indigo-300 text-[11px] font-extrabold cursor-pointer" title="მარჯვნივ / უკან გადაწევა">➡️ მარჯვნივ</button>
-                            </div>
-                          </div>
-                          <div class="flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-indigo-200/60">
-                            <div class="inline-flex items-center gap-0.5 bg-white p-0.5 rounded-lg border border-indigo-200">
-                              <button type="button" data-lb-align="${safeId}" data-lb-align-val="left" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold cursor-pointer ${item.align === 'left' ? 'bg-indigo-600 text-white' : 'text-zinc-700 hover:bg-stone-100'}">◀ მარცხნივ</button>
-                              <button type="button" data-lb-align="${safeId}" data-lb-align-val="center" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold cursor-pointer ${item.align === 'center' ? 'bg-indigo-600 text-white' : 'text-zinc-700 hover:bg-stone-100'}">● შუაში</button>
-                              <button type="button" data-lb-align="${safeId}" data-lb-align-val="right" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold cursor-pointer ${item.align === 'right' ? 'bg-indigo-600 text-white' : 'text-zinc-700 hover:bg-stone-100'}">▶ მარჯვნივ</button>
-                            </div>
-                            <div class="inline-flex items-center gap-0.5">
-                              <button type="button" data-lb-nudge="${safeId}" data-dx="-8" data-dy="0" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-bold cursor-pointer" title="ცოტათი მარცხნივ გაწევა">⬅️</button>
-                              <button type="button" data-lb-nudge="${safeId}" data-dx="8" data-dy="0" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-bold cursor-pointer" title="ცოტათი მარჯვნივ გაწევა">➡️</button>
-                              <button type="button" data-lb-nudge="${safeId}" data-dx="0" data-dy="-4" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-bold cursor-pointer" title="ცოტათი ზემოთ აწევა">⬆️</button>
-                              <button type="button" data-lb-nudge="${safeId}" data-dx="0" data-dy="4" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-bold cursor-pointer" title="ცოტათი ქვემოთ ჩამოწევა">⬇️</button>
-                              ${ox || oy
-                    ? `<button type="button" data-lb-nudge-reset="${safeId}" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold cursor-pointer" title="წანაცვლების განულება">↺</button>`
-                    : ''
-                  }
-                            </div>
-                          </div>
-                        </div>
-
-                        <!-- Text Edit Input -->
-                        <div class="flex items-center gap-1.5">
-                          <input
-                            type="text"
-                            data-lb-item-text="${safeId}"
-                            value="${safeText}"
-                            placeholder="${inputPlaceholder}"
-                            class="flex-1 min-h-[34px] px-2.5 py-1 rounded-lg border border-zinc-300 bg-stone-50 focus:bg-white text-xs font-bold text-zinc-900 focus:outline-none focus:border-zinc-900"
-                          />
-                        </div>
-
-                        <!-- Word Font Size (8..72), Bold (B) & Underline (U) Controls -->
-                        <div class="flex flex-wrap items-center justify-between gap-1.5 p-2 rounded-lg bg-indigo-50/70 border border-indigo-200/80">
-                          <div class="flex items-center gap-1">
-                            <span class="text-[10px] font-extrabold text-indigo-950">📏 ზომა:</span>
-                            <select
-                              data-lb-item-font-size="${safeId}"
-                              class="min-h-[26px] px-1.5 py-0.5 rounded bg-white border border-indigo-300 text-[11px] font-black text-zinc-900 cursor-pointer"
-                              title="შრიფტის ზომა ციფრებით (Word-ის სტილში)"
-                            >
-                              ${sizeOptionsHtml}
-                            </select>
-                            <button type="button" data-lb-item-font-step="${safeId}" data-step="-1" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-black text-zinc-800 cursor-pointer" title="შრიფტის დაპატარავება">A-</button>
-                            <button type="button" data-lb-item-font-step="${safeId}" data-step="1" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-black text-zinc-800 cursor-pointer" title="შრიფტის გაზრდა">A+</button>
-                          </div>
-                          <div class="flex items-center gap-1">
-                            <button
-                              type="button"
-                              data-lb-item-toggle-bold="${safeId}"
-                              class="px-2 py-0.5 rounded border text-[11px] font-black cursor-pointer fast-transition ${isBold ? 'bg-zinc-900 text-amber-300 border-zinc-900 shadow-2xs' : 'bg-white hover:bg-indigo-100 text-zinc-800 border-indigo-200'
-                  }"
-                              title="გამსხვილება (Bold)"
-                            >B სქელი</button>
-                            <button
-                              type="button"
-                              data-lb-item-toggle-underline="${safeId}"
-                              class="px-2 py-0.5 rounded border text-[11px] font-black cursor-pointer fast-transition ${isUnderline ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs' : 'bg-white hover:bg-indigo-100 text-zinc-800 border-indigo-200'
-                  }"
-                              title="ქვევით ხაზის გავლება (Underline)"
-                            ><span class="underline decoration-2 underline-offset-2">U</span> ხაზი</button>
-                          </div>
-                        </div>
-
-                        <!-- Text Color & Paint Bucket Background Fill Controls -->
-                        <div class="grid grid-cols-1 gap-1.5 p-2 rounded-lg bg-amber-50/50 border border-amber-200/70">
-                          <div class="flex items-center justify-between gap-1.5">
-                            <label class="flex items-center gap-1.5 text-[11px] font-extrabold text-zinc-800 cursor-pointer">
-                              <span>🔤 ნაწერის ფერი:</span>
-                              <input
-                                type="color"
-                                data-lb-item-text-color="${safeId}"
-                                value="${pickerTextVal}"
-                                class="w-6 h-6 rounded cursor-pointer border border-zinc-300 bg-white p-0 shrink-0"
-                              />
-                            </label>
-                            <div class="flex items-center gap-1 flex-wrap justify-end">
-                              ${textSwatchesHtml}
-                            </div>
-                          </div>
-
-                          <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-amber-200/60">
-                            <label class="flex items-center gap-1.5 text-[11px] font-extrabold text-zinc-800 cursor-pointer">
-                              <span>🪣 უკან საღებავი:</span>
-                              <input
-                                type="color"
-                                data-lb-item-bg-color="${safeId}"
-                                value="${pickerBgVal}"
-                                class="w-6 h-6 rounded cursor-pointer border border-zinc-300 bg-white p-0 shrink-0"
-                              />
-                            </label>
-                            <div class="flex items-center gap-1 flex-wrap justify-end">
-                              ${bgSwatchesHtml}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    `;
-              })
-              .join('');
-
-        listContainers.forEach((el) => {
-          const activeEl = document.activeElement;
-          if (
-            activeEl &&
-            el.contains(activeEl) &&
-            (activeEl.hasAttribute('data-lb-item-text') ||
-              activeEl.hasAttribute('data-lb-item-text-color') ||
-              activeEl.hasAttribute('data-lb-item-bg-color'))
-          ) {
-            items.forEach((item) => {
-              const pill = el.querySelector(`[data-lb-preview-pill="${item.id}"]`);
-              if (pill) {
-                const previewBg = item.bgColor || barBgHex;
-                const previewText = item.textColor || getAutoContrastTextColor(previewBg);
-                pill.style.backgroundColor = previewBg;
-                pill.style.color = previewText;
-                pill.style.fontSize = item.fontSize ? `${item.fontSize}px` : '';
-                pill.style.fontWeight = item.isBold ? '900' : '';
-                pill.style.textDecorationLine = item.isUnderline ? 'underline' : '';
-                pill.textContent =
-                  item.type === 'clock'
-                    ? `${item.text ? item.text + ' ' : ''}14:30:00`
-                    : item.type === 'weather'
-                      ? `☀️ ${item.text ? item.text + ' ' : ''}+21°C თბილისი`
-                      : item.type === 'date'
-                        ? `${item.text || '📅'} ორშაბათი, 29 ოქტ`
-                        : item.text || item.badgeTitle;
-              }
-            });
-            return;
-          }
-          el.innerHTML = cardsHtml;
-        });
-      }
-
-      function setLiveBannerBgColor(hex) {
-        if (!hex) return;
-        storeSettings.liveBannerBgColor = String(hex).trim();
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-      }
-
-      function toggleLiveBannerVisibility() {
-        storeSettings.liveBannerHidden = !storeSettings.liveBannerHidden;
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-        showWishlistToast(
-          storeSettings.liveBannerHidden
-            ? '👁️ საათის და ამინდის გრაფა დაიმალა'
-            : '👁️ საათის და ამინდის გრაფა გამოჩნდა'
-        );
-      }
-
-      function resetLiveBannerToDefault() {
-        storeSettings.liveBannerBgColor = '#1e3a8a';
-        storeSettings.liveBannerHidden = false;
-        storeSettings.liveBannerCustomized = false;
-        storeSettings.liveBannerItems = LIVE_BANNER_DEFAULT_WIDGETS.map((w) => ({ ...w }));
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-        showWishlistToast('🔄 საათის და ამინდის გრაფა დაუბრუნდა საწყის ფერებსა და განლაგებას!');
-      }
-
-      function addCustomLiveBannerItem(rawText, options = {}) {
-        const clean = String(rawText || '').trim();
-        if (!clean) {
-          showCpToast('გთხოვთ ჩაწეროთ დასამატებელი ნაწერი!');
-          return;
-        }
-        const items = ensureLiveBannerItems();
-        const newId = 'lb_custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
-        items.push({
-          id: newId,
-          type: 'text',
-          badgeTitle: '✨ დამატებული ნაწერი',
-          text: clean,
-          textColor: options.textColor ? String(options.textColor).trim() : '#ffffff',
-          bgColor: options.bgColor ? String(options.bgColor).trim() : '',
-          offsetX: 0,
-          offsetY: 0,
-          align: 'left',
-          fontSize: 0,
-          isBold: false,
-          isUnderline: false
-        });
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-        showWishlistToast(`✅ ნაწერი „${clean}“ დაემატა ზედა ზოლში!`);
-      }
-
-      function restoreOrAddLiveBannerWidget(widgetId) {
-        const items = ensureLiveBannerItems();
-        const def = LIVE_BANNER_DEFAULT_WIDGETS.find((w) => w.id === widgetId);
-        if (!def) return;
-        const existingIdx = items.findIndex((it) => it.id === def.id);
-        if (existingIdx === -1) {
-          items.push({ ...def });
-          storeSettings.liveBannerCustomized = true;
-          renderLiveInfoBanner();
-          saveStateEverywhere({ immediate: true });
-          showWishlistToast(`✅ „${def.badgeTitle}“ ახლიდან დაემატა გრაფაში!`);
-        } else {
-          // Reset that widget's text & colors to default or duplicate if it's a text item
-          if (def.type === 'text') {
-            const dupId = `${def.id}_${Date.now().toString(36).slice(-4)}`;
-            items.push({ ...def, id: dupId });
-            storeSettings.liveBannerCustomized = true;
-            renderLiveInfoBanner();
-            saveStateEverywhere({ immediate: true });
-            showWishlistToast(`✅ „${def.badgeTitle}“ დაემატა გრაფაში!`);
-          } else {
-            items[existingIdx] = { ...def };
-            storeSettings.liveBannerCustomized = true;
-            renderLiveInfoBanner();
-            saveStateEverywhere({ immediate: true });
-            showWishlistToast(`🔄 „${def.badgeTitle}“ განახლდა საწყის იერსახეზე!`);
-          }
-        }
-      }
-
-      function deleteLiveBannerItem(itemId) {
-        const items = ensureLiveBannerItems();
-        const target = items.find((it) => it.id === itemId);
-        const title = target ? target.badgeTitle || target.text : '';
-        storeSettings.liveBannerItems = items.filter((it) => it.id !== itemId);
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-        showWishlistToast(`🗑️ „${title}“ წაიშალა (ნებისმიერ დროს შეგიძლიათ ახლიდან დაამატოთ)`);
-      }
-
-      function moveLiveBannerItemOrder(itemId, direction) {
-        const items = ensureLiveBannerItems();
-        const idx = items.findIndex((it) => it.id === itemId);
-        if (idx === -1) return;
-        const targetIdx = idx + direction;
-        if (targetIdx < 0 || targetIdx >= items.length) return;
-        const temp = items[idx];
-        items[idx] = items[targetIdx];
-        items[targetIdx] = temp;
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-      }
-
-      function setLiveBannerItemAlign(itemId, alignVal) {
-        const items = ensureLiveBannerItems();
-        const target = items.find((it) => it.id === itemId);
-        if (!target) return;
-        target.align = alignVal === 'center' || alignVal === 'right' ? alignVal : 'left';
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-      }
-
-      function nudgeLiveBannerItemOffset(itemId, dx, dy, reset = false) {
-        const items = ensureLiveBannerItems();
-        const target = items.find((it) => it.id === itemId);
-        if (!target) return;
-        if (reset) {
-          target.offsetX = 0;
-          target.offsetY = 0;
-        } else {
-          target.offsetX = Math.round((Number(target.offsetX) || 0) + dx);
-          target.offsetY = Math.round((Number(target.offsetY) || 0) + dy);
-        }
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-      }
-
-      function updateLiveBannerItemText(itemId, newText) {
-        const items = ensureLiveBannerItems();
-        const target = items.find((it) => it.id === itemId);
-        if (!target) return;
-        target.text = String(newText !== undefined ? newText : '');
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere();
-      }
-
-      function setLiveBannerItemColor(itemId, { textColor, bgColor, fontSize, isBold, isUnderline, reset } = {}) {
-        const items = ensureLiveBannerItems();
-        const target = items.find((it) => it.id === itemId);
-        if (!target) return;
-        if (reset) {
-          target.textColor = '';
-          target.bgColor = '';
-          target.fontSize = 0;
-          target.isBold = false;
-          target.isUnderline = false;
-        } else {
-          if (textColor !== undefined) target.textColor = String(textColor || '').trim();
-          if (bgColor !== undefined) target.bgColor = String(bgColor || '').trim();
-          if (fontSize !== undefined) target.fontSize = Number(fontSize) || 0;
-          if (isBold !== undefined) target.isBold = Boolean(isBold);
-          if (isUnderline !== undefined) target.isUnderline = Boolean(isUnderline);
-        }
-        storeSettings.liveBannerCustomized = true;
-        renderLiveInfoBanner();
-        saveStateEverywhere({ immediate: true });
-      }
-
       function applyExtendedColorSettings(shouldSave = false) {
         const root = document.documentElement;
         const pageBg = storeSettings.pageBgColor || '#fafaf9';
@@ -4795,6 +3981,50 @@
                   class="product-card group bg-white rounded-2xl border ${rawProduct.hidden ? 'border-amber-400 opacity-70 ring-2 ring-amber-300/60' : 'border-zinc-200/90 hover:border-zinc-300'} shadow-sm hover:shadow-md hover:-translate-y-0.5 fast-transition flex flex-col justify-between overflow-hidden cursor-pointer text-left theme-ring relative"
                 >
                   <div>
+                    <!-- Top Pricing Bar (Above Product Photo) -->
+                    ${(showNewPrice || showOldPrice)
+                ? `<div class="px-4 py-2.5 bg-white border-b border-zinc-100 flex flex-wrap items-end justify-between gap-2">
+                      <div class="flex flex-wrap items-end gap-3">
+                        ${showNewPrice
+                ? `<div>
+                          <div class="text-[10px] font-semibold text-zinc-500 leading-tight mb-0.5">${strings.cardSalePrice}</div>
+                          <span class="card-new-price-el font-mono-num text-xl font-bold theme-text leading-none">
+                            ${formatGel(rawProduct.newPrice)}
+                          </span>
+                        </div>`
+                : ''
+              }
+
+                        ${showOldPrice
+                ? `<div>
+                          <div class="text-[10px] font-bold text-zinc-500 leading-tight mb-0.5">${strings.cardOldPrice}</div>
+                          <span class="card-old-price-el font-mono-num text-xs sm:text-sm font-semibold text-zinc-600 line-through decoration-red-600 decoration-2 leading-none" style="text-decoration-color: #dc2626; text-decoration-thickness: 2px;">
+                            ${formatGel(rawProduct.oldPrice)}
+                          </span>
+                        </div>
+
+                        <div>
+                          <div class="text-[10px] font-bold text-emerald-600 leading-tight mb-0.5">${strings.cardDiscount}</div>
+                          <span class="card-savings-el text-xs sm:text-sm font-extrabold text-emerald-600 font-mono-num leading-none">
+                            -${formatGel(savings)}
+                          </span>
+                        </div>`
+                : ''
+              }
+                      </div>
+                      <button
+                        type="button"
+                        data-quick-order-id="${rawProduct.id}"
+                        class="theme-bg min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm active:scale-95 fast-transition cursor-pointer"
+                        title="სწრაფი შეკვეთა 1 დაჭერით"
+                      >
+                        <span>⚡</span>
+                        <span>${strings.cardOrderBtn}</span>
+                      </button>
+                    </div>`
+                : ''
+              }
+
                     <!-- 4:3 Studio Hardware Image Container -->
                     <div class="relative bg-stone-100/90 p-4 border-b border-zinc-100 aspect-[4/3] flex items-center justify-center overflow-hidden">
                       <!-- 1-Click Wishlist Heart Button (Top-Left of Image) -->
@@ -4913,92 +4143,12 @@
                     </div>
                   </div>
 
-                  <!-- Dual Pricing ("ძველი ფასი" above crossed-out price & green "ფასდაკლება" right next to it), Phone & Screenshot/Share -->
+                  <!-- 3-Bank Installment Box right on the Product Card -->
                   <div class="px-5 pb-5 pt-3 border-t border-zinc-100 space-y-2.5">
-                    <div class="flex items-end justify-between gap-2">
-                      <div class="flex flex-wrap items-end gap-3">
-                        ${showNewPrice
-                ? `<div>
-                          <div class="text-[10px] font-semibold text-zinc-500 leading-tight mb-0.5">${strings.cardSalePrice}</div>
-                          <span class="card-new-price-el font-mono-num text-xl font-bold theme-text leading-none">
-                            ${formatGel(rawProduct.newPrice)}
-                          </span>
-                        </div>`
-                : ''
-              }
-
-                        ${showOldPrice
-                ? `<div>
-                          <div class="text-[10px] font-bold text-zinc-500 leading-tight mb-0.5">${strings.cardOldPrice}</div>
-                          <span class="card-old-price-el font-mono-num text-xs sm:text-sm font-semibold text-zinc-600 line-through decoration-red-600 decoration-2 leading-none" style="text-decoration-color: #dc2626; text-decoration-thickness: 2px;">
-                            ${formatGel(rawProduct.oldPrice)}
-                          </span>
-                        </div>
-
-                        <div>
-                          <div class="text-[10px] font-bold text-emerald-600 leading-tight mb-0.5">${strings.cardDiscount}</div>
-                          <span class="card-savings-el text-xs sm:text-sm font-extrabold text-emerald-600 font-mono-num leading-none">
-                            -${formatGel(savings)}
-                          </span>
-                        </div>`
-                : ''
-              }
-                      </div>
-
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          data-quick-order-id="${rawProduct.id}"
-                          class="theme-bg min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm active:scale-95 fast-transition cursor-pointer"
-                          title="სწრაფი შეკვეთა 1 დაჭერით"
-                        >
-                          <span>⚡</span>
-                          <span>${strings.cardOrderBtn}</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- 3-Bank Card Payment & 3-Bank Installment Box right on the Product Card -->
+                    <!-- 3-Bank Installment Box right on the Product Card -->
                     <div class="p-2.5 rounded-xl bg-stone-50 border border-zinc-200/90 space-y-2">
-                      <!-- Row 1: Card Payment for All 3 Banks -->
+                      <!-- Installment for BOG, TBC & Credo -->
                       <div class="space-y-1">
-                        <div class="text-[10px] font-extrabold text-zinc-600 flex items-center justify-between">
-                          <span>💳 ბარათით გადახდა:</span>
-                          <span class="text-[9px] text-zinc-400 font-semibold">Visa / Mastercard / Apple &amp; Google Pay</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                          <button
-                            type="button"
-                            data-card-bog-buy="${rawProduct.id}"
-                            class="min-h-[34px] px-2 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-black flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer"
-                            title="საქართველოს ბანკის ბარათით გადახდა"
-                          >
-                            <span class="px-1 rounded bg-white text-orange-600 text-[9px] font-black">BOG</span>
-                            <span>ბარათი</span>
-                          </button>
-                          <button
-                            type="button"
-                            data-card-tbc-buy="${rawProduct.id}"
-                            class="min-h-[34px] px-2 py-1 rounded-lg bg-[#00A3E0] hover:bg-[#0284c7] text-white text-[11px] font-black flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer"
-                            title="თიბისი ბანკის ბარათით გადახდა"
-                          >
-                            <span class="px-1 rounded bg-white text-[#00A3E0] text-[9px] font-black">TBC</span>
-                            <span>ბარათი</span>
-                          </button>
-                          <button
-                            type="button"
-                            data-card-credo-card="${rawProduct.id}"
-                            class="min-h-[34px] px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-black flex items-center justify-center gap-1 shadow-2xs active:scale-95 fast-transition cursor-pointer"
-                            title="კრედო ბანკის ბარათით გადახდა"
-                          >
-                            <span class="px-1 rounded bg-white text-rose-600 text-[9px] font-black">კრედო</span>
-                            <span>ბარათი</span>
-                          </button>
-                        </div>
-                      </div>
-
-                      <!-- Row 2: Installment for BOG & Credo -->
-                      <div class="space-y-1 pt-1.5 border-t border-zinc-200/70">
                         <div class="text-[10px] font-extrabold text-zinc-700 flex items-center justify-between">
                           <span>🏦 ონლაინ განვადება:</span>
                           <span class="font-mono-num font-black text-amber-800">თვეში ${Math.max(1, Math.ceil((Number(rawProduct.newPrice) || 100) / 12))} ₾-დან</span>
@@ -7053,7 +6203,6 @@
         setVal('cp-set-tiktok-handle', storeSettings.tiktokHandle || DEFAULT_SETTINGS.tiktokHandle);
         setVal('cp-set-youtube-url', storeSettings.youtubeUrl || DEFAULT_SETTINGS.youtubeUrl);
         setVal('cp-set-ig-handle', storeSettings.igHandle || DEFAULT_SETTINGS.igHandle);
-        setVal('cp-set-weather-intensity', storeSettings.weatherIntensity ?? 65);
         if (typeof renderCpHomeBlocksOrderList === 'function') {
           renderCpHomeBlocksOrderList();
         }
@@ -9815,16 +8964,36 @@
 
       async function fetchSalesNotifications(playAlertOnNew = true) {
         if (!isOwnerSalesSession()) return;
+        let incoming = null;
         try {
           const res = await fetch('/api/bog-pay', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Iyidebaa-Owner': '1' },
             body: JSON.stringify({ action: 'get_sales_notifications' }),
           });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (!data || !Array.isArray(data.sales)) return;
-          const incoming = data.sales;
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.sales)) {
+              incoming = data.sales;
+            }
+          }
+        } catch (e) { }
+
+        // Rock-solid fallback to saved sales-notifications.json so history is NEVER lost or blank
+        if (!Array.isArray(incoming)) {
+          try {
+            const fbRes = await fetch('/sales-notifications.json?t=' + Date.now(), { cache: 'no-store' });
+            if (fbRes.ok) {
+              const fbData = await fbRes.json();
+              if (fbData && Array.isArray(fbData.sales)) {
+                incoming = fbData.sales;
+              }
+            }
+          } catch (e) { }
+        }
+
+        if (!Array.isArray(incoming)) return;
+        try {
           let foundNewEvent = null;
           incoming.forEach((item) => {
             if (!item || !item.id) return;
@@ -11850,7 +11019,36 @@
         }
       }
 
+      let activeVisitorsFilter = 'all';
+      let cachedAllVisitorsList = [];
+
+      function updateVisitorKpiActiveStyles() {
+        document.querySelectorAll('[data-vstat-filter]').forEach((card) => {
+          const f = card.getAttribute('data-vstat-filter');
+          const isActive = f === activeVisitorsFilter;
+          card.classList.remove(
+            'ring-2', 'ring-zinc-900/20', 'ring-emerald-500/40', 'ring-blue-500/40', 'ring-purple-500/40',
+            'border-zinc-900', 'border-emerald-500', 'border-blue-500', 'border-purple-500',
+            'border-zinc-200', 'border-emerald-200', 'border-blue-200', 'border-purple-200'
+          );
+          if (f === 'all') {
+            card.classList.add(isActive ? 'border-zinc-900' : 'border-zinc-200');
+            if (isActive) card.classList.add('ring-2', 'ring-zinc-900/20');
+          } else if (f === 'online') {
+            card.classList.add(isActive ? 'border-emerald-500' : 'border-emerald-200');
+            if (isActive) card.classList.add('ring-2', 'ring-emerald-500/40');
+          } else if (f === 'georgia') {
+            card.classList.add(isActive ? 'border-blue-500' : 'border-blue-200');
+            if (isActive) card.classList.add('ring-2', 'ring-blue-500/40');
+          } else if (f === 'abroad') {
+            card.classList.add(isActive ? 'border-purple-500' : 'border-purple-200');
+            if (isActive) card.classList.add('ring-2', 'ring-purple-500/40');
+          }
+        });
+      }
+
       function renderVisitorsAnalyticsModal(visitorsList) {
+        cachedAllVisitorsList = Array.isArray(visitorsList) ? visitorsList : [];
         const list = Array.isArray(visitorsList) ? visitorsList : [];
         const totalVisitors = list.length;
         const totalViews = list.reduce((acc, v) => acc + (Number(v.visitsCount) || 1), 0);
@@ -11984,39 +11182,184 @@
           }
         }
 
-        // 4. Recent Visitors Detailed List
+        // 4. Recent Visitors Detailed List (with exact timestamps & viewed products chronology)
         const recentContainer = document.getElementById('vstat-recent-visitors-list');
         if (recentContainer) {
-          if (list.length === 0) {
-            recentContainer.innerHTML = '<div class="text-xs text-zinc-400 py-4 text-center">ვიზიტორები ჯერ არ არის</div>';
+          let localTimeline = [];
+          try {
+            const rawLocal = localStorage.getItem('iyidebaa_visitor_timeline_v1');
+            if (rawLocal) {
+              const parsed = JSON.parse(rawLocal);
+              if (Array.isArray(parsed)) localTimeline = parsed;
+            }
+          } catch (e) { }
+          const currentVid = typeof getOrCreateVisitorSessionId === 'function' ? getOrCreateVisitorSessionId() : '';
+          const nowMsForFilter = Date.now();
+          let displayList = list.map((item) => ({ ...item }));
+          if (currentVid && localTimeline.length > 0) {
+            const meIdx = displayList.findIndex((v) => v.visitorId === currentVid);
+            if (meIdx !== -1) {
+              const merged = [...localTimeline, ...(Array.isArray(displayList[meIdx].viewedProducts) ? displayList[meIdx].viewedProducts : [])];
+              displayList[meIdx].viewedProducts = merged.slice(0, 30);
+            } else {
+              displayList.unshift({
+                visitorId: currentVid,
+                countryCode: 'GE',
+                countryName: 'საქართველო',
+                regionName: 'TB',
+                cityName: 'Tbilisi',
+                deviceType: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop',
+                currentPage: localTimeline[0].productName || 'მთავარი გვერდი',
+                visitsCount: 1,
+                viewedProducts: localTimeline.slice(0, 30),
+                firstSeenAt: localTimeline[localTimeline.length - 1].viewedAt,
+                lastSeenAt: localTimeline[0].viewedAt
+              });
+            }
+          }
+
+          // Apply active KPI card filter (all / online / georgia / abroad) — show FULL list!
+          if (activeVisitorsFilter === 'online') {
+            displayList = displayList.filter((v) => {
+              const t = v.lastSeenAt ? new Date(v.lastSeenAt).getTime() : 0;
+              return nowMsForFilter - t <= 15 * 60 * 1000;
+            });
+          } else if (activeVisitorsFilter === 'georgia') {
+            displayList = displayList.filter((v) => v.isGeorgia !== false && String(v.countryCode || 'GE').toUpperCase() === 'GE');
+          } else if (activeVisitorsFilter === 'abroad') {
+            displayList = displayList.filter((v) => v.isGeorgia === false || String(v.countryCode || 'GE').toUpperCase() !== 'GE');
+          }
+          updateVisitorKpiActiveStyles();
+
+          const filterLabels = {
+            all: `👥 ყველა ვიზიტორი (${displayList.length})`,
+            online: `🟢 ახლა საიტზეა — ბოლო 15 წთ (${displayList.length})`,
+            georgia: `🇬🇪 ვიზიტორები საქართველოდან (${displayList.length})`,
+            abroad: `🌍 ვიზიტორები უცხოეთიდან (${displayList.length})`
+          };
+          const activeBannerHtml = `<div class="px-3 py-2 rounded-xl bg-zinc-900 text-white text-xs font-extrabold flex items-center justify-between gap-2 mb-2">
+            <span>${filterLabels[activeVisitorsFilter] || filterLabels.all}</span>
+            ${activeVisitorsFilter !== 'all' ? `<button type="button" onclick="window.__setVstatFilter && window.__setVstatFilter('all')" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold cursor-pointer">ყველას ჩვენება</button>` : ''}
+          </div>`;
+
+          if (displayList.length === 0) {
+            recentContainer.innerHTML = activeBannerHtml + '<div class="text-xs text-zinc-400 py-4 text-center">ამ ფილტრით ვიზიტორები არ მოიძებნა</div>';
           } else {
-            recentContainer.innerHTML = list
-              .slice(0, 50)
+            recentContainer.innerHTML = activeBannerHtml + displayList
               .map((v) => {
                 const isGeo = v.isGeorgia !== false && String(v.countryCode || 'GE').toUpperCase() === 'GE';
                 const flag = v.flag || (isGeo ? '🇬🇪' : '🌍');
-                const dt = v.lastSeenAt ? new Date(v.lastSeenAt).toLocaleString('ka-GE') : '';
+                const dtLast = v.lastSeenAt ? new Date(v.lastSeenAt).toLocaleString('ka-GE') : '';
+                const dtFirst = v.firstSeenAt ? new Date(v.firstSeenAt).toLocaleString('ka-GE') : '';
+                const regionTxt = v.region || v.regionName || (isGeo ? 'თბილისი' : '-');
+                const cityTxt = v.city || v.cityName || (isGeo ? 'თბილისი' : '-');
+                const rawDev = String(v.device || v.deviceType || '').toLowerCase();
+                const devLabel = rawDev.includes('mob') ? '📱 მობილური' : rawDev.includes('desk') ? '💻 კომპიუტერი' : (v.device || 'Browser');
                 const badgeClass = isGeo
                   ? 'bg-blue-100 text-blue-800 border-blue-200'
                   : 'bg-purple-100 text-purple-800 border-purple-200';
+                const isMe = currentVid && v.visitorId === currentVid;
                 const locationTitle = isGeo
-                  ? `${flag} საქართველო • რეგიონი: ${v.region || 'თბილისი'} • ქალაქი: ${v.city || 'თბილისი'}`
-                  : `${flag} ${v.countryName || v.countryCode} • ქალაქი: ${v.city || '-'} (${v.region || '-'})`;
+                  ? `${flag} საქართველო • რეგიონი: ${regionTxt} • ქალაქი: ${cityTxt}${isMe ? ' (თქვენ)' : ''}`
+                  : `${flag} ${v.countryName || v.countryCode} • ქალაქი: ${cityTxt} (${regionTxt})${isMe ? ' (თქვენ)' : ''}`;
+                const viewed = Array.isArray(v.viewedProducts) ? v.viewedProducts : [];
+                const safeCurrentPage = String(v.currentPage || 'მთავარი გვერდი').replace(/</g, '&lt;');
+                const safeVid = String(v.visitorId || '').replace(/</g, '&lt;');
+                const timelinePreview = viewed.length > 0
+                  ? `<div class="mt-1.5 flex flex-wrap gap-1.5">
+                      ${viewed
+                        .slice(0, 4)
+                        .map((vp) => {
+                          const t = vp.viewedAt
+                            ? new Date(vp.viewedAt).toLocaleTimeString('ka-GE', { hour: '2-digit', minute: '2-digit' })
+                            : '';
+                          const pName = String(vp.productName || vp.productId || '').replace(/</g, '&lt;');
+                          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-amber-200 text-[10px] font-bold text-zinc-800 shadow-2xs">
+                            <span class="text-amber-700 font-mono-num">${t}</span>
+                            <span>•</span>
+                            <span class="max-w-[150px] truncate">${pName}</span>
+                          </span>`;
+                        })
+                        .join('')}
+                      ${viewed.length > 4 ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[10px] font-black">+${viewed.length - 4} კიდევ</span>` : ''}
+                    </div>`
+                  : '';
+                const fullTimelineRows = viewed.length > 0
+                  ? viewed
+                      .map((vp, i) => {
+                        const dt = vp.viewedAt ? new Date(vp.viewedAt).toLocaleString('ka-GE') : '';
+                        const pName = String(vp.productName || vp.productId || '').replace(/</g, '&lt;');
+                        const safePid = String(vp.productId || '').replace(/"/g, '&quot;');
+                        return `<div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-zinc-200 text-[11px]">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-black text-[10px] flex items-center justify-center shrink-0">${i + 1}</span>
+                            <span class="font-bold text-zinc-900 truncate">${pName}</span>
+                          </div>
+                          <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-mono-num text-[10px] text-zinc-500">${dt}</span>
+                            ${safePid ? `<button type="button" onclick="window.openProductModal && window.openProductModal('${safePid}')" class="px-2 py-0.5 rounded-md bg-zinc-900 hover:bg-zinc-700 text-white text-[10px] font-bold cursor-pointer">ნივთის ნახვა →</button>` : ''}
+                          </div>
+                        </div>`;
+                      })
+                      .join('')
+                  : `<div class="text-[11px] text-zinc-400 italic px-1">დათვალიერებული ნივთების ჩანაწერი ჯერ არ აქვს.</div>`;
+
                 return `
-                    <div class="p-2.5 rounded-xl bg-stone-50 border border-zinc-200 flex flex-wrap items-center justify-between gap-2">
-                      <div class="flex items-center gap-2">
-                        <span class="px-2 py-1 rounded-lg text-[11px] font-black border ${badgeClass}">
-                          ${isGeo ? '🇬🇪 საქართველო' : '🌍 უცხოეთი'}
-                        </span>
-                        <div>
-                          <div class="text-xs font-extrabold text-zinc-900">${locationTitle}</div>
-                          <div class="text-[11px] text-zinc-500">
-                            შემოსვლა: <b>${v.visitsCount || 1}-ჯერ</b> • მოწყობილობა: ${v.device || 'Browser'}
+                    <details class="group rounded-xl bg-stone-50 border ${isMe ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-zinc-200'} overflow-hidden">
+                      <summary class="p-3 cursor-pointer list-none hover:bg-stone-100/80 fast-transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <span class="px-2 py-1 rounded-lg text-[11px] font-black border shrink-0 ${badgeClass}">
+                              ${isGeo ? '🇬🇪 საქართველო' : '🌍 უცხოეთი'}
+                            </span>
+                            <div class="min-w-0">
+                              <div class="text-xs font-extrabold text-zinc-900 truncate">${locationTitle}</div>
+                              <div class="text-[11px] text-zinc-500">
+                                შემოსვლა: <b>${v.visitsCount || 1}-ჯერ</b> • ${devLabel}
+                              </div>
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[11px] font-bold text-zinc-600">${dtLast}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-zinc-900 text-white text-[10px] font-extrabold group-open:bg-amber-600">დეტალები ▾</span>
                           </div>
                         </div>
+                        ${timelinePreview}
+                      </summary>
+                      <div class="px-3 pb-3 pt-2 border-t border-zinc-200 bg-white/70 space-y-2.5">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                          <div class="p-2 rounded-lg bg-stone-50 border border-zinc-200">
+                            <div class="text-[10px] text-zinc-500 font-bold">ქვეყანა / ქალაქი</div>
+                            <div class="font-extrabold text-zinc-900">${flag} ${cityTxt} (${regionTxt})</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-stone-50 border border-zinc-200">
+                            <div class="text-[10px] text-zinc-500 font-bold">მოწყობილობა</div>
+                            <div class="font-extrabold text-zinc-900">${devLabel}</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-stone-50 border border-zinc-200">
+                            <div class="text-[10px] text-zinc-500 font-bold">ვიზიტები</div>
+                            <div class="font-extrabold text-zinc-900">${v.visitsCount || 1}-ჯერ</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-stone-50 border border-zinc-200">
+                            <div class="text-[10px] text-zinc-500 font-bold">პირველად შემოვიდა</div>
+                            <div class="font-mono-num font-bold text-zinc-800">${dtFirst || '-'}</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-stone-50 border border-zinc-200">
+                            <div class="text-[10px] text-zinc-500 font-bold">ბოლოს შემოვიდა</div>
+                            <div class="font-mono-num font-bold text-zinc-800">${dtLast || '-'}</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-stone-50 border border-zinc-200">
+                            <div class="text-[10px] text-zinc-500 font-bold">ბოლო გვერდი</div>
+                            <div class="font-bold text-zinc-900 truncate">${safeCurrentPage}</div>
+                          </div>
+                        </div>
+                        <div class="space-y-1.5">
+                          <div class="text-[11px] font-black text-zinc-700">🕒 დათვალიერებული ნივთების სრული ქრონოლოგია (${viewed.length}):</div>
+                          <div class="space-y-1 max-h-[220px] overflow-y-auto pr-1">${fullTimelineRows}</div>
+                        </div>
+                        <div class="text-[10px] text-zinc-400 font-mono-num">ID: ${safeVid}</div>
                       </div>
-                      <div class="text-[11px] font-bold text-zinc-500">${dt}</div>
-                    </div>
+                    </details>
                   `;
               })
               .join('');
@@ -12096,18 +11439,51 @@
       }
 
       async function fetchVisitorsStats() {
+        let visitors = null;
         try {
           const r = await fetch('/api/bog-pay', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: 'get_visitor_stats' })
           });
-          const d = await r.json();
-          if (d && Array.isArray(d.visitors)) {
-            renderVisitorsAnalyticsModal(d.visitors);
+          if (r.ok) {
+            const d = await r.json();
+            if (d && Array.isArray(d.visitors)) {
+              visitors = d.visitors;
+            }
           }
         } catch (err) { }
+
+        if (!Array.isArray(visitors)) {
+          try {
+            const fb = await fetch('/visitors-stats.json?t=' + Date.now(), { cache: 'no-store' });
+            if (fb.ok) {
+              const fbData = await fb.json();
+              if (fbData && Array.isArray(fbData.visitors)) {
+                visitors = fbData.visitors;
+              }
+            }
+          } catch (err) { }
+        }
+
+        if (Array.isArray(visitors)) {
+          renderVisitorsAnalyticsModal(visitors);
+        }
       }
+
+      window.__setVstatFilter = function (filterKey) {
+        activeVisitorsFilter = filterKey || 'all';
+        renderVisitorsAnalyticsModal(cachedAllVisitorsList);
+        const listEl = document.getElementById('vstat-recent-visitors-list');
+        if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      document.addEventListener('click', (e) => {
+        const kpiBtn = e.target.closest('[data-vstat-filter]');
+        if (!kpiBtn) return;
+        const f = kpiBtn.getAttribute('data-vstat-filter') || 'all';
+        window.__setVstatFilter(f);
+      });
 
       const openVisitorsBtn = document.getElementById('toolbar-visitors-stats-btn');
       const visitorsModalEl = document.getElementById('visitors-analytics-modal');
@@ -12274,26 +11650,45 @@
       }
 
       async function fetchServerProductAnalytics() {
+        let products = null;
         try {
           const res = await fetch('/api/bog-pay', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: 'get_product_analytics' })
           });
-          const data = await res.json();
-          if (data && data.stats && data.stats.products) {
-            productAnalyticsStore = data.stats.products;
-            saveLocalCachedProductAnalytics();
-            const cpFormEl = document.getElementById('cp-product-form');
-            const cpProdId = document.getElementById('cp-prod-id');
-            if (cpFormEl && !cpFormEl.classList.contains('hidden') && cpProdId && cpProdId.value) {
-              renderProductAnalyticsUI(cpProdId.value, 'cp');
-            }
-            if (activeModalProduct) {
-              renderProductAnalyticsUI(activeModalProduct.id, 'mie');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.stats && data.stats.products) {
+              products = data.stats.products;
             }
           }
         } catch (e) { }
+
+        if (!products) {
+          try {
+            const fb = await fetch('/product-analytics.json?t=' + Date.now(), { cache: 'no-store' });
+            if (fb.ok) {
+              const fbData = await fb.json();
+              if (fbData && fbData.products) {
+                products = fbData.products;
+              }
+            }
+          } catch (e) { }
+        }
+
+        if (products) {
+          productAnalyticsStore = products;
+          saveLocalCachedProductAnalytics();
+          const cpFormEl = document.getElementById('cp-product-form');
+          const cpProdId = document.getElementById('cp-prod-id');
+          if (cpFormEl && !cpFormEl.classList.contains('hidden') && cpProdId && cpProdId.value) {
+            renderProductAnalyticsUI(cpProdId.value, 'cp');
+          }
+          if (activeModalProduct) {
+            renderProductAnalyticsUI(activeModalProduct.id, 'mie');
+          }
+        }
       }
 
       function getProductAnalytics(productId) {
@@ -12423,6 +11818,23 @@
           renderProductAnalyticsUI(pId, 'mie');
         }
 
+        // Save to local chronological visitor timeline immediately
+        try {
+          const rawTl = localStorage.getItem('iyidebaa_visitor_timeline_v1');
+          const tl = rawTl ? JSON.parse(rawTl) : [];
+          const listTl = Array.isArray(tl) ? tl : [];
+          const prev = listTl[0];
+          const prevMs = prev && prev.viewedAt ? new Date(prev.viewedAt).getTime() : 0;
+          if (!prev || prev.productId !== pId || Date.now() - prevMs > 15000) {
+            listTl.unshift({
+              productId: pId,
+              productName: productName || pId,
+              viewedAt: new Date().toISOString()
+            });
+            localStorage.setItem('iyidebaa_visitor_timeline_v1', JSON.stringify(listTl.slice(0, 30)));
+          }
+        } catch (e) { }
+
         try {
           fetch('/api/bog-pay', {
             method: 'POST',
@@ -12430,7 +11842,8 @@
             body: JSON.stringify({
               action: 'record_product_view',
               productId: pId,
-              productName: productName || pId
+              productName: productName || pId,
+              visitorId: typeof getOrCreateVisitorSessionId === 'function' ? getOrCreateVisitorSessionId() : ''
             })
           }).catch(() => { });
         } catch (e) { }
@@ -14424,27 +13837,7 @@
         }
       }
 
-      const toggleCatManagerBtn = document.getElementById('toggle-cat-manager-btn');
-      const inlineCatManagerPanel = document.getElementById('inline-cat-manager-panel');
-      const closeInlineCatManagerBtn = document.getElementById('close-inline-cat-manager-btn');
-      if (toggleCatManagerBtn && inlineCatManagerPanel) {
-        toggleCatManagerBtn.addEventListener('click', () => {
-          const isHidden = inlineCatManagerPanel.classList.contains('hidden');
-          inlineCatManagerPanel.classList.toggle('hidden', !isHidden);
-          if (isHidden) {
-            renderCategoryManagerLists();
-            const inp = document.getElementById('inline-new-cat-input');
-            if (inp) inp.focus();
-          }
-        });
-      }
-      if (closeInlineCatManagerBtn && inlineCatManagerPanel) {
-        closeInlineCatManagerBtn.addEventListener('click', () => {
-          inlineCatManagerPanel.classList.add('hidden');
-        });
-      }
-
-      ['inline-new-cat-text-color', 'inline-new-cat-bg-color', 'cp-new-cat-text-color', 'cp-new-cat-bg-color'].forEach((cid) => {
+      ['cp-new-cat-text-color', 'cp-new-cat-bg-color'].forEach((cid) => {
         const el = document.getElementById(cid);
         if (el) {
           el.addEventListener('input', () => el.setAttribute('data-touched', 'true'));
@@ -14484,7 +13877,6 @@
         });
       };
 
-      bindNewCatInputAndBtn('inline-new-cat-input', 'inline-add-cat-btn', null, 'inline-new-cat-text-color', 'inline-new-cat-bg-color');
       bindNewCatInputAndBtn('cp-new-cat-input', 'cp-add-cat-btn', null, 'cp-new-cat-text-color', 'cp-new-cat-bg-color');
       bindNewCatInputAndBtn('cp-form-new-cat-input', 'cp-form-add-cat-btn', (newCatId) => {
         populateCategorySelectOptions(fCategory, newCatId);
@@ -14497,7 +13889,6 @@
       });
 
       [
-        document.getElementById('inline-cat-manager-list'),
         document.getElementById('cp-cat-manager-list'),
         document.getElementById('theme-cat-colors-list')
       ].forEach((listEl) => {
@@ -14603,243 +13994,6 @@
         });
       });
 
-      // Live Info Banner (Clock, Weather & Announcements) Interactive Manager Listeners
-      const inlineLbManagerPanel = document.getElementById('inline-live-banner-manager-panel');
-      const topOpenLbManagerBtn = document.getElementById('top-open-live-banner-manager-btn');
-      const closeInlineLbManagerBtn = document.getElementById('close-inline-live-banner-manager-btn');
-
-      function openInlineLiveBannerManager() {
-        if (!inlineLbManagerPanel) return;
-        inlineLbManagerPanel.classList.remove('hidden');
-        renderLiveInfoBanner();
-        inlineLbManagerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      if (topOpenLbManagerBtn && inlineLbManagerPanel) {
-        topOpenLbManagerBtn.addEventListener('click', () => {
-          const isHidden = inlineLbManagerPanel.classList.contains('hidden');
-          inlineLbManagerPanel.classList.toggle('hidden', !isHidden);
-          renderLiveInfoBanner();
-          if (isHidden) {
-            const inp = document.getElementById('inline-lb-new-item-input');
-            if (inp) inp.focus();
-          }
-        });
-      }
-      if (closeInlineLbManagerBtn && inlineLbManagerPanel) {
-        closeInlineLbManagerBtn.addEventListener('click', () => {
-          inlineLbManagerPanel.classList.add('hidden');
-          renderLiveInfoBanner();
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        const openBtn = e.target.closest('[data-lb-open-manager]');
-        if (openBtn) {
-          if (inlineLbManagerPanel) {
-            const isHidden = inlineLbManagerPanel.classList.contains('hidden');
-            if (isHidden) {
-              openInlineLiveBannerManager();
-            } else {
-              inlineLbManagerPanel.classList.add('hidden');
-              renderLiveInfoBanner();
-            }
-          }
-          return;
-        }
-        const visBtn = e.target.closest('[data-lb-toggle-visibility]');
-        if (visBtn) {
-          toggleLiveBannerVisibility();
-          return;
-        }
-        const resetAllBtn = e.target.closest('[data-lb-reset-all]');
-        if (resetAllBtn) {
-          resetLiveBannerToDefault();
-          return;
-        }
-        const presetBgBtn = e.target.closest('[data-lb-bar-preset]');
-        if (presetBgBtn) {
-          const hex = presetBgBtn.getAttribute('data-lb-bar-preset');
-          if (hex) setLiveBannerBgColor(hex);
-          return;
-        }
-        const restoreWidgetBtn = e.target.closest('[data-lb-restore-widget]');
-        if (restoreWidgetBtn) {
-          const wId = restoreWidgetBtn.getAttribute('data-lb-restore-widget');
-          if (wId) restoreOrAddLiveBannerWidget(wId);
-          return;
-        }
-      });
-
-      document.querySelectorAll('[data-lb-bar-bg-picker]').forEach((pickerEl) => {
-        pickerEl.addEventListener('input', (e) => {
-          setLiveBannerBgColor(e.target.value);
-        });
-      });
-
-      ['inline-lb-new-text-color', 'inline-lb-new-bg-color', 'theme-lb-new-text-color', 'theme-lb-new-bg-color', 'cp-lb-new-text-color', 'cp-lb-new-bg-color'].forEach((cid) => {
-        const el = document.getElementById(cid);
-        if (el) {
-          el.addEventListener('input', () => el.setAttribute('data-touched', 'true'));
-          el.addEventListener('change', () => el.setAttribute('data-touched', 'true'));
-        }
-      });
-
-      const bindNewLbItemControls = (inputId, btnId, txtColorId, bgColorId) => {
-        const inp = document.getElementById(inputId);
-        const btn = document.getElementById(btnId);
-        if (!inp || !btn) return;
-        const handleAdd = () => {
-          const txtEl = txtColorId ? document.getElementById(txtColorId) : null;
-          const bgEl = bgColorId ? document.getElementById(bgColorId) : null;
-          const pickedText = txtEl && txtEl.getAttribute('data-touched') === 'true' ? txtEl.value : '#ffffff';
-          const pickedBg = bgEl && bgEl.getAttribute('data-touched') === 'true' ? bgEl.value : '';
-          const val = inp.value;
-          if (String(val || '').trim()) {
-            addCustomLiveBannerItem(val, { textColor: pickedText, bgColor: pickedBg });
-            inp.value = '';
-            if (txtEl) txtEl.setAttribute('data-touched', 'false');
-            if (bgEl) bgEl.setAttribute('data-touched', 'false');
-          } else {
-            addCustomLiveBannerItem('');
-          }
-        };
-        btn.addEventListener('click', handleAdd);
-        inp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            handleAdd();
-          }
-        });
-      };
-
-      bindNewLbItemControls('inline-lb-new-item-input', 'inline-lb-add-item-btn', 'inline-lb-new-text-color', 'inline-lb-new-bg-color');
-      bindNewLbItemControls('theme-lb-new-item-input', 'theme-lb-add-item-btn', 'theme-lb-new-text-color', 'theme-lb-new-bg-color');
-      bindNewLbItemControls('cp-lb-new-item-input', 'cp-lb-add-item-btn', 'cp-lb-new-text-color', 'cp-lb-new-bg-color');
-
-      [
-        document.getElementById('inline-live-banner-items-list'),
-        document.getElementById('theme-live-banner-items-list'),
-        document.getElementById('cp-live-banner-items-list')
-      ].forEach((listEl) => {
-        if (!listEl) return;
-        listEl.addEventListener('input', (e) => {
-          const txtInp = e.target.closest('[data-lb-item-text]');
-          if (txtInp) {
-            updateLiveBannerItemText(txtInp.getAttribute('data-lb-item-text'), txtInp.value);
-            return;
-          }
-          const txtColInp = e.target.closest('[data-lb-item-text-color]');
-          if (txtColInp) {
-            setLiveBannerItemColor(txtColInp.getAttribute('data-lb-item-text-color'), { textColor: txtColInp.value });
-            return;
-          }
-          const bgColInp = e.target.closest('[data-lb-item-bg-color]');
-          if (bgColInp) {
-            setLiveBannerItemColor(bgColInp.getAttribute('data-lb-item-bg-color'), { bgColor: bgColInp.value });
-            return;
-          }
-        });
-        listEl.addEventListener('change', (e) => {
-          const fontSizeSel = e.target.closest('[data-lb-item-font-size]');
-          if (fontSizeSel) {
-            setLiveBannerItemColor(fontSizeSel.getAttribute('data-lb-item-font-size'), {
-              fontSize: Number(fontSizeSel.value) || 12
-            });
-            return;
-          }
-          if (
-            e.target.closest('[data-lb-item-text-color]') ||
-            e.target.closest('[data-lb-item-bg-color]') ||
-            e.target.closest('[data-lb-item-text]')
-          ) {
-            renderLiveBannerManagerLists();
-          }
-        });
-        listEl.addEventListener('click', (e) => {
-          const fontStepBtn = e.target.closest('[data-lb-item-font-step]');
-          if (fontStepBtn) {
-            const id = fontStepBtn.getAttribute('data-lb-item-font-step');
-            const dir = Number(fontStepBtn.getAttribute('data-step')) || 1;
-            const items = ensureLiveBannerItems();
-            const found = items.find((it) => it.id === id);
-            const cur = (found && Number(found.fontSize)) || 12;
-            const idx = WORD_FONT_SIZES_LIST.findIndex((s) => s >= cur);
-            const baseIdx = idx === -1 ? WORD_FONT_SIZES_LIST.length - 1 : idx;
-            const nextIdx = Math.max(0, Math.min(WORD_FONT_SIZES_LIST.length - 1, baseIdx + dir));
-            setLiveBannerItemColor(id, { fontSize: WORD_FONT_SIZES_LIST[nextIdx] });
-            return;
-          }
-          const toggleBoldBtn = e.target.closest('[data-lb-item-toggle-bold]');
-          if (toggleBoldBtn) {
-            const id = toggleBoldBtn.getAttribute('data-lb-item-toggle-bold');
-            const items = ensureLiveBannerItems();
-            const found = items.find((it) => it.id === id);
-            setLiveBannerItemColor(id, { isBold: !(found && found.isBold) });
-            return;
-          }
-          const toggleUnderlineBtn = e.target.closest('[data-lb-item-toggle-underline]');
-          if (toggleUnderlineBtn) {
-            const id = toggleUnderlineBtn.getAttribute('data-lb-item-toggle-underline');
-            const items = ensureLiveBannerItems();
-            const found = items.find((it) => it.id === id);
-            setLiveBannerItemColor(id, { isUnderline: !(found && found.isUnderline) });
-            return;
-          }
-          const moveBtn = e.target.closest('[data-lb-move-order]');
-          if (moveBtn) {
-            const id = moveBtn.getAttribute('data-lb-move-order');
-            const dir = Number(moveBtn.getAttribute('data-lb-dir')) || 0;
-            if (id && dir) moveLiveBannerItemOrder(id, dir);
-            return;
-          }
-          const alignBtn = e.target.closest('[data-lb-align]');
-          if (alignBtn) {
-            const id = alignBtn.getAttribute('data-lb-align');
-            const val = alignBtn.getAttribute('data-lb-align-val');
-            if (id && val) setLiveBannerItemAlign(id, val);
-            return;
-          }
-          const nudgeBtn = e.target.closest('[data-lb-nudge]');
-          if (nudgeBtn) {
-            const id = nudgeBtn.getAttribute('data-lb-nudge');
-            const dx = Number(nudgeBtn.getAttribute('data-dx')) || 0;
-            const dy = Number(nudgeBtn.getAttribute('data-dy')) || 0;
-            if (id) nudgeLiveBannerItemOffset(id, dx, dy, false);
-            return;
-          }
-          const nudgeResetBtn = e.target.closest('[data-lb-nudge-reset]');
-          if (nudgeResetBtn) {
-            nudgeLiveBannerItemOffset(nudgeResetBtn.getAttribute('data-lb-nudge-reset'), 0, 0, true);
-            return;
-          }
-          const quickTxtBtn = e.target.closest('[data-lb-quick-text]');
-          if (quickTxtBtn) {
-            setLiveBannerItemColor(quickTxtBtn.getAttribute('data-lb-quick-text'), {
-              textColor: quickTxtBtn.getAttribute('data-color-hex')
-            });
-            return;
-          }
-          const quickBgBtn = e.target.closest('[data-lb-quick-bg]');
-          if (quickBgBtn) {
-            setLiveBannerItemColor(quickBgBtn.getAttribute('data-lb-quick-bg'), {
-              bgColor: quickBgBtn.getAttribute('data-color-hex')
-            });
-            return;
-          }
-          const resetColBtn = e.target.closest('[data-lb-reset-color]');
-          if (resetColBtn) {
-            setLiveBannerItemColor(resetColBtn.getAttribute('data-lb-reset-color'), { reset: true });
-            return;
-          }
-          const delBtn = e.target.closest('[data-lb-delete-id]');
-          if (delBtn) {
-            deleteLiveBannerItem(delBtn.getAttribute('data-lb-delete-id'));
-            return;
-          }
-        });
-      });
-
       // Search Input & Sort
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
@@ -14876,26 +14030,28 @@
       });
 
       // Theme & Full Site Color Customization Panel
-      themeToggleBtn.addEventListener('click', () => {
-        const isHidden = themePanel.classList.contains('hidden');
-        if (isHidden) {
-          themePanel.classList.remove('hidden');
-          themeToggleBtn.setAttribute('aria-expanded', 'true');
-          themeChevron.style.transform = 'rotate(180deg)';
-          applyExtendedColorSettings(false);
-        } else {
-          themePanel.classList.add('hidden');
-          themeToggleBtn.setAttribute('aria-expanded', 'false');
-          themeChevron.style.transform = 'rotate(0deg)';
-        }
-      });
+      if (themeToggleBtn && themePanel) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isHidden = themePanel.classList.contains('hidden');
+          if (isHidden) {
+            themePanel.classList.remove('hidden');
+            themeToggleBtn.setAttribute('aria-expanded', 'true');
+            if (themeChevron) themeChevron.style.transform = 'rotate(180deg)';
+            applyExtendedColorSettings(false);
+          } else {
+            themePanel.classList.add('hidden');
+            themeToggleBtn.setAttribute('aria-expanded', 'false');
+            if (themeChevron) themeChevron.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
 
       const closeThemePanelBtn = document.getElementById('close-theme-panel-btn');
-      if (closeThemePanelBtn) {
+      if (closeThemePanelBtn && themePanel) {
         closeThemePanelBtn.addEventListener('click', () => {
           themePanel.classList.add('hidden');
-          themeToggleBtn.setAttribute('aria-expanded', 'false');
-          themeChevron.style.transform = 'rotate(0deg)';
+          if (themeToggleBtn) themeToggleBtn.setAttribute('aria-expanded', 'false');
+          if (themeChevron) themeChevron.style.transform = 'rotate(0deg)';
         });
       }
 
@@ -14939,10 +14095,12 @@
         });
       });
 
-      customColorPicker.addEventListener('input', (e) => {
-        storeSettings.priceTextColor = e.target.value;
-        applyThemeColor(e.target.value, null, true);
-      });
+      if (customColorPicker) {
+        customColorPicker.addEventListener('input', (e) => {
+          storeSettings.priceTextColor = e.target.value;
+          applyThemeColor(e.target.value, null, true);
+        });
+      }
 
       const bindZoneColorPicker = (pickerId, settingKey) => {
         const el = document.getElementById(pickerId);
@@ -17478,19 +16636,6 @@
       }
 
       function renderAiBotStatusUI() {
-        const isBotActiveNow = shouldClientBotReplyNow();
-        document.querySelectorAll('[data-ai-bot-status-text="1"]').forEach((el) => {
-          if (!aiBotConfig.enabled || aiBotConfig.mode === 'off') {
-            el.textContent = 'პირდაპირი ჩატი';
-          } else if (aiBotConfig.mode === 'always') {
-            el.textContent = 'AI ბოტი ჩართულია 24/7';
-          } else if (aiBotConfig.sellerAway) {
-            el.textContent = 'AI ბოტი პასუხობს (ავტო-რეჟიმი)';
-          } else {
-            el.textContent = 'გოჩა ხაზზეა';
-          }
-        });
-
         const toolbarAwayBtn = document.getElementById('toolbar-seller-away-toggle-btn');
         const toolbarAwayIcon = document.getElementById('toolbar-seller-away-icon');
         const toolbarAwayLabel = document.getElementById('toolbar-seller-away-label');
@@ -17507,111 +16652,6 @@
             toolbarAwayLabel.textContent = 'საიტზე ვარ (მე ვპასუხობ)';
           }
         }
-
-        const modalAwayBtn = document.getElementById('ai-bot-modal-away-switch-btn');
-        const modalAwayIcon = document.getElementById('ai-bot-modal-away-icon');
-        const modalAwayText = document.getElementById('ai-bot-modal-away-text');
-        if (modalAwayBtn && modalAwayIcon && modalAwayText) {
-          if (aiBotConfig.sellerAway) {
-            modalAwayBtn.className =
-              'min-h-[40px] px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 text-xs font-extrabold flex items-center gap-2 cursor-pointer self-start sm:self-auto';
-            modalAwayIcon.textContent = '🌙🤖';
-            modalAwayText.textContent = 'ახლა საიტზე არ ვარ (ბოტი პასუხობს)';
-          } else {
-            modalAwayBtn.className =
-              'min-h-[40px] px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-400 text-xs font-extrabold flex items-center gap-2 cursor-pointer self-start sm:self-auto';
-            modalAwayIcon.textContent = '🟢👨💼';
-            modalAwayText.textContent = 'ახლა საიტზე ვარ (მე ვპასუხობ)';
-          }
-        }
-
-        document.querySelectorAll('[data-ai-bot-mode-btn]').forEach((btn) => {
-          const m = btn.getAttribute('data-ai-bot-mode-btn');
-          const isSelected = aiBotConfig.mode === m;
-          btn.className = isSelected
-            ? 'p-3 rounded-xl border-2 border-violet-600 bg-violet-50 text-violet-950 text-left transition cursor-pointer space-y-1 shadow-xs'
-            : 'p-3 rounded-xl border-2 border-zinc-200 bg-white hover:bg-stone-50 text-zinc-700 text-left transition cursor-pointer space-y-1';
-          const checkEl = btn.querySelector(`[data-ai-mode-check="${m}"]`);
-          if (checkEl) {
-            checkEl.classList.toggle('hidden', !isSelected);
-          }
-        });
-      }
-
-      function renderAiBotQaPairsList() {
-        const listEl = document.getElementById('ai-bot-qa-list');
-        if (!listEl) return;
-        const pairs = Array.isArray(aiBotConfig.qaPairs) ? aiBotConfig.qaPairs : [];
-        if (pairs.length === 0) {
-          listEl.innerHTML = `
-              <div class="p-3 rounded-xl bg-stone-100 border border-dashed border-zinc-300 text-xs text-zinc-500 text-center">
-                ჯერ კითხვა-პასუხი არ არის დამატებული — ჩაწერეთ ზემოთ და დააჭირეთ „+ კითხვა–პასუხის დამატება“.
-              </div>
-            `;
-          return;
-        }
-
-        listEl.innerHTML = pairs
-          .map(
-            (item, idx) => `
-              <div class="p-3 rounded-xl bg-stone-50 border border-zinc-200 space-y-2" data-qa-row-idx="${idx}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-extrabold text-violet-800 bg-violet-100 px-2 py-0.5 rounded-md">
-                    კითხვა–პასუხი #${idx + 1}
-                  </span>
-                  <button
-                    type="button"
-                    data-delete-qa-idx="${idx}"
-                    class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-extrabold cursor-pointer"
-                  >🗑️ წაშლა</button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-zinc-500 mb-0.5">კლიენტის კითხვა:</label>
-                    <input
-                      type="text"
-                      data-edit-qa-q="${idx}"
-                      value="${escapeHtmlSafe(item.question || '')}"
-                      class="w-full min-h-[36px] px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-bold text-zinc-900 focus:outline-none focus:border-violet-600"
-                    />
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-zinc-500 mb-0.5">ბოტის პასუხი:</label>
-                    <input
-                      type="text"
-                      data-edit-qa-a="${idx}"
-                      value="${escapeHtmlSafe(item.answer || '')}"
-                      class="w-full min-h-[36px] px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-900 focus:outline-none focus:border-violet-600"
-                    />
-                  </div>
-                </div>
-              </div>
-            `
-          )
-          .join('');
-      }
-
-      function populateAiBotModalInputs() {
-        const nameInp = document.getElementById('ai-bot-name-input');
-        const greetInp = document.getElementById('ai-bot-greeting-input');
-        const instInp = document.getElementById('ai-bot-instructions-input');
-        const universalToggle = document.getElementById('ai-bot-universal-gemini-toggle');
-        const universalStatus = document.getElementById('ai-bot-universal-gemini-status');
-
-        if (nameInp) nameInp.value = aiBotConfig.botName || '';
-        if (greetInp) greetInp.value = aiBotConfig.greetingMessage || '';
-        if (instInp) instInp.value = aiBotConfig.customInstructions || '';
-        if (universalToggle) {
-          universalToggle.checked = aiBotConfig.universalGeminiMode !== false;
-          if (universalStatus) {
-            universalStatus.textContent = universalToggle.checked ? 'ჩართულია' : 'გამორთულია';
-            universalStatus.className = universalToggle.checked
-              ? 'ml-2.5 text-xs font-black text-violet-950'
-              : 'ml-2.5 text-xs font-bold text-zinc-500';
-          }
-        }
-        renderAiBotStatusUI();
-        renderAiBotQaPairsList();
       }
 
       async function fetchAiBotConfigFromServer() {
@@ -17631,22 +16671,9 @@
       }
 
       async function persistAiBotConfigToServer(showToastMsg = true) {
-        const nameInp = document.getElementById('ai-bot-name-input');
-        const greetInp = document.getElementById('ai-bot-greeting-input');
-        const instInp = document.getElementById('ai-bot-instructions-input');
-        const universalToggle = document.getElementById('ai-bot-universal-gemini-toggle');
-
-        if (nameInp && nameInp.value.trim()) aiBotConfig.botName = nameInp.value.trim();
-        if (greetInp) aiBotConfig.greetingMessage = greetInp.value.trim();
-        if (instInp) aiBotConfig.customInstructions = instInp.value.trim();
-        if (universalToggle) {
-          aiBotConfig.universalGeminiMode = Boolean(universalToggle.checked);
-        }
         aiBotConfig.enabled = aiBotConfig.mode !== 'off';
-
         saveAiBotConfigToLocal(aiBotConfig);
         renderAiBotStatusUI();
-
         try {
           const resp = await fetch('/api/ai-bot/config', {
             method: 'POST',
@@ -17662,34 +16689,13 @@
             }
           }
         } catch (e) { }
-
-        const statusEl = document.getElementById('ai-bot-save-status');
-        if (statusEl) {
-          statusEl.textContent = '✅ ბოტის ცოდნა და პარამეტრები შენახულია!';
-          setTimeout(() => {
-            statusEl.textContent = '';
-          }, 3500);
-        }
-        if (showToastMsg && typeof showCpToast === 'function') {
-          showCpToast('🤖✅ AI ბოტის სწავლება და პარამეტრები შენახულია!');
-        }
       }
 
       function initAiBotStudioAndDrawerEvents() {
         const homeChatDrawer = document.getElementById('home-seller-chat-box');
         const floatingOpenChatBtn = document.getElementById('floating-open-chat-btn');
         const closeHomeDrawerBtn = document.getElementById('home-chat-close-drawer-btn');
-        const aiBotModal = document.getElementById('ai-bot-training-modal');
-        const closeAiBotModalBtn = document.getElementById('close-ai-bot-modal-btn');
-        const cancelAiBotModalBtn = document.getElementById('cancel-ai-bot-modal-btn');
-        const saveAiBotBtn = document.getElementById('save-ai-bot-config-btn');
         const toolbarAwayToggleBtn = document.getElementById('toolbar-seller-away-toggle-btn');
-        const modalAwaySwitchBtn = document.getElementById('ai-bot-modal-away-switch-btn');
-        const addQaBtn = document.getElementById('ai-bot-add-qa-btn');
-        const qaListEl = document.getElementById('ai-bot-qa-list');
-        const testSendBtn = document.getElementById('ai-bot-test-send-btn');
-        const testQInput = document.getElementById('ai-bot-test-question-input');
-        const testReplyBox = document.getElementById('ai-bot-test-reply-box');
 
         function openHomeChatDrawer() {
           if (!homeChatDrawer) return;
@@ -17721,20 +16727,6 @@
           });
         }
 
-        document.querySelectorAll('[data-open-ai-bot-modal="1"]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            populateAiBotModalInputs();
-            if (aiBotModal) aiBotModal.classList.remove('hidden');
-          });
-        });
-
-        function closeAiBotModal() {
-          if (aiBotModal) aiBotModal.classList.add('hidden');
-        }
-
-        if (closeAiBotModalBtn) closeAiBotModalBtn.addEventListener('click', closeAiBotModal);
-        if (cancelAiBotModalBtn) cancelAiBotModalBtn.addEventListener('click', closeAiBotModal);
-
         if (toolbarAwayToggleBtn) {
           toolbarAwayToggleBtn.addEventListener('click', () => {
             aiBotConfig.sellerAway = !aiBotConfig.sellerAway;
@@ -17749,143 +16741,6 @@
                   ? '🌙 ჩაირთო „საიტზე არ ვარ“ — კლიენტებს უპასუხებს თქვენი AI ბოტი!'
                   : '🟢 ჩაირთო „საიტზე ვარ“ — კლიენტებს თქვენ პასუხობთ!'
               );
-            }
-          });
-        }
-
-        if (modalAwaySwitchBtn) {
-          modalAwaySwitchBtn.addEventListener('click', () => {
-            aiBotConfig.sellerAway = !aiBotConfig.sellerAway;
-            renderAiBotStatusUI();
-          });
-        }
-
-        document.querySelectorAll('[data-ai-bot-mode-btn]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const mode = btn.getAttribute('data-ai-bot-mode-btn');
-            if (mode === 'when_away' || mode === 'always' || mode === 'off') {
-              aiBotConfig.mode = mode;
-              aiBotConfig.enabled = mode !== 'off';
-              renderAiBotStatusUI();
-            }
-          });
-        });
-
-        const universalGeminiToggle = document.getElementById('ai-bot-universal-gemini-toggle');
-        const universalGeminiStatus = document.getElementById('ai-bot-universal-gemini-status');
-        if (universalGeminiToggle) {
-          universalGeminiToggle.addEventListener('change', () => {
-            aiBotConfig.universalGeminiMode = Boolean(universalGeminiToggle.checked);
-            if (universalGeminiStatus) {
-              universalGeminiStatus.textContent = universalGeminiToggle.checked ? 'ჩართულია' : 'გამორთულია';
-              universalGeminiStatus.className = universalGeminiToggle.checked
-                ? 'ml-2.5 text-xs font-black text-violet-950'
-                : 'ml-2.5 text-xs font-bold text-zinc-500';
-            }
-            persistAiBotConfigToServer(false);
-            if (typeof showCpToast === 'function') {
-              showCpToast(
-                universalGeminiToggle.checked
-                  ? '🧠 უნივერსალური Gemini რეჟიმი გააქტიურებულია (ბოტი ფიქრობს და პასუხობს ყველა თემაზე)!'
-                  : 'ℹ️ უნივერსალური Gemini რეჟიმი გამორთულია.'
-              );
-            }
-          });
-        }
-
-        if (addQaBtn) {
-          addQaBtn.addEventListener('click', () => {
-            const qInp = document.getElementById('ai-bot-new-q-input');
-            const aInp = document.getElementById('ai-bot-new-a-input');
-            const qVal = qInp ? qInp.value.trim() : '';
-            const aVal = aInp ? aInp.value.trim() : '';
-            if (!qVal || !aVal) {
-              if (qInp && !qVal) qInp.focus();
-              else if (aInp) aInp.focus();
-              return;
-            }
-            if (!Array.isArray(aiBotConfig.qaPairs)) aiBotConfig.qaPairs = [];
-            aiBotConfig.qaPairs.unshift({
-              id: 'qa_' + Date.now(),
-              question: qVal,
-              answer: aVal
-            });
-            if (qInp) qInp.value = '';
-            if (aInp) aInp.value = '';
-            renderAiBotQaPairsList();
-            persistAiBotConfigToServer(false);
-          });
-        }
-
-        if (qaListEl) {
-          qaListEl.addEventListener('input', (e) => {
-            const qIdx = e.target.getAttribute('data-edit-qa-q');
-            const aIdx = e.target.getAttribute('data-edit-qa-a');
-            if (qIdx !== null && aiBotConfig.qaPairs[Number(qIdx)]) {
-              aiBotConfig.qaPairs[Number(qIdx)].question = e.target.value;
-            }
-            if (aIdx !== null && aiBotConfig.qaPairs[Number(aIdx)]) {
-              aiBotConfig.qaPairs[Number(aIdx)].answer = e.target.value;
-            }
-          });
-
-          qaListEl.addEventListener('click', (e) => {
-            const delBtn = e.target.closest('[data-delete-qa-idx]');
-            if (!delBtn) return;
-            const idx = Number(delBtn.getAttribute('data-delete-qa-idx'));
-            if (!Number.isNaN(idx) && Array.isArray(aiBotConfig.qaPairs)) {
-              aiBotConfig.qaPairs.splice(idx, 1);
-              renderAiBotQaPairsList();
-              persistAiBotConfigToServer(false);
-            }
-          });
-        }
-
-        if (saveAiBotBtn) {
-          saveAiBotBtn.addEventListener('click', () => {
-            persistAiBotConfigToServer(true);
-          });
-        }
-
-        if (testSendBtn && testQInput && testReplyBox) {
-          const runBotTest = async () => {
-            const q = testQInput.value.trim();
-            if (!q) {
-              testQInput.focus();
-              return;
-            }
-            await persistAiBotConfigToServer(false);
-            testReplyBox.classList.remove('hidden');
-            testReplyBox.textContent = '🤖 ბოტი ფიქრობს და ამზადებს პასუხს...';
-            testSendBtn.disabled = true;
-            try {
-              const resp = await fetch('/api/ai-bot/test', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question: q })
-              });
-              if (resp.ok) {
-                const data = await resp.json();
-                if (data && data.ok && data.reply) {
-                  testReplyBox.textContent = `🤖 ${aiBotConfig.botName}:\n${data.reply}`;
-                  return;
-                }
-              }
-              const localReply = generateClientFallbackBotReply(q, '');
-              testReplyBox.textContent = `🤖 ${aiBotConfig.botName}:\n${localReply}`;
-            } catch (err) {
-              const localReply = generateClientFallbackBotReply(q, '');
-              testReplyBox.textContent = `🤖 ${aiBotConfig.botName}:\n${localReply}`;
-            } finally {
-              testSendBtn.disabled = false;
-            }
-          };
-
-          testSendBtn.addEventListener('click', runBotTest);
-          testQInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              runBotTest();
             }
           });
         }
@@ -17924,1034 +16779,11 @@
         });
       }
 
-      // =========================================================================
-      // PROMINENT MAIN-SCREEN AI CONSULTANT & INTERACTIVE CHAT ENGINE
-      // =========================================================================
-      function initHeroAiChatWidget() {
-        const form = document.getElementById('hero-ai-form');
-        const input = document.getElementById('hero-ai-input');
-        const submitBtn = document.getElementById('hero-ai-submit-btn');
-        const dialogueBox = document.getElementById('hero-ai-dialogue-box');
-        const dialogueStream = document.getElementById('hero-ai-dialogue-stream');
-        const typingIndicator = document.getElementById('hero-ai-typing-indicator');
-        const openFullChatBtn = document.getElementById('hero-ai-open-full-chat-btn');
-
-        if (openFullChatBtn) {
-          openFullChatBtn.addEventListener('click', () => {
-            const homeChatDrawer = document.getElementById('home-seller-chat-box');
-            if (homeChatDrawer) {
-              homeChatDrawer.classList.remove('hidden');
-              renderAllChatWidgets();
-              const inp = document.getElementById('home-chat-text-input');
-              if (inp) setTimeout(() => inp.focus(), 120);
-            }
-          });
-        }
-
-        async function askHeroAi(questionText) {
-          const q = String(questionText || '').trim();
-          if (!q) {
-            if (input) input.focus();
-            return;
-          }
-
-          if (input) input.value = '';
-          if (dialogueBox) dialogueBox.classList.remove('hidden');
-
-          // Render customer question bubble into hero dialogue
-          if (dialogueStream) {
-            const userBubble = document.createElement('div');
-            userBubble.className = 'flex justify-end';
-            userBubble.innerHTML = `
-                <div class="max-w-[85%] rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-4 py-2.5 font-bold shadow-md break-words">
-                  <div class="text-[10px] text-violet-200 uppercase tracking-wider mb-0.5">თქვენი შეკითხვა</div>
-                  <div>${escapeHtmlSafe(q)}</div>
-                </div>
-              `;
-            dialogueStream.appendChild(userBubble);
-            if (dialogueBox) dialogueBox.scrollTop = dialogueBox.scrollHeight;
-          }
-
-          if (typingIndicator) typingIndicator.classList.remove('hidden');
-          if (submitBtn) submitBtn.disabled = true;
-
-          const nowIso = new Date().toISOString();
-          if (!chatCustomerConversation) {
-            chatCustomerConversation = {
-              sessionId: chatCustomerSessionId,
-              customerName: chatCustomerName || 'კლიენტი',
-              customerPhone: chatCustomerPhone || '',
-              updatedAt: nowIso,
-              unreadForSeller: 1,
-              unreadForCustomer: 0,
-              messages: []
-            };
-          }
-          chatCustomerConversation.messages.push({
-            id: 'msg_' + Date.now(),
-            sender: 'customer',
-            senderName: chatCustomerName || 'კლიენტი',
-            senderPhone: chatCustomerPhone || '',
-            text: q,
-            createdAt: nowIso
-          });
-          renderAllChatWidgets();
-
-          let botReply = '';
-          try {
-            // 1. Post to chat API so session and sync are preserved across devices
-            fetch('/api/chat/message', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                sessionId: chatCustomerSessionId,
-                sender: 'customer',
-                senderName: chatCustomerName || 'კლიენტი',
-                senderPhone: chatCustomerPhone || '',
-                text: q,
-                createdAt: nowIso
-              })
-            }).catch(() => { });
-
-            // 2. Query AI Bot test / reply endpoint
-            const resp = await fetch('/api/ai-bot/test', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ question: q })
-            });
-            if (resp.ok) {
-              const data = await resp.json();
-              if (data && data.ok && data.reply) {
-                botReply = data.reply;
-              }
-            }
-          } catch (err) {
-            console.warn('Hero AI query failed, using intelligent fallback:', err);
-          }
-
-          if (!botReply) {
-            botReply = generateClientFallbackBotReply(q, '');
-          }
-
-          if (typingIndicator) typingIndicator.classList.add('hidden');
-          if (submitBtn) submitBtn.disabled = false;
-
-          // Render bot answer bubble into hero dialogue
-          if (dialogueStream) {
-            const botBubble = document.createElement('div');
-            botBubble.className = 'flex justify-start';
-            botBubble.innerHTML = `
-                <div class="max-w-[90%] rounded-2xl bg-white text-zinc-950 border-2 border-violet-400/80 px-4 py-3 shadow-xl break-words">
-                  <div class="flex items-center justify-between gap-2 pb-1 mb-1.5 border-b border-zinc-100">
-                    <span class="text-xs font-black text-violet-700 flex items-center gap-1">
-                      <span>🤖</span>
-                      <span>${escapeHtmlSafe(aiBotConfig.botName || 'AI ასისტენტი')}</span>
-                    </span>
-                    <span class="text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">მყისიერი პასუხი</span>
-                  </div>
-                  <div class="text-xs sm:text-sm text-zinc-800 leading-relaxed whitespace-pre-wrap">${escapeHtmlSafe(botReply)}</div>
-                  <div class="flex flex-wrap items-center gap-2 mt-2 pt-1.5 border-t border-zinc-100 text-[11px]">
-                    <a href="tel:+995551588579" class="text-amber-800 font-extrabold hover:underline">📞 დარეკვა: 551 58 85 79</a>
-                    <span class="text-zinc-300">•</span>
-                    <a href="https://wa.me/995551588579?text=${encodeURIComponent('გამარჯობა, ' + q)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">💬 WhatsApp</a>
-                  </div>
-                </div>
-              `;
-            dialogueStream.appendChild(botBubble);
-            if (dialogueBox) dialogueBox.scrollTop = dialogueBox.scrollHeight;
-          }
-
-          // Sync into chat conversation history
-          chatCustomerConversation.messages.push({
-            id: 'local_bot_' + Date.now(),
-            sender: 'seller',
-            senderName: aiBotConfig.botName || '🤖 AI ასისტენტი',
-            text: botReply,
-            createdAt: new Date().toISOString(),
-            isAiBot: true
-          });
-          renderAllChatWidgets();
-        }
-
-        if (form) {
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (input) askHeroAi(input.value);
-          });
-        }
-
-        document.querySelectorAll('[data-hero-ai-chip]').forEach((chip) => {
-          chip.addEventListener('click', () => {
-            const promptText = chip.getAttribute('data-hero-ai-chip');
-            if (promptText) {
-              if (input) input.value = promptText;
-              askHeroAi(promptText);
-            }
-          });
-        });
-      }
-
       bindChatWidgetEvents('home');
       bindChatWidgetEvents('modal');
       initAiBotStudioAndDrawerEvents();
-      initHeroAiChatWidget();
-      fetchAiBotConfigFromServer();
       fetchChatStateFromServer();
       connectChatWebSocket();
-
-      // =========================================================================
-      // SHOPPING PRICE CALCULATOR ENGINE (ფასის გამომთვლელი 2 ან მეტი ნივთისთვის)
-      // =========================================================================
-      let calculatorItems = [];
-      try {
-        const savedCalc = localStorage.getItem('vv_shopping_calc_items');
-        if (savedCalc) {
-          const parsed = JSON.parse(savedCalc);
-          if (Array.isArray(parsed)) {
-            calculatorItems = parsed.filter((it) => it && it.productId);
-          }
-        }
-      } catch (e) {
-        calculatorItems = [];
-      }
-
-      function saveCalculatorState() {
-        try {
-          localStorage.setItem('vv_shopping_calc_items', JSON.stringify(calculatorItems));
-        } catch (e) { }
-        updateCalculatorBadge();
-      }
-
-      function updateCalculatorBadge() {
-        const totalQty = calculatorItems.reduce((acc, it) => acc + (Math.max(1, Number(it.qty) || 1)), 0);
-        const headerBadge = document.getElementById('header-calc-badge');
-        const toolbarBadge = document.getElementById('toolbar-calc-badge');
-        if (headerBadge) {
-          headerBadge.textContent = String(totalQty);
-          if (totalQty > 0) {
-            headerBadge.classList.remove('hidden');
-          } else {
-            headerBadge.classList.add('hidden');
-          }
-        }
-        if (toolbarBadge) {
-          toolbarBadge.textContent = String(totalQty);
-          if (totalQty > 0) {
-            toolbarBadge.classList.remove('hidden');
-          } else {
-            toolbarBadge.classList.add('hidden');
-          }
-        }
-      }
-
-      function populateCalculatorProductSelect() {
-        const sel = document.getElementById('calc-product-select');
-        if (!sel) return;
-        const currentVal = sel.value;
-        const activeTheme = typeof activeThemeColor !== 'undefined' ? activeThemeColor : 'amber';
-        let html = '<option value="">-- აირჩიეთ პროდუქტი კატალოგიდან --</option>';
-
-        const sortedProds = [...(productsList || [])].sort((a, b) => {
-          const catA = String(a.categoryLabel || a.category || '');
-          const catB = String(b.categoryLabel || b.category || '');
-          if (catA !== catB) return catA.localeCompare(catB, 'ka');
-          return Number(a.newPrice || 0) - Number(b.newPrice || 0);
-        });
-
-        sortedProds.forEach((prod) => {
-          const pName = String(prod.name || '').trim();
-          const pPrice = Number(prod.newPrice) || 0;
-          const pCat = String(prod.categoryLabel || prod.category || '').trim();
-          html += `<option value="${prod.id}">[${pCat || 'პროდუქტი'}] ${pName} — ${pPrice} ₾</option>`;
-        });
-        sel.innerHTML = html;
-        if (currentVal && productsList.some((p) => p.id === currentVal)) {
-          sel.value = currentVal;
-        }
-      }
-
-      function scrollToCalculator() {
-        const calcBox = document.getElementById('shopping-calculator-box');
-        if (calcBox) {
-          calcBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          calcBox.classList.add('ring-4', 'ring-amber-400');
-          setTimeout(() => {
-            calcBox.classList.remove('ring-4', 'ring-amber-400');
-          }, 1800);
-        }
-      }
-
-      function addCalculatorItem(productId, qty = 1, opts = { scroll: true, toast: true }) {
-        if (!productId) return;
-        const product = productsList.find((p) => p.id === productId);
-        if (!product) return;
-
-        const existing = calculatorItems.find((it) => it.productId === productId);
-        if (existing) {
-          existing.qty = (Number(existing.qty) || 1) + (Number(qty) || 1);
-        } else {
-          calculatorItems.push({ productId, qty: Math.max(1, Number(qty) || 1) });
-        }
-
-        saveCalculatorState();
-        renderCalculatorUI();
-
-        if (typeof fbq === 'function') {
-          fbq('track', 'AddToCart', {
-            content_name: product.name || product.title,
-            content_ids: [String(product.id)],
-            content_type: 'product',
-            value: Number(product.newPrice ?? product.price ?? 0) || 0,
-            currency: 'GEL'
-          });
-        }
-
-        if (opts.toast !== false && typeof showCpToast === 'function') {
-          showCpToast(`🧮 ${product.name} დაემატა კალკულატორში!`);
-        }
-        if (opts.scroll !== false) {
-          scrollToCalculator();
-        }
-      }
-
-      function updateCalculatorItemQty(productId, delta) {
-        const item = calculatorItems.find((it) => it.productId === productId);
-        if (!item) return;
-        const nextQty = (Number(item.qty) || 1) + delta;
-        if (nextQty <= 0) {
-          calculatorItems = calculatorItems.filter((it) => it.productId !== productId);
-          if (typeof showCpToast === 'function') {
-            showCpToast('🗑️ ნივთი წაიშალა კალკულატორიდან');
-          }
-        } else {
-          item.qty = nextQty;
-        }
-        saveCalculatorState();
-        renderCalculatorUI();
-      }
-
-      function removeCalculatorItem(productId) {
-        calculatorItems = calculatorItems.filter((it) => it.productId !== productId);
-        saveCalculatorState();
-        renderCalculatorUI();
-        if (typeof showCpToast === 'function') {
-          showCpToast('🗑️ ნივთი წაიშალა კალკულატორიდან');
-        }
-      }
-
-      function clearCalculator() {
-        calculatorItems = [];
-        saveCalculatorState();
-        renderCalculatorUI();
-        if (typeof showCpToast === 'function') {
-          showCpToast('🗑️ კალკულატორი გასუფთავდა');
-        }
-      }
-
-      function renderCalculatorUI() {
-        const listEl = document.getElementById('calc-items-list');
-        const sumItemsCountEl = document.getElementById('calc-sum-items-count');
-        const sumSavingsEl = document.getElementById('calc-sum-savings');
-        const sumTotalPriceEl = document.getElementById('calc-sum-total-price');
-        const sumOldPriceEl = document.getElementById('calc-sum-old-price');
-        const sumMonthlyEl = document.getElementById('calc-sum-monthly');
-        const waBtn = document.getElementById('calc-order-whatsapp-btn');
-        const callLink = document.getElementById('calc-call-gocha-link');
-
-        if (!listEl) return;
-
-        // Filter out any stale items that don't exist in productsList
-        const validItems = [];
-        for (const it of calculatorItems) {
-          const p = productsList.find((prod) => prod.id === it.productId);
-          if (p) validItems.push({ ...it, product: p });
-        }
-
-        let grandTotal = 0;
-        let grandOldTotal = 0;
-        let totalPieces = 0;
-
-        if (validItems.length === 0) {
-          listEl.innerHTML = `
-              <div class="rounded-xl border border-dashed border-amber-200 bg-amber-50/40 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2 text-zinc-600">
-                  <span class="text-base">🧮</span>
-                  <span><strong class="text-amber-950">კალკულატორი ცარიელია</strong> — აირჩიეთ ნივთები სიიდან ან ბარათზე დააჭირეთ „+ კალკულატორში“</span>
-                </div>
-                <button
-                  type="button"
-                  data-calc-combo="karaoke-mic"
-                  class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold shadow-2xs active:scale-95 fast-transition cursor-pointer shrink-0"
-                >
-                  + სცადეთ: კარაოკე + მიკროფონი
-                </button>
-              </div>
-            `;
-        } else {
-          let itemsHtml = '';
-          validItems.forEach(({ productId, qty, product }) => {
-            const unitPrice = Number(product.newPrice) || 0;
-            const unitOldPrice = Number(product.oldPrice) || unitPrice;
-            const subtotal = unitPrice * qty;
-            const subtotalOld = unitOldPrice * qty;
-
-            grandTotal += subtotal;
-            grandOldTotal += subtotalOld;
-            totalPieces += qty;
-
-            const imgSrc = typeof getProductImageSrc === 'function'
-              ? getProductImageSrc(product, typeof activeThemeColor !== 'undefined' ? activeThemeColor : 'amber')
-              : (product.images && product.images[0]) || '';
-
-            itemsHtml += `
-                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-amber-50/50 hover:bg-amber-50 border border-amber-200/90 shadow-2xs fast-transition">
-                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                    <img
-                      src="${imgSrc}"
-                      alt="${product.name}"
-                      class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-contain bg-white border border-amber-200 p-0.5 shrink-0"
-                    />
-                    <div class="min-w-0 flex-1">
-                      <h4 class="text-xs font-black text-zinc-900 truncate leading-snug">${product.name}</h4>
-                      <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 font-mono-num">
-                        <span class="font-bold text-zinc-900">${unitPrice} ₾</span>
-                        <span>×</span>
-                        <span>${qty} ც.</span>
-                        <span>=</span>
-                        <strong class="text-amber-900 font-black text-xs">${subtotal} ₾</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Quantity Controls & Remove -->
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <div class="inline-flex items-center bg-white rounded-lg border border-amber-300 shadow-2xs p-0.5">
-                      <button
-                        type="button"
-                        data-calc-qty-action="minus"
-                        data-calc-id="${productId}"
-                        class="w-6 h-6 rounded-md hover:bg-amber-100 text-zinc-800 font-black text-xs flex items-center justify-center cursor-pointer active:scale-90 fast-transition"
-                        title="რაოდენობის დაკლება"
-                      >−</button>
-                      <span class="w-6 text-center font-mono-num font-black text-xs text-zinc-950">${qty}</span>
-                      <button
-                        type="button"
-                        data-calc-qty-action="plus"
-                        data-calc-id="${productId}"
-                        class="w-6 h-6 rounded-md hover:bg-amber-100 text-zinc-800 font-black text-xs flex items-center justify-center cursor-pointer active:scale-90 fast-transition"
-                        title="რაოდენობის მომატება"
-                      >+</button>
-                    </div>
-
-                    <button
-                      type="button"
-                      data-calc-remove-id="${productId}"
-                      class="w-6 h-6 rounded-lg bg-stone-100 hover:bg-rose-100 text-zinc-500 hover:text-rose-700 flex items-center justify-center font-bold text-xs cursor-pointer active:scale-90 fast-transition"
-                      title="ნივთის ამოშლა კალკულატორიდან"
-                    >✕</button>
-                  </div>
-                </div>
-              `;
-          });
-          listEl.innerHTML = itemsHtml;
-        }
-
-        const savings = Math.max(0, grandOldTotal - grandTotal);
-        const monthly = Math.round(grandTotal / 12);
-
-        if (sumItemsCountEl) {
-          sumItemsCountEl.textContent = `${validItems.length} ნივთი (${totalPieces} ც.)`;
-        }
-        if (sumSavingsEl) {
-          sumSavingsEl.textContent = savings > 0 ? `-${savings} ₾` : '0 ₾';
-        }
-        if (sumTotalPriceEl) {
-          sumTotalPriceEl.textContent = `${grandTotal} ₾`;
-        }
-        if (sumOldPriceEl) {
-          if (savings > 0) {
-            sumOldPriceEl.textContent = `${grandOldTotal} ₾`;
-            sumOldPriceEl.classList.remove('hidden');
-          } else {
-            sumOldPriceEl.classList.add('hidden');
-          }
-        }
-        if (sumMonthlyEl) {
-          sumMonthlyEl.textContent = `${monthly} ₾`;
-        }
-
-        // Update WhatsApp Order and Call Buttons
-        const contactName = String(storeSettings.contactName || 'გოჩა').trim() || 'გოჩა';
-        const cleanDigits = String(storeSettings.phoneDigits || '995551588579').replace(/\D/g, '');
-        const displayPhone = typeof formatPhoneNumber === 'function'
-          ? formatPhoneNumber(storeSettings.phoneDigits || '995551588579')
-          : '+995 551 58 85 79';
-
-        if (callLink) {
-          callLink.href = `tel:+${cleanDigits}`;
-          callLink.textContent = `📞 ${displayPhone}`;
-        }
-
-        if (waBtn) {
-          waBtn.onclick = () => {
-            if (validItems.length === 0) {
-              if (typeof showCpToast === 'function') {
-                showCpToast('⚠️ გთხოვთ ჯერ დაამატოთ 2 ან მეტი ნივთი კალკულატორში');
-              }
-              return;
-            }
-            const lines = [
-              `გამარჯობა ${contactName}, მსურს ${validItems.length} ნივთის ერთად შეკვეთა კალკულატორიდან:`
-            ];
-            validItems.forEach(({ qty, product }, idx) => {
-              const sub = (Number(product.newPrice) || 0) * qty;
-              lines.push(`${idx + 1}. ${product.name} — ${qty} ცალი (${sub} ₾)`);
-            });
-            lines.push(`---------------------------`);
-            lines.push(`ჯამური გადასახდელი თანხა: ${grandTotal} ₾`);
-            if (savings > 0) {
-              lines.push(`ფასდაკლების საერთო ეკონომია: -${savings} ₾`);
-            }
-            lines.push(`(განვადებით თვეში: ~${monthly} ₾/თვე)`);
-            lines.push(`გთხოვთ დამიდასტუროთ შეკვეთა და მიწოდების დრო.`);
-
-            const waUrl = `https://wa.me/${cleanDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
-            if (typeof fbq === 'function') {
-              fbq('track', 'Purchase', {
-                value: Number(grandTotal) || 0,
-                currency: 'GEL',
-                content_type: 'product'
-              });
-            }
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-          };
-        }
-      }
-
-      function initShoppingPriceCalculator() {
-        populateCalculatorProductSelect();
-        updateCalculatorBadge();
-        renderCalculatorUI();
-
-        // Add selected from dropdown
-        const addSelectedBtn = document.getElementById('calc-add-selected-btn');
-        const sel = document.getElementById('calc-product-select');
-        if (addSelectedBtn && sel) {
-          addSelectedBtn.addEventListener('click', () => {
-            const pId = sel.value;
-            if (!pId) {
-              if (typeof showCpToast === 'function') {
-                showCpToast('⚠️ გთხოვთ აირჩიოთ პროდუქტი სიიდან');
-              }
-              return;
-            }
-            addCalculatorItem(pId, 1, { scroll: false, toast: true });
-          });
-        }
-
-        // Clear button
-        const clearBtn = document.getElementById('calc-clear-btn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', clearCalculator);
-        }
-
-        // Quick Jump Buttons
-        const headerCalcBtn = document.getElementById('header-calculator-btn');
-        if (headerCalcBtn) {
-          headerCalcBtn.addEventListener('click', scrollToCalculator);
-        }
-        const toolbarCalcBtn = document.getElementById('toolbar-calculator-btn');
-        if (toolbarCalcBtn) {
-          toolbarCalcBtn.addEventListener('click', scrollToCalculator);
-        }
-
-        // Modal Add to Calculator Button
-        const modalAddCalcBtn = document.getElementById('modal-add-to-calc-btn');
-        if (modalAddCalcBtn) {
-          modalAddCalcBtn.addEventListener('click', () => {
-            if (activeModalProduct) {
-              addCalculatorItem(activeModalProduct.id, 1, { scroll: true, toast: true });
-              closeProductModal();
-            }
-          });
-        }
-
-        // Event Delegation inside Calculator Container for Quantities and Remove
-        const calcBox = document.getElementById('shopping-calculator-box');
-        if (calcBox) {
-          calcBox.addEventListener('click', (e) => {
-            const qtyBtn = e.target.closest('[data-calc-qty-action]');
-            if (qtyBtn) {
-              const action = qtyBtn.getAttribute('data-calc-qty-action');
-              const pId = qtyBtn.getAttribute('data-calc-id');
-              if (pId) {
-                updateCalculatorItemQty(pId, action === 'plus' ? 1 : -1);
-              }
-              return;
-            }
-
-            const removeBtn = e.target.closest('[data-calc-remove-id]');
-            if (removeBtn) {
-              const pId = removeBtn.getAttribute('data-calc-remove-id');
-              if (pId) {
-                removeCalculatorItem(pId);
-              }
-              return;
-            }
-
-            const comboBtn = e.target.closest('[data-calc-combo]');
-            if (comboBtn) {
-              const comboType = comboBtn.getAttribute('data-calc-combo');
-              handlePopularCombo(comboType);
-              return;
-            }
-          });
-        }
-      }
-
-      function handlePopularCombo(type) {
-        if (!productsList || productsList.length === 0) return;
-
-        if (type === 'karaoke-mic') {
-          const speaker = productsList.find((p) => p.category === 'karaoke' || String(p.name).toLowerCase().includes('კარაოკე')) || productsList[0];
-          const mic = productsList.find((p) => p.category === 'microphone' || String(p.name).toLowerCase().includes('მიკროფონ')) || productsList[1];
-          if (speaker) addCalculatorItem(speaker.id, 1, { scroll: false, toast: false });
-          if (mic && mic.id !== (speaker && speaker.id)) addCalculatorItem(mic.id, 1, { scroll: false, toast: false });
-          if (typeof showCpToast === 'function') {
-            showCpToast('🎤 კარაოკე + მიკროფონის კომპლექტი დაემატა კალკულატორში!');
-          }
-          scrollToCalculator();
-        } else if (type === 'solar-karaoke') {
-          const solar = productsList.find((p) => p.category === 'solar' || String(p.name).toLowerCase().includes('სოლარ')) || productsList[0];
-          const speaker = productsList.find((p) => p.category === 'karaoke' || String(p.name).toLowerCase().includes('კარაოკე')) || productsList[1];
-          if (solar) addCalculatorItem(solar.id, 1, { scroll: false, toast: false });
-          if (speaker && speaker.id !== (solar && solar.id)) addCalculatorItem(speaker.id, 1, { scroll: false, toast: false });
-          if (typeof showCpToast === 'function') {
-            showCpToast('⚡ სოლარ გენერატორი + კარაოკე დაემატა კალკულატორში!');
-          }
-          scrollToCalculator();
-        } else if (type === 'double-karaoke') {
-          const speaker = productsList.find((p) => p.category === 'karaoke' || String(p.name).toLowerCase().includes('კარაოკე')) || productsList[0];
-          if (speaker) {
-            addCalculatorItem(speaker.id, 2, { scroll: false, toast: false });
-            if (typeof showCpToast === 'function') {
-              showCpToast('🔊 2 ცალი დინამიკი (TWS წყვილი) დაემატა კალკულატორში!');
-            }
-            scrollToCalculator();
-          }
-        }
-      }
-
-      // Initialize Calculator
-      initShoppingPriceCalculator();
-
-      // =========================================================================
-      // INTERACTIVE SITE WEATHER ENGINE (SUN ☀️, RAIN 🌧️, SNOW ❄️, OFF 🌤️)
-      // =========================================================================
-      const weatherCanvas = document.getElementById('weather-canvas');
-      const weatherSunOverlay = document.getElementById('weather-sun-overlay');
-      const weatherAtmosphereTint = document.getElementById('weather-atmosphere-tint');
-      const toolbarWeatherSlider = document.getElementById('toolbar-weather-intensity');
-      const cpWeatherSlider = document.getElementById('cp-set-weather-intensity');
-
-      let isWeatherExplicitlySetByUser = false;
-      storeSettings.weatherMode = 'off';
-      storeSettings.weatherAutoSync = false;
-      let activeWeatherMode = 'off';
-      let activeWeatherIntensity = Number(storeSettings.weatherIntensity ?? 60);
-      let weatherParticles = [];
-      let weatherSplashes = [];
-      let weatherAnimFrameId = null;
-
-      function resizeWeatherCanvas() { /* weather canvas removed for performance */ }
-
-      function createWeatherParticles() {
-        weatherParticles = [];
-        weatherSplashes = [];
-        if (!weatherCanvas || activeWeatherMode === 'off') return;
-
-        const w = weatherCanvas.width || window.innerWidth;
-        const h = weatherCanvas.height || window.innerHeight;
-        const isMobile = w < 768;
-        const mobileScale = isMobile ? 0.45 : 1;
-        const factor = Math.max(0.15, Math.min(1, activeWeatherIntensity / 100));
-
-        if (activeWeatherMode === 'snow') {
-          const count = Math.round((45 + factor * 140) * mobileScale);
-          for (let i = 0; i < count; i++) {
-            weatherParticles.push({
-              x: Math.random() * w,
-              y: Math.random() * h,
-              r: 2 + Math.random() * 4.5,
-              vy: 0.7 + Math.random() * 1.9 * (0.6 + factor * 0.6),
-              vx: (Math.random() - 0.5) * 0.9,
-              swayAmp: 0.4 + Math.random() * 1.2,
-              swaySpeed: 0.01 + Math.random() * 0.025,
-              phase: Math.random() * Math.PI * 2,
-              alpha: 0.55 + Math.random() * 0.45
-            });
-          }
-        } else if (activeWeatherMode === 'rain') {
-          const count = Math.round((60 + factor * 180) * mobileScale);
-          for (let i = 0; i < count; i++) {
-            weatherParticles.push({
-              x: Math.random() * w,
-              y: Math.random() * h,
-              len: 14 + Math.random() * 20,
-              vy: 11 + Math.random() * 10 * (0.7 + factor * 0.5),
-              vx: -1.8 - Math.random() * 1.2,
-              alpha: 0.35 + Math.random() * 0.45,
-              thickness: 1 + Math.random() * 1.2
-            });
-          }
-        } else if (activeWeatherMode === 'sun') {
-          const count = Math.round((25 + factor * 55) * mobileScale);
-          for (let i = 0; i < count; i++) {
-            weatherParticles.push({
-              x: Math.random() * w,
-              y: Math.random() * h,
-              r: 2 + Math.random() * 5,
-              vy: -0.25 - Math.random() * 0.45,
-              vx: (Math.random() - 0.5) * 0.4,
-              phase: Math.random() * Math.PI * 2,
-              alpha: 0.25 + Math.random() * 0.5
-            });
-          }
-        }
-      }
-
-      function mapForecastCodeToSiteWeatherMode(wmoCode, tempC) {
-        const code = Number(wmoCode);
-        // Snow codes: 71, 73, 75, 77, 85, 86 (or freezing precipitation)
-        if ([71, 73, 75, 77, 85, 86, 56, 57, 66, 67].includes(code)) {
-          return 'snow';
-        }
-        // Rain / drizzle / showers / thunderstorm codes
-        if ([51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(code)) {
-          if (typeof tempC === 'number' && tempC <= 0) {
-            return 'snow';
-          }
-          return 'rain';
-        }
-        // Clear, sunny, partly cloudy, cloudy, fog -> Sun effect
-        return 'sun';
-      }
-
-      function updateWeatherButtonsUI() {
-        const isAutoSync = Boolean(storeSettings.weatherAutoSync);
-        document.querySelectorAll('[data-weather-btn]').forEach((btn) => {
-          const mode = btn.getAttribute('data-weather-btn');
-          const isActive = mode === activeWeatherMode;
-          if (isActive) {
-            if (mode === 'sun') {
-              btn.className =
-                'weather-mode-btn min-h-[34px] px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-sm flex items-center gap-1 cursor-pointer fast-transition ring-2 ring-amber-300';
-            } else if (mode === 'rain') {
-              btn.className =
-                'weather-mode-btn min-h-[34px] px-3 py-1 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow-sm flex items-center gap-1 cursor-pointer fast-transition ring-2 ring-sky-300';
-            } else if (mode === 'snow') {
-              btn.className =
-                'weather-mode-btn min-h-[34px] px-3 py-1 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm flex items-center gap-1 cursor-pointer fast-transition ring-2 ring-indigo-300';
-            } else {
-              btn.className =
-                'weather-mode-btn min-h-[34px] px-3 py-1 rounded-xl text-xs font-extrabold bg-zinc-900 text-white shadow-sm flex items-center gap-1 cursor-pointer fast-transition';
-            }
-          } else {
-            btn.className =
-              'weather-mode-btn min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-bold text-zinc-700 hover:bg-white/80 flex items-center gap-1 cursor-pointer fast-transition';
-          }
-        });
-
-        // Update Auto-Sync (ავტომატური / სინქრონიზებული) buttons across all bars
-        document.querySelectorAll('[data-weather-auto-sync-btn]').forEach((btn) => {
-          const isCompact = btn.getAttribute('data-weather-auto-compact') === '1';
-          const lbl = btn.querySelector('[data-weather-auto-sync-label]');
-          if (isCompact) {
-            btn.className = isAutoSync
-              ? 'px-2 py-0.5 rounded-md border text-[10px] font-extrabold inline-flex items-center gap-1 cursor-pointer active:scale-95 fast-transition bg-emerald-500 text-white border-emerald-300 ring-1 ring-emerald-200 shadow-2xs'
-              : 'px-2 py-0.5 rounded-md border text-[10px] font-extrabold inline-flex items-center gap-1 cursor-pointer active:scale-95 fast-transition bg-black/30 hover:bg-black/45 text-emerald-200 border-emerald-400/50';
-            if (lbl) lbl.textContent = isAutoSync ? 'ავტომატური ✓' : 'ავტომატური';
-          } else {
-            btn.className = isAutoSync
-              ? 'min-h-[36px] px-3 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 border border-emerald-700 bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300 active:scale-95 fast-transition cursor-pointer'
-              : 'min-h-[36px] px-3 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 border border-emerald-400 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 active:scale-95 fast-transition cursor-pointer shadow-2xs';
-            if (lbl) {
-              lbl.textContent = isAutoSync ? 'ავტომატური: ჩართულია ✓' : 'ავტომატური (სინქრონიზებული)';
-            }
-          }
-        });
-
-        if (toolbarWeatherSlider && Number(toolbarWeatherSlider.value) !== activeWeatherIntensity) {
-          toolbarWeatherSlider.value = String(activeWeatherIntensity);
-        }
-        if (cpWeatherSlider && Number(cpWeatherSlider.value) !== activeWeatherIntensity) {
-          cpWeatherSlider.value = String(activeWeatherIntensity);
-        }
-
-        if (weatherSunOverlay) {
-          if (activeWeatherMode === 'sun') {
-            weatherSunOverlay.classList.remove('opacity-0');
-            weatherSunOverlay.classList.add('opacity-100');
-          } else {
-            weatherSunOverlay.classList.add('opacity-0');
-            weatherSunOverlay.classList.remove('opacity-100');
-          }
-        }
-
-        if (weatherAtmosphereTint) {
-          if (activeWeatherMode === 'snow') {
-            weatherAtmosphereTint.style.background =
-              'linear-gradient(180deg, rgba(186,230,253,0.22) 0%, rgba(224,242,254,0.08) 45%, rgba(255,255,255,0) 100%)';
-          } else if (activeWeatherMode === 'rain') {
-            weatherAtmosphereTint.style.background =
-              'linear-gradient(180deg, rgba(51,65,85,0.16) 0%, rgba(14,116,144,0.07) 55%, rgba(255,255,255,0) 100%)';
-          } else if (activeWeatherMode === 'sun') {
-            weatherAtmosphereTint.style.background =
-              'linear-gradient(180deg, rgba(251,191,36,0.14) 0%, rgba(254,243,199,0.06) 50%, rgba(255,255,255,0) 100%)';
-          } else {
-            weatherAtmosphereTint.style.background = 'transparent';
-          }
-        }
-      }
-
-      function renderWeatherFrame() {
-        weatherAnimFrameId = null;
-        return;
-
-        if (activeWeatherMode === 'snow') {
-          for (let i = 0; i < weatherParticles.length; i++) {
-            const p = weatherParticles[i];
-            p.phase += p.swaySpeed;
-            p.y += p.vy;
-            p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
-
-            if (p.y > h + 12) {
-              p.y = -10;
-              p.x = Math.random() * w;
-            }
-            if (p.x > w + 12) p.x = -10;
-            if (p.x < -12) p.x = w + 10;
-
-            // Fast GPU-friendly snowflake rendering (no per-frame gradient allocations)
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-            ctx.fill();
-            ctx.lineWidth = 0.7;
-            ctx.strokeStyle = `rgba(125, 211, 252, ${p.alpha * 0.65})`;
-            ctx.stroke();
-          }
-        } else if (activeWeatherMode === 'rain') {
-          ctx.save();
-          ctx.lineCap = 'round';
-          for (let i = 0; i < weatherParticles.length; i++) {
-            const p = weatherParticles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x + p.vx * 1.35, p.y + p.len);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${p.alpha})`;
-            ctx.lineWidth = p.thickness;
-            ctx.stroke();
-
-            if (p.y > h - 8) {
-              if (Math.random() < 0.35 && weatherSplashes.length < 45) {
-                weatherSplashes.push({
-                  x: p.x,
-                  y: h - 4 - Math.random() * 10,
-                  r: 1,
-                  maxR: 6 + Math.random() * 8,
-                  alpha: 0.55
-                });
-              }
-              p.y = -20;
-              p.x = Math.random() * (w + 120);
-            }
-            if (p.x < -30) {
-              p.x = w + 20;
-            }
-          }
-
-          // Render raindrop splashes
-          for (let j = weatherSplashes.length - 1; j >= 0; j--) {
-            const s = weatherSplashes[j];
-            s.r += 0.55;
-            s.alpha -= 0.035;
-            if (s.alpha <= 0 || s.r >= s.maxR) {
-              weatherSplashes.splice(j, 1);
-              continue;
-            }
-            ctx.beginPath();
-            ctx.ellipse(s.x, s.y, s.r * 1.6, s.r * 0.45, 0, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${s.alpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-          ctx.restore();
-        } else if (activeWeatherMode === 'sun') {
-          for (let i = 0; i < weatherParticles.length; i++) {
-            const p = weatherParticles[i];
-            p.phase += 0.025;
-            p.x += p.vx + Math.cos(p.phase) * 0.25;
-            p.y += p.vy;
-
-            if (p.y < -15) {
-              p.y = h + 10;
-              p.x = Math.random() * w;
-            }
-
-            const pulseAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
-            ctx.beginPath();
-            ctx.fillStyle = `rgba(251, 191, 36, ${pulseAlpha * 0.75})`;
-            ctx.arc(p.x, p.y, p.r * 1.4, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        weatherAnimFrameId = requestAnimationFrame(renderWeatherFrame);
-      }
-
-      function startOrStopWeatherLoop() {
-        if (weatherAnimFrameId) {
-          cancelAnimationFrame(weatherAnimFrameId);
-          weatherAnimFrameId = null;
-        }
-        activeWeatherMode = 'off';
-        storeSettings.weatherMode = 'off';
-        weatherParticles = [];
-        weatherSplashes = [];
-        updateWeatherButtonsUI();
-      }
-
-      function setWeatherMode(mode, shouldSave = true, isFromAutoSync = false) {
-        const validModes = ['sun', 'rain', 'snow', 'off'];
-        activeWeatherMode = validModes.includes(mode) ? mode : 'off';
-        storeSettings.weatherMode = activeWeatherMode;
-        if (!isFromAutoSync) {
-          storeSettings.weatherAutoSync = false;
-        }
-        isWeatherExplicitlySetByUser = true;
-        try {
-          localStorage.setItem('vv_weather_user_set', '1');
-        } catch (e) { }
-        startOrStopWeatherLoop();
-        if (shouldSave) {
-          saveStateEverywhere();
-          const labels = {
-            sun: '☀️ ჩაირთო მზიანი ამინდი საიტზე!',
-            rain: '🌧️ ჩაირთო წვიმის ეფექტი საიტზე!',
-            snow: '❄️ ჩაირთო თოვლის ეფექტი საიტზე!',
-            off: '🌤️ ამინდის ეფექტი გამოირთო.'
-          };
-          showCpToast(labels[activeWeatherMode] || 'ამინდი განახლდა!');
-        }
-      }
-
-      function syncSiteWeatherWithLiveForecast(showNotification = false) {
-        if (!storeSettings.weatherAutoSync) return;
-        const code = cachedWeatherData && cachedWeatherData.code !== undefined ? cachedWeatherData.code : 0;
-        const temp = cachedWeatherData && cachedWeatherData.temp !== undefined ? cachedWeatherData.temp : 18;
-        const mappedMode = mapForecastCodeToSiteWeatherMode(code, temp);
-        isWeatherExplicitlySetByUser = true;
-        try {
-          localStorage.setItem('vv_weather_user_set', '1');
-        } catch (e) { }
-        if (activeWeatherMode !== mappedMode || !weatherAnimFrameId) {
-          activeWeatherMode = mappedMode;
-          storeSettings.weatherMode = mappedMode;
-          startOrStopWeatherLoop();
-        } else {
-          updateWeatherButtonsUI();
-        }
-        if (showNotification) {
-          const modeNames = {
-            sun: '☀️ მზე',
-            rain: '🌧️ წვიმა',
-            snow: '❄️ თოვლი'
-          };
-          const msg = `🔄 ჩაირთო ავტომატური ამინდი პროგნოზის მიხედვით: ${modeNames[mappedMode] || '☀️ მზე'}`;
-          showCpToast(msg);
-          if (typeof showWishlistToast === 'function') {
-            showWishlistToast(msg);
-          }
-        }
-      }
-
-      function toggleWeatherAutoSync(forceState) {
-        const nextState = typeof forceState === 'boolean' ? forceState : !storeSettings.weatherAutoSync;
-        storeSettings.weatherAutoSync = nextState;
-        if (nextState) {
-          syncSiteWeatherWithLiveForecast(true);
-          saveStateEverywhere({ immediate: true });
-        } else {
-          setWeatherMode('off', false, true);
-          storeSettings.weatherAutoSync = false;
-          updateWeatherButtonsUI();
-          saveStateEverywhere({ immediate: true });
-          const offMsg = '🌤️ ავტომატური ამინდის სინქრონიზაცია გამოირთო';
-          showCpToast(offMsg);
-          if (typeof showWishlistToast === 'function') {
-            showWishlistToast(offMsg);
-          }
-        }
-      }
-
-      function setWeatherIntensity(val, shouldSave = true) {
-        activeWeatherIntensity = Math.max(15, Math.min(100, Number(val) || 65));
-        storeSettings.weatherIntensity = activeWeatherIntensity;
-        createWeatherParticles();
-        updateWeatherButtonsUI();
-        if (shouldSave) {
-          saveStateEverywhere();
-        }
-      }
-
-      function syncWeatherStateFromSettings() {
-        if (storeSettings.weatherAutoSync) {
-          syncSiteWeatherWithLiveForecast(false);
-          return;
-        }
-        if (!isWeatherExplicitlySetByUser) {
-          storeSettings.weatherMode = 'off';
-        }
-        const nextMode = isWeatherExplicitlySetByUser ? (storeSettings.weatherMode || 'off') : 'off';
-        const nextInt = Number(storeSettings.weatherIntensity ?? 65);
-        if (nextMode !== activeWeatherMode || nextInt !== activeWeatherIntensity || !weatherAnimFrameId) {
-          activeWeatherMode = nextMode;
-          activeWeatherIntensity = nextInt;
-          startOrStopWeatherLoop();
-        } else {
-          updateWeatherButtonsUI();
-        }
-      }
-
-      document.addEventListener('click', (e) => {
-        const autoSyncBtn = e.target.closest('[data-weather-auto-sync-btn]');
-        if (autoSyncBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          toggleWeatherAutoSync();
-          return;
-        }
-        const weatherBtn = e.target.closest('[data-weather-btn]');
-        if (weatherBtn) {
-          const mode = weatherBtn.getAttribute('data-weather-btn');
-          setWeatherMode(mode, true, false);
-        }
-      });
-
-      if (toolbarWeatherSlider) {
-        toolbarWeatherSlider.addEventListener('input', (e) => {
-          setWeatherIntensity(e.target.value, true);
-        });
-      }
-      if (cpWeatherSlider) {
-        cpWeatherSlider.addEventListener('input', (e) => {
-          setWeatherIntensity(e.target.value, true);
-        });
-      }
 
       // =========================================================================
       // LIVE ON-PAGE VISUAL TEXT EDITOR (✏️ ტექსტების ხელით ჩასწორება პირდაპირ საიტზე)
@@ -19066,1732 +16898,6 @@
         });
       }
 
-      // =========================================================================
-      // UNIVERSAL MICROSOFT WORD TEXT FORMATTING ENGINE
-      // (Numeric Font Size Dropdown 8..72, A+/A-, Bold B, Prominent Word Underline U)
-      // =========================================================================
-      let activeWordTargetKey = 'id:header-brand-name';
-      let activeWordSelectedSubstring = '';
-      let activeWordTargetLabel = 'მთავარი სათაური';
-      let activeWordUnderlineColor = '';
-
-      const WORD_PRESET_TARGETS = {
-        'id:header-brand-name': { selector: '#header-brand-name', label: 'მთავარი სათაური („იყიდება საინტერესო ნივთები“)' },
-        'id:header-phone-under-brand': { selector: '#header-phone-under-brand', label: 'ტელეფონის ნომერი სათაურის ქვეშ' },
-        'sel:#live-info-banner [data-lb-chip-id]': { selector: '#live-info-banner [data-lb-chip-id]', label: 'საათის და ამინდის ზოლის წარწერები' },
-        'sel:.category-tab-btn': { selector: '.category-tab-btn', label: 'კატეგორიის გრაფების ღილაკები' },
-        'id:fb-banner-title': { selector: '#fb-banner-title', label: 'Facebook ბანერის სათაური' },
-        'id:fb-banner-subtitle': { selector: '#fb-banner-subtitle', label: 'Facebook ბანერის აღწერა' },
-        'id:catalog-heading-title': { selector: '#catalog-heading-title', label: 'კატალოგის სათაური' },
-        'sel:.card-title-el': { selector: '.card-title-el', label: 'პროდუქტის ბარათების სათაურები' },
-        'sel:.card-meta-el': { selector: '.card-meta-el', label: 'პროდუქტის ბარათების მოკლე აღწერა' },
-        'sel:.card-new-price-el': { selector: '.card-new-price-el', label: 'პროდუქტის ბარათების ფასები' },
-        'id:modal-product-title': { selector: '#modal-product-title', label: 'გახსნილი პროდუქტის სათაური' },
-        'id:modal-product-desc': { selector: '#modal-product-desc', label: 'გახსნილი პროდუქტის სრული აღწერა' },
-        'id:modal-new-price': { selector: '#modal-new-price', label: 'გახსნილი პროდუქტის ფასი' },
-        'sel:#service-cards-grid h3, #service-cards-grid p': { selector: '#service-cards-grid h3, #service-cards-grid p', label: 'მიწოდების და გარანტიის ტექსტები' }
-      };
-
-      const INPUT_TO_PREVIEW_TARGET_MAP = {
-        'mie-name': { key: 'id:modal-product-title', label: 'პროდუქტის სათაური' },
-        'mie-short-meta': { key: 'id:modal-sku-caption', label: 'პროდუქტის მოკლე აღწერა' },
-        'mie-desc': { key: 'id:modal-product-desc', label: 'პროდუქტის სრული აღწერა' },
-        'mie-new-price': { key: 'id:modal-new-price', label: 'პროდუქტის ახალი ფასი' },
-        'mie-old-price': { key: 'id:modal-old-price', label: 'პროდუქტის ძველი ფასი' },
-        'mie-badge': { key: 'sel:.card-badge-el', label: 'პროდუქტის ბეიჯი / წარწერა' },
-        'cp-prod-name': { key: 'sel:.card-title-el', label: 'პროდუქტის სათაური' },
-        'cp-prod-short-meta': { key: 'sel:.card-meta-el', label: 'პროდუქტის მოკლე აღწერა' },
-        'cp-prod-desc': { key: 'id:modal-product-desc', label: 'პროდუქტის სრული აღწერა' },
-        'cp-prod-new-price': { key: 'sel:.card-new-price-el', label: 'პროდუქტის ფასი' },
-        'cp-set-brand': { key: 'id:header-brand-name', label: 'მთავარი სათაური' },
-        'cp-set-catalog-title': { key: 'id:catalog-heading-title', label: 'კატალოგის სათაური' }
-      };
-
-      function ensureWordFormattingObjects() {
-        if (!storeSettings.wordElementStyles || typeof storeSettings.wordElementStyles !== 'object') {
-          storeSettings.wordElementStyles = {};
-        }
-        if (!storeSettings.wordSubstringsMap || typeof storeSettings.wordSubstringsMap !== 'object') {
-          storeSettings.wordSubstringsMap = {};
-        }
-      }
-
-      function resolveElementsForWordTargetKey(targetKey) {
-        if (!targetKey) return [];
-        if (WORD_PRESET_TARGETS[targetKey]) {
-          return Array.from(document.querySelectorAll(WORD_PRESET_TARGETS[targetKey].selector));
-        }
-        if (targetKey.startsWith('id:')) {
-          const id = targetKey.slice(3);
-          const el = document.getElementById(id);
-          return el ? [el] : [];
-        }
-        if (targetKey.startsWith('lb:')) {
-          const lbId = targetKey.slice(3);
-          return Array.from(document.querySelectorAll(`[data-lb-chip-id="${CSS.escape ? CSS.escape(lbId) : lbId}"]`));
-        }
-        if (targetKey.startsWith('cat:')) {
-          const catId = targetKey.slice(4);
-          const el = document.getElementById(`cat-btn-${catId}`);
-          return el ? [el] : [];
-        }
-        if (targetKey.startsWith('sel:')) {
-          const sel = targetKey.slice(4);
-          try {
-            return Array.from(document.querySelectorAll(sel));
-          } catch (e) {
-            return [];
-          }
-        }
-        return [];
-      }
-
-      function unwrapWordInlineSpans(rootEl) {
-        if (!rootEl) return;
-        const spans = rootEl.querySelectorAll('span.word-inline-fmt');
-        if (spans.length === 0) return;
-        spans.forEach((sp) => {
-          const parent = sp.parentNode;
-          if (!parent) return;
-          while (sp.firstChild) {
-            parent.insertBefore(sp.firstChild, sp);
-          }
-          parent.removeChild(sp);
-          parent.normalize();
-        });
-      }
-
-      function applySubstringFormattingOnElement(rootEl, rulesList) {
-        if (!rootEl || !Array.isArray(rulesList) || rulesList.length === 0) return;
-        unwrapWordInlineSpans(rootEl);
-
-        const validRules = rulesList.filter(
-          (r) => r && r.word && String(r.word).trim().length > 0 && (r.fontSize || r.isBold || r.isUnderline)
-        );
-        if (validRules.length === 0) return;
-
-        validRules.forEach((rule) => {
-          const targetWord = String(rule.word).trim();
-          if (!targetWord) return;
-
-          const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
-            acceptNode(node) {
-              if (!node.nodeValue || !node.nodeValue.includes(targetWord)) {
-                return NodeFilter.FILTER_REJECT;
-              }
-              const p = node.parentElement;
-              if (!p) return NodeFilter.FILTER_REJECT;
-              const tag = p.tagName;
-              if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') {
-                return NodeFilter.FILTER_REJECT;
-              }
-              if (p.closest('.owner-only-admin-el')) {
-                return NodeFilter.FILTER_REJECT;
-              }
-              return NodeFilter.FILTER_ACCEPT;
-            }
-          });
-
-          const textNodes = [];
-          let current;
-          while ((current = walker.nextNode())) {
-            textNodes.push(current);
-          }
-
-          textNodes.forEach((tNode) => {
-            let workNode = tNode;
-            let safety = 0;
-            while (workNode && workNode.nodeValue && safety < 25) {
-              safety++;
-              const idx = workNode.nodeValue.indexOf(targetWord);
-              if (idx === -1) break;
-
-              const matchedNode = workNode.splitText(idx);
-              workNode = matchedNode.splitText(targetWord.length);
-
-              const existingParent = matchedNode.parentElement;
-              if (
-                existingParent &&
-                existingParent.classList.contains('word-inline-fmt') &&
-                existingParent.textContent === targetWord
-              ) {
-                if (rule.fontSize && Number(rule.fontSize) >= 8) {
-                  existingParent.style.fontSize = `${Number(rule.fontSize)}px`;
-                }
-                if (rule.isBold !== undefined) {
-                  existingParent.setAttribute('data-word-b', rule.isBold ? '1' : '0');
-                  existingParent.style.fontWeight = rule.isBold ? '900' : '';
-                }
-                if (rule.isUnderline !== undefined) {
-                  existingParent.setAttribute('data-word-u', rule.isUnderline ? '1' : '0');
-                  if (rule.underlineColor) {
-                    existingParent.style.setProperty('--word-u-color', rule.underlineColor);
-                  }
-                }
-              } else {
-                const span = document.createElement('span');
-                span.className = 'word-inline-fmt';
-                if (rule.fontSize && Number(rule.fontSize) >= 8) {
-                  span.style.fontSize = `${Number(rule.fontSize)}px`;
-                  span.style.lineHeight = '1.2';
-                }
-                if (rule.isBold) {
-                  span.setAttribute('data-word-b', '1');
-                }
-                if (rule.isUnderline) {
-                  span.setAttribute('data-word-u', '1');
-                  if (rule.underlineColor) {
-                    span.style.setProperty('--word-u-color', rule.underlineColor);
-                  }
-                }
-                matchedNode.parentNode.insertBefore(span, matchedNode);
-                span.appendChild(matchedNode);
-              }
-            }
-          });
-        });
-      }
-
-      function applyElementStyleObjectToNode(el, styleObj) {
-        if (!el) return;
-        if (!styleObj || (!styleObj.fontSize && !styleObj.isBold && !styleObj.isUnderline)) {
-          if (el.dataset.wordStyled === '1') {
-            el.style.removeProperty('font-size');
-            el.style.removeProperty('font-weight');
-            el.style.removeProperty('text-decoration-line');
-            el.style.removeProperty('text-decoration-thickness');
-            el.style.removeProperty('text-underline-offset');
-            el.style.removeProperty('text-decoration-color');
-            el.classList.remove('word-bold-active', 'word-underline-active');
-            delete el.dataset.wordStyled;
-          }
-          return;
-        }
-
-        el.dataset.wordStyled = '1';
-        if (styleObj.fontSize && Number(styleObj.fontSize) >= 8) {
-          el.style.setProperty('font-size', `${Number(styleObj.fontSize)}px`, 'important');
-          el.style.setProperty('line-height', '1.28', 'important');
-        } else {
-          el.style.removeProperty('font-size');
-        }
-
-        if (styleObj.isBold) {
-          el.classList.add('word-bold-active');
-          el.style.setProperty('font-weight', '900', 'important');
-        } else {
-          el.classList.remove('word-bold-active');
-          el.style.removeProperty('font-weight');
-        }
-
-        if (styleObj.isUnderline) {
-          el.classList.add('word-underline-active');
-          if (styleObj.underlineColor) {
-            el.style.setProperty('--word-u-color', styleObj.underlineColor);
-            el.style.setProperty('text-decoration-color', styleObj.underlineColor, 'important');
-          } else {
-            el.style.removeProperty('--word-u-color');
-            el.style.removeProperty('text-decoration-color');
-          }
-        } else {
-          el.classList.remove('word-underline-active');
-          el.style.removeProperty('text-decoration-line');
-          el.style.removeProperty('text-decoration-thickness');
-          el.style.removeProperty('text-underline-offset');
-          el.style.removeProperty('text-decoration-color');
-        }
-      }
-
-      function applyWordFormattingToDOM() {
-        ensureWordFormattingObjects();
-
-        // 1. Apply element-level styles
-        Object.keys(storeSettings.wordElementStyles).forEach((targetKey) => {
-          if (targetKey === 'id:modal-product-desc') return;
-          const styleObj = storeSettings.wordElementStyles[targetKey];
-          const nodes = resolveElementsForWordTargetKey(targetKey);
-          nodes.forEach((node) => applyElementStyleObjectToNode(node, styleObj));
-        });
-
-        // 2. Apply single-word / substring styles
-        Object.keys(storeSettings.wordSubstringsMap).forEach((targetKey) => {
-          const rulesList = storeSettings.wordSubstringsMap[targetKey];
-          const nodes = resolveElementsForWordTargetKey(targetKey);
-          nodes.forEach((node) => applySubstringFormattingOnElement(node, rulesList));
-        });
-      }
-
-      function getCurrentTargetFormattingState() {
-        ensureWordFormattingObjects();
-
-        // Check if activeWordTargetKey is a category or live banner item
-        if (activeWordTargetKey.startsWith('cat:') && !activeWordSelectedSubstring) {
-          const catId = activeWordTargetKey.slice(4);
-          const st = getCategoryColorsById(catId);
-          return {
-            fontSize: st.fontSize || 14,
-            isBold: Boolean(st.isBold),
-            isUnderline: Boolean(st.isUnderline),
-            underlineColor: activeWordUnderlineColor || ''
-          };
-        }
-        if (activeWordTargetKey.startsWith('lb:') && !activeWordSelectedSubstring) {
-          const lbId = activeWordTargetKey.slice(3);
-          const items = ensureLiveBannerItems();
-          const found = items.find((it) => it.id === lbId);
-          if (found) {
-            return {
-              fontSize: Number(found.fontSize) || 13,
-              isBold: Boolean(found.isBold),
-              isUnderline: Boolean(found.isUnderline),
-              underlineColor: activeWordUnderlineColor || ''
-            };
-          }
-        }
-
-        if (activeWordSelectedSubstring) {
-          const list = storeSettings.wordSubstringsMap[activeWordTargetKey] || [];
-          const rule = list.find((r) => r && r.word === activeWordSelectedSubstring);
-          if (rule) {
-            return {
-              fontSize: Number(rule.fontSize) || getComputedFontSizeForTarget(activeWordTargetKey),
-              isBold: Boolean(rule.isBold),
-              isUnderline: Boolean(rule.isUnderline),
-              underlineColor: rule.underlineColor || activeWordUnderlineColor || ''
-            };
-          }
-        }
-
-        const elStyle = storeSettings.wordElementStyles[activeWordTargetKey];
-        if (elStyle) {
-          return {
-            fontSize: Number(elStyle.fontSize) || getComputedFontSizeForTarget(activeWordTargetKey),
-            isBold: Boolean(elStyle.isBold),
-            isUnderline: Boolean(elStyle.isUnderline),
-            underlineColor: elStyle.underlineColor || activeWordUnderlineColor || ''
-          };
-        }
-
-        return {
-          fontSize: getComputedFontSizeForTarget(activeWordTargetKey),
-          isBold: false,
-          isUnderline: false,
-          underlineColor: activeWordUnderlineColor || ''
-        };
-      }
-
-      function getComputedFontSizeForTarget(targetKey) {
-        const nodes = resolveElementsForWordTargetKey(targetKey);
-        if (nodes.length > 0) {
-          try {
-            const px = parseFloat(window.getComputedStyle(nodes[0]).fontSize);
-            if (px && !isNaN(px)) return Math.round(px);
-          } catch (e) { }
-        }
-        return 16;
-      }
-
-      function syncAllWordToolbarsUI() {
-        const state = getCurrentTargetFormattingState();
-        const nearestSize =
-          WORD_FONT_SIZES_LIST.reduce((prev, curr) =>
-            Math.abs(curr - state.fontSize) < Math.abs(prev - state.fontSize) ? curr : prev
-          ) || 16;
-
-        const topPresetSel = document.getElementById('word-toolbar-target-preset');
-        if (topPresetSel && WORD_PRESET_TARGETS[activeWordTargetKey]) {
-          topPresetSel.value = activeWordTargetKey;
-        }
-
-        const displayBadgeText = activeWordSelectedSubstring
-          ? `სიტყვა: „${activeWordSelectedSubstring.slice(0, 24)}“ (${activeWordTargetLabel})`
-          : activeWordTargetLabel || 'მთავარი სათაური';
-
-        document.querySelectorAll('[data-word-toolbar-instance="1"], #floating-word-mini-toolbar').forEach((bar) => {
-          const badge = bar.querySelector('[data-word-target-badge]');
-          if (badge) {
-            badge.textContent = displayBadgeText;
-          }
-          const sizeSel = bar.querySelector('[data-word-font-size-select], [data-word-size-select]');
-          if (sizeSel) {
-            sizeSel.value = String(nearestSize);
-          }
-          const boldBtn = bar.querySelector('[data-word-cmd="toggle-bold"], [data-word-toggle-bold]');
-          if (boldBtn) {
-            if (state.isBold) {
-              boldBtn.classList.add('bg-amber-400', 'text-zinc-950', 'ring-2', 'ring-amber-300');
-              boldBtn.classList.remove('text-white', 'text-zinc-900');
-            } else {
-              boldBtn.classList.remove('bg-amber-400', 'text-zinc-950', 'ring-2', 'ring-amber-300');
-            }
-          }
-          const underBtn = bar.querySelector('[data-word-cmd="toggle-underline"], [data-word-toggle-underline]');
-          if (underBtn) {
-            if (state.isUnderline) {
-              underBtn.classList.add('bg-amber-400', 'text-zinc-950', 'ring-2', 'ring-amber-300');
-              underBtn.classList.remove('text-white', 'text-zinc-900');
-            } else {
-              underBtn.classList.remove('bg-amber-400', 'text-zinc-950', 'ring-2', 'ring-amber-300');
-            }
-          }
-        });
-      }
-
-      function updateWordFormattingState(changes = {}) {
-        ensureWordFormattingObjects();
-        const current = getCurrentTargetFormattingState();
-
-        if (changes.reset) {
-          if (activeWordSelectedSubstring && storeSettings.wordSubstringsMap[activeWordTargetKey]) {
-            storeSettings.wordSubstringsMap[activeWordTargetKey] = storeSettings.wordSubstringsMap[
-              activeWordTargetKey
-            ].filter((r) => r && r.word !== activeWordSelectedSubstring);
-            activeWordSelectedSubstring = '';
-          } else {
-            delete storeSettings.wordElementStyles[activeWordTargetKey];
-            delete storeSettings.wordSubstringsMap[activeWordTargetKey];
-            if (activeWordTargetKey.startsWith('cat:')) {
-              setCustomStoreCategoryColor(activeWordTargetKey.slice(4), { reset: true });
-            } else if (activeWordTargetKey.startsWith('lb:')) {
-              setLiveBannerItemColor(activeWordTargetKey.slice(3), { reset: true });
-            }
-          }
-          const nodes = resolveElementsForWordTargetKey(activeWordTargetKey);
-          nodes.forEach((n) => {
-            unwrapWordInlineSpans(n);
-            applyElementStyleObjectToNode(n, null);
-          });
-          applyWordFormattingToDOM();
-          syncAllWordToolbarsUI();
-          saveStateEverywhere({ immediate: true });
-          showWishlistToast('↺ ტექსტის შრიფტი და ხაზი დაუბრუნდა საწყის ზომას');
-          return;
-        }
-
-        const nextFontSize =
-          changes.fontSize !== undefined ? Number(changes.fontSize) || 0 : Number(current.fontSize) || 0;
-        const nextBold = changes.isBold !== undefined ? Boolean(changes.isBold) : Boolean(current.isBold);
-        const nextUnderline =
-          changes.isUnderline !== undefined ? Boolean(changes.isUnderline) : Boolean(current.isUnderline);
-        const nextUnderlineColor =
-          changes.underlineColor !== undefined
-            ? String(changes.underlineColor || '').trim()
-            : current.underlineColor || '';
-
-        if (changes.underlineColor !== undefined) {
-          activeWordUnderlineColor = nextUnderlineColor;
-        }
-
-        // Case 1: Specific word / substring is selected
-        if (activeWordSelectedSubstring && activeWordSelectedSubstring.trim().length > 0) {
-          const cleanWord = activeWordSelectedSubstring.trim();
-          if (!Array.isArray(storeSettings.wordSubstringsMap[activeWordTargetKey])) {
-            storeSettings.wordSubstringsMap[activeWordTargetKey] = [];
-          }
-          const list = storeSettings.wordSubstringsMap[activeWordTargetKey];
-          const existingIdx = list.findIndex((r) => r && r.word === cleanWord);
-          const updatedRule = {
-            word: cleanWord,
-            fontSize: nextFontSize,
-            isBold: nextBold,
-            isUnderline: nextUnderline,
-            underlineColor: nextUnderlineColor
-          };
-          if (existingIdx !== -1) {
-            list[existingIdx] = updatedRule;
-          } else {
-            list.push(updatedRule);
-          }
-          applyWordFormattingToDOM();
-          syncAllWordToolbarsUI();
-          saveStateEverywhere({ immediate: true });
-          return;
-        }
-
-        // Case 2: Category button whole element
-        if (activeWordTargetKey.startsWith('cat:')) {
-          const catId = activeWordTargetKey.slice(4);
-          setCustomStoreCategoryColor(catId, {
-            fontSize: nextFontSize,
-            isBold: nextBold,
-            isUnderline: nextUnderline
-          });
-        }
-
-        // Case 3: Live Banner chip whole element
-        if (activeWordTargetKey.startsWith('lb:')) {
-          const lbId = activeWordTargetKey.slice(3);
-          setLiveBannerItemColor(lbId, {
-            fontSize: nextFontSize,
-            isBold: nextBold,
-            isUnderline: nextUnderline
-          });
-        }
-
-        // Case 4: Generic element or preset selector
-        storeSettings.wordElementStyles[activeWordTargetKey] = {
-          fontSize: nextFontSize,
-          isBold: nextBold,
-          isUnderline: nextUnderline,
-          underlineColor: nextUnderlineColor
-        };
-
-        applyWordFormattingToDOM();
-        syncAllWordToolbarsUI();
-        saveStateEverywhere({ immediate: true });
-      }
-
-      function handleWordFormatCommand(cmd, value) {
-        const cur = getCurrentTargetFormattingState();
-        if (cmd === 'font-size') {
-          const sz = Number(value) || 16;
-          updateWordFormattingState({ fontSize: sz });
-        } else if (cmd === 'size-up' || cmd === 'size-down') {
-          const dir = cmd === 'size-up' ? 1 : -1;
-          const curSz = Number(cur.fontSize) || 16;
-          const idx = WORD_FONT_SIZES_LIST.findIndex((s) => s >= curSz);
-          const baseIdx = idx === -1 ? WORD_FONT_SIZES_LIST.length - 1 : idx;
-          const nextIdx = Math.max(0, Math.min(WORD_FONT_SIZES_LIST.length - 1, baseIdx + dir));
-          updateWordFormattingState({ fontSize: WORD_FONT_SIZES_LIST[nextIdx] });
-        } else if (cmd === 'toggle-bold') {
-          updateWordFormattingState({ isBold: !cur.isBold });
-        } else if (cmd === 'toggle-underline') {
-          updateWordFormattingState({ isUnderline: !cur.isUnderline });
-        } else if (cmd === 'underline-color') {
-          updateWordFormattingState({ isUnderline: true, underlineColor: value });
-        } else if (cmd === 'reset-word-fmt') {
-          updateWordFormattingState({ reset: true });
-        }
-      }
-
-      function identifyTargetKeyAndLabelFromElement(el) {
-        if (!el || el.nodeType !== 1) return null;
-        if (
-          el.closest('[data-word-toolbar-instance="1"]') ||
-          el.closest('#floating-word-mini-toolbar') ||
-          el.closest('#owner-admin-toolbar-row')
-        ) {
-          return null;
-        }
-
-        // Check if inside an input or textarea with mapped preview target
-        const inputEl = el.closest('input[type="text"], input[type="number"], textarea');
-        if (inputEl) {
-          if (inputEl.id && INPUT_TO_PREVIEW_TARGET_MAP[inputEl.id]) {
-            return INPUT_TO_PREVIEW_TARGET_MAP[inputEl.id];
-          }
-          if (inputEl.hasAttribute('data-cat-rename-id')) {
-            const catId = inputEl.getAttribute('data-cat-rename-id');
-            return { key: `cat:${catId}`, label: `გრაფა: ${inputEl.value || catId}` };
-          }
-          if (inputEl.hasAttribute('data-lb-item-text')) {
-            const lbId = inputEl.getAttribute('data-lb-item-text');
-            return { key: `lb:${lbId}`, label: `ზედა ზოლის წარწერა: ${inputEl.value || lbId}` };
-          }
-          if (inputEl.hasAttribute('data-mie-spec-label') || inputEl.hasAttribute('data-mie-spec-value') || inputEl.hasAttribute('data-spec-label') || inputEl.hasAttribute('data-spec-value')) {
-            return { key: 'sel:#modal-specs-grid div', label: 'ტექნიკური მახასიათებლები' };
-          }
-        }
-
-        // Check Live Banner chip
-        const lbChip = el.closest('[data-lb-chip-id]');
-        if (lbChip) {
-          const lbId = lbChip.getAttribute('data-lb-chip-id');
-          return {
-            key: `lb:${lbId}`,
-            label: `საათის ზოლი: ${(lbChip.textContent || '').trim().slice(0, 22)}`
-          };
-        }
-
-        // Check Category Tab Button
-        const catBtn = el.closest('.category-tab-btn[data-category]');
-        if (catBtn) {
-          const catId = catBtn.getAttribute('data-category');
-          return {
-            key: `cat:${catId}`,
-            label: `კატეგორია: ${(catBtn.textContent || '').trim().slice(0, 22)}`
-          };
-        }
-
-        // Check Product Card elements
-        if (el.closest('.card-title-el')) {
-          return { key: 'sel:.card-title-el', label: 'პროდუქტის ბარათების სათაურები' };
-        }
-        if (el.closest('.card-meta-el')) {
-          return { key: 'sel:.card-meta-el', label: 'პროდუქტის ბარათების მოკლე აღწერა' };
-        }
-        if (el.closest('.card-new-price-el')) {
-          return { key: 'sel:.card-new-price-el', label: 'პროდუქტის ბარათების ფასები' };
-        }
-        if (el.closest('.card-badge-el')) {
-          return { key: 'sel:.card-badge-el', label: 'პროდუქტის ბეიჯი' };
-        }
-
-        // Check element with ID (or ancestor with ID)
-        const textContainer = el.closest('h1, h2, h3, h4, p, span, a, button, label, div[id]');
-        if (textContainer) {
-          if (textContainer.id && textContainer.id !== 'app' && textContainer.id !== 'main-catalog-content') {
-            return {
-              key: `id:${textContainer.id}`,
-              label: (textContainer.textContent || '').trim().slice(0, 26) || textContainer.id
-            };
-          }
-          const parentWithId = textContainer.closest('[id]');
-          if (
-            parentWithId &&
-            parentWithId.id &&
-            parentWithId.id !== 'product-grid' &&
-            parentWithId.id !== 'product-modal-backdrop' &&
-            parentWithId.id !== 'control-panel-backdrop' &&
-            parentWithId.id !== 'home-movable-sections-container'
-          ) {
-            return {
-              key: `id:${parentWithId.id}`,
-              label: (textContainer.textContent || '').trim().slice(0, 26) || parentWithId.id
-            };
-          }
-        }
-
-        return null;
-      }
-
-      // Bind all Word Formatting Toolbars ([data-word-toolbar-instance="1"] and #floating-word-mini-toolbar)
-      const floatingWordMiniToolbar = document.getElementById('floating-word-mini-toolbar');
-      const closeFloatingWordToolbarBtn = document.getElementById('close-floating-word-toolbar-btn');
-      if (closeFloatingWordToolbarBtn && floatingWordMiniToolbar) {
-        closeFloatingWordToolbarBtn.addEventListener('click', () => {
-          floatingWordMiniToolbar.classList.add('hidden');
-        });
-      }
-
-      const topWordTargetPresetSel = document.getElementById('word-toolbar-target-preset');
-      if (topWordTargetPresetSel) {
-        topWordTargetPresetSel.addEventListener('change', () => {
-          const val = topWordTargetPresetSel.value;
-          if (val && WORD_PRESET_TARGETS[val]) {
-            activeWordTargetKey = val;
-            activeWordSelectedSubstring = '';
-            activeWordTargetLabel = WORD_PRESET_TARGETS[val].label;
-            syncAllWordToolbarsUI();
-          }
-        });
-      }
-
-      document.querySelectorAll('[data-word-toolbar-instance="1"], #floating-word-mini-toolbar').forEach((bar) => {
-        // Prevent losing text selection when clicking toolbar buttons
-        bar.addEventListener('mousedown', (e) => {
-          if (e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT') {
-            e.preventDefault();
-          }
-        });
-
-        const sizeSel = bar.querySelector('[data-word-font-size-select], [data-word-size-select]');
-        if (sizeSel) {
-          sizeSel.addEventListener('change', (e) => {
-            if (!e.target.value) {
-              handleWordFormatCommand('reset-word-fmt');
-            } else {
-              handleWordFormatCommand('font-size', e.target.value);
-            }
-          });
-        }
-
-        bar.addEventListener('click', (e) => {
-          const cmdBtn = e.target.closest('[data-word-cmd]');
-          if (cmdBtn) {
-            const cmd = cmdBtn.getAttribute('data-word-cmd');
-            handleWordFormatCommand(cmd);
-            return;
-          }
-          const stepBtn = e.target.closest('[data-word-size-step]');
-          if (stepBtn) {
-            const dir = Number(stepBtn.getAttribute('data-word-size-step')) || 0;
-            handleWordFormatCommand(dir > 0 ? 'size-up' : 'size-down');
-            return;
-          }
-          const boldBtn = e.target.closest('[data-word-toggle-bold]');
-          if (boldBtn) {
-            handleWordFormatCommand('toggle-bold');
-            return;
-          }
-          const underBtn = e.target.closest('[data-word-toggle-underline]');
-          if (underBtn) {
-            handleWordFormatCommand('toggle-underline');
-            return;
-          }
-          const resetBtn = e.target.closest('[data-word-reset-fmt]');
-          if (resetBtn) {
-            handleWordFormatCommand('reset-word-fmt');
-            return;
-          }
-          const uColBtn = e.target.closest('[data-word-u-color]');
-          if (uColBtn) {
-            const col = uColBtn.getAttribute('data-word-u-color') || '';
-            handleWordFormatCommand('underline-color', col);
-          }
-        });
-      });
-
-      function showFloatingWordToolbarNearRect(rect) {
-        if (!floatingWordMiniToolbar || document.body.classList.contains('customer-view-mode')) return;
-        if (!rect || (rect.width === 0 && rect.height === 0)) return;
-        floatingWordMiniToolbar.classList.remove('hidden');
-        const tbWidth = floatingWordMiniToolbar.offsetWidth || 320;
-        const tbHeight = floatingWordMiniToolbar.offsetHeight || 48;
-        let left = rect.left + rect.width / 2 - tbWidth / 2;
-        let top = rect.top - tbHeight - 10;
-        if (top < 8) {
-          top = rect.bottom + 10;
-        }
-        left = Math.max(8, Math.min((window.innerWidth || 1024) - tbWidth - 8, left));
-        floatingWordMiniToolbar.style.left = `${Math.round(left)}px`;
-        floatingWordMiniToolbar.style.top = `${Math.round(top)}px`;
-      }
-
-      // Detect text selection in inputs/textareas OR on page elements (when Live Edit is active)
-      document.addEventListener('mouseup', (e) => {
-        if (document.body.classList.contains('customer-view-mode')) return;
-        if (e.target.closest('[data-word-toolbar-instance="1"]') || e.target.closest('#floating-word-mini-toolbar')) return;
-
-        const activeEl = document.activeElement;
-        if (
-          activeEl &&
-          (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') &&
-          typeof activeEl.selectionStart === 'number' &&
-          typeof activeEl.selectionEnd === 'number'
-        ) {
-          const mapped = identifyTargetKeyAndLabelFromElement(activeEl);
-          if (mapped) {
-            activeWordTargetKey = mapped.key;
-            activeWordTargetLabel = mapped.label;
-            const selectedStr = activeEl.value.slice(activeEl.selectionStart, activeEl.selectionEnd).trim();
-            activeWordSelectedSubstring = selectedStr.length > 0 && selectedStr.length <= 80 ? selectedStr : '';
-            syncAllWordToolbarsUI();
-            if (activeWordSelectedSubstring) {
-              showFloatingWordToolbarNearRect(activeEl.getBoundingClientRect());
-            }
-            return;
-          }
-        }
-
-        if (isLiveVisualEditActive) {
-          const sel = window.getSelection ? window.getSelection() : null;
-          if (sel && !sel.isCollapsed) {
-            const selText = String(sel.toString() || '').trim();
-            if (selText.length > 0 && selText.length <= 90) {
-              const anchorEl =
-                sel.anchorNode && sel.anchorNode.nodeType === 1
-                  ? sel.anchorNode
-                  : sel.anchorNode
-                    ? sel.anchorNode.parentElement
-                    : null;
-              const info = identifyTargetKeyAndLabelFromElement(anchorEl || e.target);
-              if (info) {
-                activeWordTargetKey = info.key;
-                activeWordTargetLabel = info.label;
-                activeWordSelectedSubstring = selText;
-                syncAllWordToolbarsUI();
-                try {
-                  const range = sel.getRangeAt(0);
-                  showFloatingWordToolbarNearRect(range.getBoundingClientRect());
-                } catch (err) { }
-                return;
-              }
-            }
-          }
-        }
-
-        // If user clicked on an element when Live Edit mode is active, or focused an input
-        const clickedInfo = identifyTargetKeyAndLabelFromElement(e.target);
-        if (clickedInfo && (isLiveVisualEditActive || e.target.closest('input, textarea'))) {
-          activeWordTargetKey = clickedInfo.key;
-          activeWordTargetLabel = clickedInfo.label;
-          activeWordSelectedSubstring = '';
-          syncAllWordToolbarsUI();
-        }
-      });
-
-      document.addEventListener('focusin', (e) => {
-        if (document.body.classList.contains('customer-view-mode')) return;
-        if (e.target.closest('[data-word-toolbar-instance="1"]') || e.target.closest('#floating-word-mini-toolbar')) return;
-        const info = identifyTargetKeyAndLabelFromElement(e.target);
-        if (info) {
-          activeWordTargetKey = info.key;
-          activeWordTargetLabel = info.label;
-          activeWordSelectedSubstring = '';
-          syncAllWordToolbarsUI();
-        }
-      });
-
-      // Initial apply of saved Word formatting
-      setTimeout(() => {
-        applyWordFormattingToDOM();
-        syncAllWordToolbarsUI();
-      }, 50);
-
-      // =========================================================================
-      // MANUAL DRAG & REORDER ENGINE FOR ALL SECTIONS, BOXES & PRODUCT CARDS
-      // ("გრაფების ხელით გადაადგილება")
-      // =========================================================================
-      let isMoveBlocksModeActive = false;
-      const toggleMoveBlocksBtn = document.getElementById('toggle-move-blocks-btn');
-      const moveBlocksBtnLabel = document.getElementById('move-blocks-btn-label');
-      const resetBlocksLayoutBtn = document.getElementById('reset-blocks-layout-btn');
-      const moveModeHelperBanner = document.getElementById('move-mode-helper-banner');
-      const bannerResetLayoutBtn = document.getElementById('banner-reset-layout-btn');
-      const bannerFinishMoveBtn = document.getElementById('banner-finish-move-btn');
-      const cpEnableMoveModeBtn = document.getElementById('cp-enable-move-mode-btn');
-      const cpResetLayoutOrderBtn = document.getElementById('cp-reset-layout-order-btn');
-
-      const HOME_BLOCK_TITLES = {
-        'hero-ai-chat': '1. ხელოვნური ინტელექტის (AI) კონსულტანტი',
-        'price-calculator': '2. 🧮 ფასის გამომთვლელი (კალკულატორი • 2+ ნივთის დაჯამება)',
-        'fb-banner': '3. Facebook გვერდის გრაფა',
-        'catalog-header': '4. კატალოგის სათაურის გრაფა',
-        'product-grid': '5. პროდუქციის კატალოგის გრაფა',
-        'service-standards': '6. მიწოდების და გარანტიის გრაფა'
-      };
-
-      function ensureLayoutSettingsArrays() {
-        if (!Array.isArray(storeSettings.homeBlocksOrder) || storeSettings.homeBlocksOrder.length === 0) {
-          storeSettings.homeBlocksOrder = [...DEFAULT_SETTINGS.homeBlocksOrder];
-        }
-        storeSettings.homeBlocksOrder = storeSettings.homeBlocksOrder.filter((key) => key !== 'home-chat');
-        if (!storeSettings.homeBlocksOrder.includes('hero-ai-chat')) {
-          storeSettings.homeBlocksOrder.push('hero-ai-chat');
-        }
-        if (!storeSettings.homeBlocksOrder.includes('price-calculator')) {
-          storeSettings.homeBlocksOrder.push('price-calculator');
-        }
-        DEFAULT_SETTINGS.homeBlocksOrder.forEach((key) => {
-          if (!storeSettings.homeBlocksOrder.includes(key)) {
-            storeSettings.homeBlocksOrder.push(key);
-          }
-        });
-        // Ensure catalog-header and product-grid appear immediately under the category bar, and AI/Calculator sit at the bottom
-        if (!storeSettings._productsFirstAiCalcBottomV1) {
-          storeSettings.homeBlocksOrder = ['catalog-header', 'product-grid', 'service-standards', 'hero-ai-chat', 'price-calculator'];
-          storeSettings._productsFirstAiCalcBottomV1 = true;
-        }
-
-        if (!Array.isArray(storeSettings.modalBlocksOrder) || storeSettings.modalBlocksOrder.length === 0) {
-          storeSettings.modalBlocksOrder = [...DEFAULT_SETTINGS.modalBlocksOrder];
-        }
-        DEFAULT_SETTINGS.modalBlocksOrder.forEach((key) => {
-          if (!storeSettings.modalBlocksOrder.includes(key)) {
-            storeSettings.modalBlocksOrder.push(key);
-          }
-        });
-        if (!storeSettings._techSpecsOnlyAboveGalleryV1 || !storeSettings._cardPaymentUnderVideoV1 || !storeSettings._diloAtVeryBottomV1) {
-          storeSettings.modalBlocksOrder = ['modal-pricing', 'modal-tech-specs', 'modal-gallery', 'modal-specs', 'modal-video', 'modal-card-payment', 'modal-chat', 'modal-order', 'modal-dilo-delivery'];
-          storeSettings._techSpecsOnlyAboveGalleryV1 = true;
-          storeSettings._cardPaymentUnderVideoV1 = true;
-          storeSettings._diloAtVeryBottomV1 = true;
-        }
-
-        if (!Array.isArray(storeSettings.serviceCardsOrder) || storeSettings.serviceCardsOrder.length === 0) {
-          storeSettings.serviceCardsOrder = [...DEFAULT_SETTINGS.serviceCardsOrder];
-        }
-        DEFAULT_SETTINGS.serviceCardsOrder.forEach((key) => {
-          if (!storeSettings.serviceCardsOrder.includes(key)) {
-            storeSettings.serviceCardsOrder.push(key);
-          }
-        });
-
-        if (!storeSettings.blockOffsets || typeof storeSettings.blockOffsets !== 'object') {
-          storeSettings.blockOffsets = {};
-        }
-        // One-time cleanup of any accidental negative Y offsets that caused product cards to overlap header/titles
-        if (!storeSettings._clearedOverlapOffsetsV2) {
-          delete storeSettings.blockOffsets['product-grid'];
-          delete storeSettings.blockOffsets['catalog-header'];
-          storeSettings._clearedOverlapOffsetsV2 = true;
-        }
-      }
-
-      function applySavedLayoutOrderAndOffsets() {
-        ensureLayoutSettingsArrays();
-
-        // 1. Reorder Home Sections
-        const homeContainer = document.getElementById('home-movable-sections-container');
-        if (homeContainer) {
-          storeSettings.homeBlocksOrder.forEach((blockKey) => {
-            const el = homeContainer.querySelector(`[data-home-block="${blockKey}"]`);
-            if (el) homeContainer.appendChild(el);
-          });
-        }
-
-        // 2. Reorder Service Cards
-        const serviceGrid = document.getElementById('service-cards-grid');
-        if (serviceGrid) {
-          storeSettings.serviceCardsOrder.forEach((cardKey) => {
-            const el = serviceGrid.querySelector(`[data-service-card="${cardKey}"]`);
-            if (el) serviceGrid.appendChild(el);
-          });
-        }
-
-        // 3. Reorder Product Detail Modal Sections
-        const modalContainer = document.getElementById('modal-movable-sections-container');
-        if (modalContainer) {
-          storeSettings.modalBlocksOrder.forEach((blockKey) => {
-            const el = modalContainer.querySelector(`[data-modal-block="${blockKey}"]`);
-            if (el) modalContainer.appendChild(el);
-          });
-        }
-
-        // 4. Apply any free X/Y drag offsets (prevent product-grid from having negative Y offset that overlaps header)
-        document.querySelectorAll('[data-home-block], [data-modal-block], [data-service-card]').forEach((el) => {
-          const key =
-            el.getAttribute('data-home-block') ||
-            el.getAttribute('data-modal-block') ||
-            el.getAttribute('data-service-card');
-          const off = key && storeSettings.blockOffsets ? storeSettings.blockOffsets[key] : null;
-          const rawX = off ? Number(off.x) || 0 : 0;
-          const rawY = off ? Number(off.y) || 0 : 0;
-          const safeY = key === 'product-grid' || key === 'catalog-header' ? Math.max(0, rawY) : rawY;
-          if (rawX || safeY) {
-            el.style.transform = `translate(${rawX}px, ${safeY}px)`;
-            el.style.position = 'relative';
-            el.style.zIndex = key === 'product-grid' ? '' : '10';
-          } else {
-            el.style.transform = '';
-            el.style.zIndex = '';
-          }
-        });
-
-        renderMoveHandlesOnAllBlocks();
-        renderCpHomeBlocksOrderList();
-      }
-
-      function moveArrayElement(arr, index, direction) {
-        const targetIdx = index + direction;
-        if (targetIdx < 0 || targetIdx >= arr.length) return false;
-        const temp = arr[index];
-        arr[index] = arr[targetIdx];
-        arr[targetIdx] = temp;
-        return true;
-      }
-
-      function moveBlockByKey(groupType, blockKey, direction) {
-        ensureLayoutSettingsArrays();
-        let arr = null;
-        if (groupType === 'home') arr = storeSettings.homeBlocksOrder;
-        else if (groupType === 'modal') arr = storeSettings.modalBlocksOrder;
-        else if (groupType === 'service') arr = storeSettings.serviceCardsOrder;
-        if (!arr) return;
-
-        const idx = arr.indexOf(blockKey);
-        if (idx === -1) return;
-        if (moveArrayElement(arr, idx, direction)) {
-          applySavedLayoutOrderAndOffsets();
-          saveStateEverywhere();
-        }
-      }
-
-      function nudgeBlockOffset(blockKey, dx, dy) {
-        ensureLayoutSettingsArrays();
-        const cur = storeSettings.blockOffsets[blockKey] || { x: 0, y: 0 };
-        storeSettings.blockOffsets[blockKey] = {
-          x: Math.round((Number(cur.x) || 0) + dx),
-          y: Math.round((Number(cur.y) || 0) + dy)
-        };
-        applySavedLayoutOrderAndOffsets();
-        saveStateEverywhere();
-      }
-
-      function resetSingleBlockOffset(blockKey) {
-        ensureLayoutSettingsArrays();
-        if (storeSettings.blockOffsets && storeSettings.blockOffsets[blockKey]) {
-          delete storeSettings.blockOffsets[blockKey];
-          applySavedLayoutOrderAndOffsets();
-          saveStateEverywhere();
-        }
-      }
-
-      function resetAllLayoutOrderAndOffsets() {
-        storeSettings.homeBlocksOrder = [...DEFAULT_SETTINGS.homeBlocksOrder];
-        storeSettings.modalBlocksOrder = [...DEFAULT_SETTINGS.modalBlocksOrder];
-        storeSettings.serviceCardsOrder = [...DEFAULT_SETTINGS.serviceCardsOrder];
-        storeSettings.blockOffsets = {};
-        applySavedLayoutOrderAndOffsets();
-        saveStateEverywhere();
-        showCpToast('ყველა გრაფა დაუბრუნდა საწყის განლაგებას!');
-      }
-
-      function renderCpHomeBlocksOrderList() {
-        const listEl = document.getElementById('cp-home-blocks-order-list');
-        if (!listEl) return;
-        ensureLayoutSettingsArrays();
-        listEl.innerHTML = storeSettings.homeBlocksOrder
-          .map((key, idx) => {
-            const title = HOME_BLOCK_TITLES[key] || key;
-            return `
-                <div class="p-2.5 rounded-xl bg-white border border-indigo-200 shadow-sm flex flex-col justify-between gap-2">
-                  <div class="text-xs font-extrabold text-zinc-900 leading-snug">
-                    <span class="inline-block px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-mono-num mr-1">#${idx + 1}</span>
-                    ${title}
-                  </div>
-                  <div class="flex items-center justify-between gap-1 pt-1 border-t border-zinc-100">
-                    <button
-                      type="button"
-                      data-cp-block-move="${key}"
-                      data-cp-block-dir="-1"
-                      class="flex-1 py-1 px-2 rounded-lg bg-stone-100 hover:bg-indigo-100 text-zinc-800 text-[11px] font-bold cursor-pointer"
-                      title="წინ / ზემოთ გადაწევა"
-                    >⬆️ ზემოთ</button>
-                    <button
-                      type="button"
-                      data-cp-block-move="${key}"
-                      data-cp-block-dir="1"
-                      class="flex-1 py-1 px-2 rounded-lg bg-stone-100 hover:bg-indigo-100 text-zinc-800 text-[11px] font-bold cursor-pointer"
-                      title="უკან / ქვემოთ გადაწევა"
-                    >⬇️ ქვემოთ</button>
-                  </div>
-                </div>
-              `;
-          })
-          .join('');
-      }
-
-      const cpHomeBlocksListEl = document.getElementById('cp-home-blocks-order-list');
-      if (cpHomeBlocksListEl) {
-        cpHomeBlocksListEl.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-cp-block-move]');
-          if (!btn) return;
-          const key = btn.getAttribute('data-cp-block-move');
-          const dir = Number(btn.getAttribute('data-cp-block-dir')) || 0;
-          if (key && dir) {
-            moveBlockByKey('home', key, dir);
-            showCpToast('გრაფის ადგილი განახლდა!');
-          }
-        });
-      }
-
-      function renderMoveHandlesOnAllBlocks() {
-        // Remove existing injected handles first
-        document.querySelectorAll('.injected-block-move-toolbar').forEach((el) => el.remove());
-
-        const allBlocks = document.querySelectorAll('[data-home-block], [data-modal-block], [data-service-card]');
-        allBlocks.forEach((blockEl) => {
-          const groupType = blockEl.hasAttribute('data-home-block')
-            ? 'home'
-            : blockEl.hasAttribute('data-modal-block')
-              ? 'modal'
-              : 'service';
-          const blockKey =
-            blockEl.getAttribute('data-home-block') ||
-            blockEl.getAttribute('data-modal-block') ||
-            blockEl.getAttribute('data-service-card');
-          const label = blockEl.getAttribute('data-block-label') || blockKey;
-
-          if (!isMoveBlocksModeActive) {
-            blockEl.removeAttribute('draggable');
-            blockEl.classList.remove(
-              'ring-2',
-              'ring-indigo-500',
-              'ring-offset-2',
-              'transition-transform'
-            );
-            return;
-          }
-
-          blockEl.setAttribute('draggable', 'true');
-          blockEl.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-2');
-
-          const bar = document.createElement('div');
-          bar.className =
-            'injected-block-move-toolbar mb-2 px-3 py-1.5 rounded-xl bg-indigo-950 text-white text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-md select-none cursor-grab active:cursor-grabbing z-20';
-          bar.setAttribute('data-free-drag-handle', blockKey);
-          bar.innerHTML = `
-              <div class="flex items-center gap-1.5">
-                <span class="text-sm">⠿</span>
-                <span class="font-extrabold text-amber-300">${label}</span>
-                <span class="hidden sm:inline text-[11px] text-indigo-200">(მოკიდეთ მაუსი/თითი და გადაადგილეთ)</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-1">
-                <button type="button" data-move-act="order" data-move-group="${groupType}" data-move-key="${blockKey}" data-move-dir="-1" class="px-2 py-1 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white text-[11px] font-extrabold cursor-pointer" title="რიგითობით ზემოთ / მარცხნივ">⬆️ ზემოთ</button>
-                <button type="button" data-move-act="order" data-move-group="${groupType}" data-move-key="${blockKey}" data-move-dir="1" class="px-2 py-1 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white text-[11px] font-extrabold cursor-pointer" title="რიგითობით ქვემოთ / მარჯვნივ">⬇️ ქვემოთ</button>
-                <span class="mx-0.5 opacity-40">|</span>
-                <button type="button" data-move-act="nudge" data-move-key="${blockKey}" data-dx="-20" data-dy="0" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold cursor-pointer" title="მარცხნივ გაწევა">⬅️</button>
-                <button type="button" data-move-act="nudge" data-move-key="${blockKey}" data-dx="20" data-dy="0" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold cursor-pointer" title="მარჯვნივ გაწევა">➡️</button>
-                <button type="button" data-move-act="nudge" data-move-key="${blockKey}" data-dx="0" data-dy="-20" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold cursor-pointer" title="ზემოთ აწევა">⬆️</button>
-                <button type="button" data-move-act="nudge" data-move-key="${blockKey}" data-dx="0" data-dy="20" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold cursor-pointer" title="ქვემოთ ჩამოწევა">⬇️</button>
-                <button type="button" data-move-act="reset-one" data-move-key="${blockKey}" class="px-2 py-1 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold cursor-pointer" title="ამ გრაფის საწყის პოზიციაზე დაბრუნება">↺</button>
-              </div>
-            `;
-          blockEl.insertBefore(bar, blockEl.firstChild);
-        });
-
-        // Also add move controls on Product Cards when Move Mode is active
-        document.querySelectorAll('.injected-card-move-bar').forEach((el) => el.remove());
-        document.querySelectorAll('#product-grid [data-product-id]').forEach((cardEl) => {
-          const prodId = cardEl.getAttribute('data-product-id');
-          if (!isMoveBlocksModeActive) {
-            cardEl.removeAttribute('draggable');
-            cardEl.classList.remove('ring-2', 'ring-indigo-500');
-            return;
-          }
-          cardEl.setAttribute('draggable', 'true');
-          cardEl.classList.add('ring-2', 'ring-indigo-500');
-          const cBar = document.createElement('div');
-          cBar.className =
-            'injected-card-move-bar px-3 py-1.5 bg-indigo-950 text-white text-[11px] font-extrabold flex items-center justify-between gap-1 border-b border-indigo-800 cursor-grab';
-          cBar.innerHTML = `
-              <span>⠿ გადაადგილეთ პროდუქტი</span>
-              <div class="flex items-center gap-1">
-                <button type="button" data-card-move-id="${prodId}" data-card-move-dir="-1" class="px-2 py-0.5 rounded bg-indigo-700 hover:bg-indigo-600 text-white font-bold cursor-pointer">⬅️ წინ</button>
-                <button type="button" data-card-move-id="${prodId}" data-card-move-dir="1" class="px-2 py-0.5 rounded bg-indigo-700 hover:bg-indigo-600 text-white font-bold cursor-pointer">უკან ➡️</button>
-              </div>
-            `;
-          cardEl.insertBefore(cBar, cardEl.firstChild);
-        });
-      }
-
-      function setMoveBlocksMode(enable) {
-        isMoveBlocksModeActive = Boolean(enable);
-
-        if (toggleMoveBlocksBtn && moveBlocksBtnLabel) {
-          if (isMoveBlocksModeActive) {
-            toggleMoveBlocksBtn.className =
-              'min-h-[36px] px-3 py-1 rounded-xl bg-indigo-600 text-white border border-indigo-700 text-xs font-black flex items-center gap-1.5 shadow-sm ring-2 ring-indigo-300 cursor-pointer fast-transition';
-            moveBlocksBtnLabel.textContent = '✅ გრაფების გადაადგილება: ჩართულია (დასრულება)';
-          } else {
-            toggleMoveBlocksBtn.className =
-              'min-h-[36px] px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer fast-transition';
-            moveBlocksBtnLabel.textContent = 'გრაფების ხელით გადაადგილება: გამორთულია';
-          }
-        }
-
-        if (resetBlocksLayoutBtn) {
-          if (isMoveBlocksModeActive) {
-            resetBlocksLayoutBtn.classList.remove('hidden');
-            resetBlocksLayoutBtn.classList.add('inline-flex');
-          } else {
-            resetBlocksLayoutBtn.classList.add('hidden');
-            resetBlocksLayoutBtn.classList.remove('inline-flex');
-          }
-        }
-
-        if (moveModeHelperBanner) {
-          if (isMoveBlocksModeActive) {
-            moveModeHelperBanner.classList.remove('hidden');
-          } else {
-            moveModeHelperBanner.classList.add('hidden');
-          }
-        }
-
-        renderMoveHandlesOnAllBlocks();
-      }
-
-      if (toggleMoveBlocksBtn) {
-        toggleMoveBlocksBtn.addEventListener('click', () => {
-          setMoveBlocksMode(!isMoveBlocksModeActive);
-        });
-      }
-      if (bannerFinishMoveBtn) {
-        bannerFinishMoveBtn.addEventListener('click', () => {
-          setMoveBlocksMode(false);
-        });
-      }
-      if (resetBlocksLayoutBtn) {
-        resetBlocksLayoutBtn.addEventListener('click', resetAllLayoutOrderAndOffsets);
-      }
-      if (bannerResetLayoutBtn) {
-        bannerResetLayoutBtn.addEventListener('click', resetAllLayoutOrderAndOffsets);
-      }
-      if (cpResetLayoutOrderBtn) {
-        cpResetLayoutOrderBtn.addEventListener('click', resetAllLayoutOrderAndOffsets);
-      }
-      if (cpEnableMoveModeBtn) {
-        cpEnableMoveModeBtn.addEventListener('click', () => {
-          closeControlPanel();
-          setMoveBlocksMode(true);
-        });
-      }
-
-      // Handle clicks on injected move toolbars (Up/Down/Left/Right/Reset & Product Card Move)
-      document.addEventListener('click', (e) => {
-        const moveActBtn = e.target.closest('[data-move-act]');
-        if (moveActBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          const act = moveActBtn.getAttribute('data-move-act');
-          const key = moveActBtn.getAttribute('data-move-key');
-          if (act === 'order') {
-            const group = moveActBtn.getAttribute('data-move-group');
-            const dir = Number(moveActBtn.getAttribute('data-move-dir')) || 0;
-            moveBlockByKey(group, key, dir);
-          } else if (act === 'nudge') {
-            const dx = Number(moveActBtn.getAttribute('data-dx')) || 0;
-            const dy = Number(moveActBtn.getAttribute('data-dy')) || 0;
-            nudgeBlockOffset(key, dx, dy);
-          } else if (act === 'reset-one') {
-            resetSingleBlockOffset(key);
-          }
-          return;
-        }
-
-        const cardMoveBtn = e.target.closest('[data-card-move-id]');
-        if (cardMoveBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          const prodId = cardMoveBtn.getAttribute('data-card-move-id');
-          const dir = Number(cardMoveBtn.getAttribute('data-card-move-dir')) || 0;
-          const idx = productsList.findIndex((p) => p.id === prodId);
-          if (idx !== -1 && moveArrayElement(productsList, idx, dir)) {
-            saveStateEverywhere();
-            preserveScroll(() => renderProducts());
-            renderMoveHandlesOnAllBlocks();
-          }
-        }
-      });
-
-      // HTML5 Drag-and-Drop Reordering for Home Blocks, Modal Blocks, Service Cards & Product Cards
-      let draggedItemInfo = null;
-
-      document.addEventListener('dragstart', (e) => {
-        if (!isMoveBlocksModeActive) return;
-        const prodCard = e.target.closest('#product-grid [data-product-id]');
-        if (prodCard) {
-          draggedItemInfo = { type: 'product', key: prodCard.getAttribute('data-product-id') };
-          e.dataTransfer.effectAllowed = 'move';
-          return;
-        }
-        const servCard = e.target.closest('[data-service-card]');
-        if (servCard) {
-          draggedItemInfo = { type: 'service', key: servCard.getAttribute('data-service-card') };
-          e.dataTransfer.effectAllowed = 'move';
-          return;
-        }
-        const modalBlock = e.target.closest('[data-modal-block]');
-        if (modalBlock) {
-          draggedItemInfo = { type: 'modal', key: modalBlock.getAttribute('data-modal-block') };
-          e.dataTransfer.effectAllowed = 'move';
-          return;
-        }
-        const homeBlock = e.target.closest('[data-home-block]');
-        if (homeBlock) {
-          draggedItemInfo = { type: 'home', key: homeBlock.getAttribute('data-home-block') };
-          e.dataTransfer.effectAllowed = 'move';
-        }
-      });
-
-      document.addEventListener('dragover', (e) => {
-        if (!isMoveBlocksModeActive || !draggedItemInfo) return;
-        e.preventDefault();
-        e.dataTransfer.dropEffect = 'move';
-      });
-
-      document.addEventListener('drop', (e) => {
-        if (!isMoveBlocksModeActive || !draggedItemInfo) return;
-        e.preventDefault();
-
-        if (draggedItemInfo.type === 'product') {
-          const targetCard = e.target.closest('#product-grid [data-product-id]');
-          if (targetCard) {
-            const targetId = targetCard.getAttribute('data-product-id');
-            const fromIdx = productsList.findIndex((p) => p.id === draggedItemInfo.key);
-            const toIdx = productsList.findIndex((p) => p.id === targetId);
-            if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
-              const [moved] = productsList.splice(fromIdx, 1);
-              productsList.splice(toIdx, 0, moved);
-              saveStateEverywhere();
-              preserveScroll(() => renderProducts());
-              renderMoveHandlesOnAllBlocks();
-            }
-          }
-        } else if (draggedItemInfo.type === 'home') {
-          const targetBlock = e.target.closest('[data-home-block]');
-          if (targetBlock) {
-            const targetKey = targetBlock.getAttribute('data-home-block');
-            ensureLayoutSettingsArrays();
-            const arr = storeSettings.homeBlocksOrder;
-            const fromIdx = arr.indexOf(draggedItemInfo.key);
-            const toIdx = arr.indexOf(targetKey);
-            if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
-              const [moved] = arr.splice(fromIdx, 1);
-              arr.splice(toIdx, 0, moved);
-              applySavedLayoutOrderAndOffsets();
-              saveStateEverywhere();
-            }
-          }
-        } else if (draggedItemInfo.type === 'modal') {
-          const targetBlock = e.target.closest('[data-modal-block]');
-          if (targetBlock) {
-            const targetKey = targetBlock.getAttribute('data-modal-block');
-            ensureLayoutSettingsArrays();
-            const arr = storeSettings.modalBlocksOrder;
-            const fromIdx = arr.indexOf(draggedItemInfo.key);
-            const toIdx = arr.indexOf(targetKey);
-            if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
-              const [moved] = arr.splice(fromIdx, 1);
-              arr.splice(toIdx, 0, moved);
-              applySavedLayoutOrderAndOffsets();
-              saveStateEverywhere();
-            }
-          }
-        } else if (draggedItemInfo.type === 'service') {
-          const targetCard = e.target.closest('[data-service-card]');
-          if (targetCard) {
-            const targetKey = targetCard.getAttribute('data-service-card');
-            ensureLayoutSettingsArrays();
-            const arr = storeSettings.serviceCardsOrder;
-            const fromIdx = arr.indexOf(draggedItemInfo.key);
-            const toIdx = arr.indexOf(targetKey);
-            if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
-              const [moved] = arr.splice(fromIdx, 1);
-              arr.splice(toIdx, 0, moved);
-              applySavedLayoutOrderAndOffsets();
-              saveStateEverywhere();
-            }
-          }
-        }
-
-        draggedItemInfo = null;
-      });
-
-      // Pointer / Touch Free-Drag on [data-free-drag-handle] so mobile & desktop users can also freely drag boxes
-      let activePointerDrag = null;
-      document.addEventListener('pointerdown', (e) => {
-        if (!isMoveBlocksModeActive) return;
-        if (e.target.closest('button')) return;
-        const handle = e.target.closest('[data-free-drag-handle]');
-        if (!handle) return;
-        const blockKey = handle.getAttribute('data-free-drag-handle');
-        const blockEl = handle.parentElement;
-        if (!blockKey || !blockEl) return;
-
-        ensureLayoutSettingsArrays();
-        const cur = storeSettings.blockOffsets[blockKey] || { x: 0, y: 0 };
-        activePointerDrag = {
-          blockKey,
-          blockEl,
-          startX: e.clientX,
-          startY: e.clientY,
-          origX: Number(cur.x) || 0,
-          origY: Number(cur.y) || 0,
-          moved: false
-        };
-      });
-
-      document.addEventListener('pointermove', (e) => {
-        if (!activePointerDrag) return;
-        const dx = e.clientX - activePointerDrag.startX;
-        const dy = e.clientY - activePointerDrag.startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-          activePointerDrag.moved = true;
-        }
-        if (!activePointerDrag.moved) return;
-        const nx = Math.round(activePointerDrag.origX + dx);
-        const ny = Math.round(activePointerDrag.origY + dy);
-        activePointerDrag.blockEl.style.transform = `translate(${nx}px, ${ny}px)`;
-        activePointerDrag.blockEl.style.position = 'relative';
-        activePointerDrag.blockEl.style.zIndex = '25';
-        storeSettings.blockOffsets[activePointerDrag.blockKey] = { x: nx, y: ny };
-      });
-
-      document.addEventListener('pointerup', () => {
-        if (!activePointerDrag) return;
-        if (activePointerDrag.moved) {
-          saveStateEverywhere();
-        }
-        activePointerDrag = null;
-      });
-
-      // =========================================================================
-      // REAL-TIME CLOCK, TODAY'S LIVE DATE & OPEN-METEO WEATHER ENGINE IN CELSIUS
-      // =========================================================================
-      const DATE_LOCALIZATION = {
-        ka: {
-          days: ['კვირა', 'ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი', 'შაბათი'],
-          months: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი']
-        },
-        en: {
-          days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-        },
-        ru: {
-          days: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
-          months: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-        }
-      };
-
-      const WEATHER_CODE_MAP = {
-        0: { icon: '☀️', ka: 'მზიანი', en: 'Clear sky', ru: 'Ясно' },
-        1: { icon: '🌤️', ka: 'ძირითადად მზიანი', en: 'Mainly clear', ru: 'Преимущественно ясно' },
-        2: { icon: '⛅', ka: 'ნაწილობრივ ღრუბლიანი', en: 'Partly cloudy', ru: 'Переменная облачность' },
-        3: { icon: '☁️', ka: 'მოღრუბლული', en: 'Overcast', ru: 'Пасмурно' },
-        45: { icon: '🌫️', ka: 'ნისლი', en: 'Fog', ru: 'Туман' },
-        48: { icon: '🌫️', ka: 'ყინულოვანი ნისლი', en: 'Rime fog', ru: 'Изморозь' },
-        51: { icon: '🌦️', ka: 'მსუბუქი წვიმა', en: 'Light drizzle', ru: 'Легкая морось' },
-        53: { icon: '🌦️', ka: 'ზომიერი წვიმა', en: 'Moderate drizzle', ru: 'Умеренная морось' },
-        55: { icon: '🌧️', ka: 'ხშირი წვიმა', en: 'Dense drizzle', ru: 'Плотная морось' },
-        61: { icon: '🌧️', ka: 'მცირე წვიმა', en: 'Slight rain', ru: 'Небольшой дождь' },
-        63: { icon: '🌧️', ka: 'ზომიერი წვიმა', en: 'Moderate rain', ru: 'Умеренный дождь' },
-        65: { icon: '🌧️', ka: 'ძლიერი წვიმა', en: 'Heavy rain', ru: 'Сильный дождь' },
-        71: { icon: '❄️', ka: 'მსუბუქი თოვლი', en: 'Slight snow', ru: 'Небольшой снегопад' },
-        73: { icon: '❄️', ka: 'ზომიერი თოვლი', en: 'Moderate snow', ru: 'Умеренный снегопад' },
-        75: { icon: '❄️', ka: 'ძლიერი თოვლი', en: 'Heavy snow', ru: 'Сильный снегопад' },
-        77: { icon: '❄️', ka: 'თოვლის მარცვლები', en: 'Snow grains', ru: 'Снежная крупа' },
-        80: { icon: '🌦️', ka: 'მცირე თავსხმა', en: 'Slight rain showers', ru: 'Слабый ливень' },
-        81: { icon: '🌧️', ka: 'ზომიერი თავსხმა', en: 'Moderate showers', ru: 'Умеренный ливень' },
-        82: { icon: '⛈️', ka: 'ძლიერი თავსხმა', en: 'Violent showers', ru: 'Сильный ливень' },
-        85: { icon: '🌨️', ka: 'თოვლის ქარბუქი', en: 'Slight snow showers', ru: 'Снежный заряд' },
-        86: { icon: '🌨️', ka: 'ძლიერი ქარბუქი', en: 'Heavy snow showers', ru: 'Сильный снегопад' },
-        95: { icon: '⛈️', ka: 'ჭექა-ქუხილი', en: 'Thunderstorm', ru: 'Гроза' },
-        96: { icon: '⛈️', ka: 'ჭექა-ქუხილი სეტყვით', en: 'Thunderstorm with hail', ru: 'Гроза с градом' },
-        99: { icon: '⛈️', ka: 'ძლიერი ჭექა-ქუხილი სეტყვით', en: 'Heavy thunderstorm', ru: 'Сильная гроза с градом' }
-      };
-
-      const GEORGIAN_CITIES = {
-        tbilisi: { ka: 'თბილისი', en: 'Tbilisi', ru: 'Тбилиси', lat: 41.7151, lon: 44.8271 },
-        batumi: { ka: 'ბათუმი', en: 'Batumi', ru: 'Батуми', lat: 41.6168, lon: 41.6367 },
-        kutaisi: { ka: 'ქუთაისი', en: 'Kutaisi', ru: 'Кутаиси', lat: 42.2679, lon: 42.6946 }
-      };
-
-      let activeCityChoice = 'tbilisi';
-      let customGeoCoords = null;
-      let cachedWeatherData = null;
-      let isFetchingWeather = false;
-
-      function updateLiveDateTime() {
-        const now = new Date();
-        const lang = DATE_LOCALIZATION[currentLang] ? currentLang : 'ka';
-        const loc = DATE_LOCALIZATION[lang];
-
-        const dayOfWeek = loc.days[now.getDay()];
-        const dayNum = now.getDate();
-        const monthName = loc.months[now.getMonth()];
-        const yearNum = now.getFullYear();
-
-        const weekdayEl = document.getElementById('live-weekday');
-        const dateEl = document.getElementById('live-date');
-        const clockEl = document.getElementById('live-clock');
-
-        if (weekdayEl) weekdayEl.textContent = dayOfWeek;
-        if (dateEl) {
-          if (lang === 'en') {
-            dateEl.textContent = `${monthName} ${dayNum}, ${yearNum}`;
-          } else if (lang === 'ru') {
-            dateEl.textContent = `${dayNum} ${monthName} ${yearNum} г.`;
-          } else {
-            dateEl.textContent = `${dayNum} ${monthName} ${yearNum}`;
-          }
-        }
-
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        const ss = String(now.getSeconds()).padStart(2, '0');
-        const timeStr = `${hh}:${mm}:${ss}`;
-        if (clockEl) {
-          clockEl.textContent = timeStr;
-        }
-        const zone1ClockEl = document.getElementById('header-zone1-clock');
-        if (zone1ClockEl) {
-          zone1ClockEl.textContent = timeStr;
-        }
-      }
-
-      function renderWeatherDisplay() {
-        const tempEl = document.getElementById('live-weather-temp');
-        const iconEl = document.getElementById('live-weather-icon');
-        const cityEl = document.getElementById('live-weather-city');
-        const descEl = document.getElementById('live-weather-desc');
-        const detailsEl = document.getElementById('live-weather-details');
-        const strings = UI_STRINGS[currentLang] || UI_STRINGS.ka;
-
-        // City button highlight (preserves custom user textColor/bgColor if set)
-        document.querySelectorAll('.weather-city-btn').forEach((btn) => {
-          const choice = btn.getAttribute('data-city-choice');
-          if (!customGeoCoords && choice === activeCityChoice) {
-            btn.className = 'weather-city-btn min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500/35 text-amber-200 border-2 border-amber-400 shadow-sm active:scale-95 fast-transition cursor-pointer';
-          } else {
-            btn.className = 'weather-city-btn min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold bg-black/25 hover:bg-black/40 border border-white/20 active:scale-95 fast-transition cursor-pointer';
-          }
-        });
-
-        const geoBtn = document.getElementById('weather-geo-btn');
-        if (geoBtn) {
-          if (customGeoCoords) {
-            geoBtn.className = 'min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500/35 text-emerald-200 border-2 border-emerald-400 shadow-sm active:scale-95 fast-transition cursor-pointer flex items-center gap-1';
-          } else {
-            geoBtn.className = 'min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold bg-black/25 hover:bg-black/40 border border-white/20 active:scale-95 fast-transition cursor-pointer flex items-center gap-1';
-          }
-        }
-
-        let cityName = '';
-        if (customGeoCoords) {
-          cityName = customGeoCoords.label || strings.weatherGeoBtn;
-        } else {
-          const cityObj = GEORGIAN_CITIES[activeCityChoice] || GEORGIAN_CITIES.tbilisi;
-          cityName = cityObj[currentLang] || cityObj.ka;
-        }
-        if (cityEl) cityEl.textContent = cityName;
-
-        if (!cachedWeatherData) {
-          if (tempEl) tempEl.textContent = '--°C';
-          if (descEl) descEl.textContent = strings.weatherLoading;
-          return;
-        }
-
-        const { temp, code, wind, tempMax, tempMin } = cachedWeatherData;
-
-        // Format Celsius temperature
-        const roundedTemp = Math.round(temp);
-        const tempDisplay = roundedTemp > 0 ? `+${roundedTemp}°C` : `${roundedTemp}°C`;
-        if (tempEl) tempEl.textContent = tempDisplay;
-
-        // Condition info
-        const cond = WEATHER_CODE_MAP[code] || { icon: '🌤️', ka: 'ნაწილობრივ ღრუბლიანი', en: 'Partly cloudy', ru: 'Облачно' };
-        if (iconEl) iconEl.textContent = cond.icon;
-        if (descEl) descEl.textContent = cond[currentLang] || cond.ka;
-
-        // Details: wind and daily range
-        if (detailsEl) {
-          const windPart = `${strings.weatherWindLabel}: ${Math.round(wind)} ${strings.weatherKmH}`;
-          const rangePart = (tempMin != null && tempMax != null)
-            ? ` • ${Math.round(tempMin)}° / ${Math.round(tempMax)}°C`
-            : '';
-          detailsEl.textContent = `• ${windPart}${rangePart}`;
-        }
-
-        // If Auto-Sync with live weather forecast is active, automatically sync screen weather (Sun / Rain / Snow)
-        if (storeSettings.weatherAutoSync && typeof syncSiteWeatherWithLiveForecast === 'function') {
-          syncSiteWeatherWithLiveForecast(false);
-        } else if (typeof updateWeatherButtonsUI === 'function') {
-          updateWeatherButtonsUI();
-        }
-      }
-
-      async function fetchLiveWeather(force = false) {
-        if (isFetchingWeather) return;
-        const refreshBtn = document.getElementById('weather-refresh-btn');
-        if (refreshBtn) refreshBtn.classList.add('animate-spin');
-
-        let lat = 41.7151;
-        let lon = 44.8271;
-        let storageKey = `vv_weather_${activeCityChoice}`;
-
-        if (customGeoCoords) {
-          lat = customGeoCoords.lat;
-          lon = customGeoCoords.lon;
-          storageKey = `vv_weather_geo_${lat.toFixed(2)}_${lon.toFixed(2)}`;
-        } else {
-          const cityObj = GEORGIAN_CITIES[activeCityChoice] || GEORGIAN_CITIES.tbilisi;
-          lat = cityObj.lat;
-          lon = cityObj.lon;
-        }
-
-        // Check 15-minute sessionStorage cache
-        if (!force) {
-          try {
-            const cached = sessionStorage.getItem(storageKey);
-            if (cached) {
-              const parsed = JSON.parse(cached);
-              if (parsed && Date.now() - parsed.timestamp < 15 * 60 * 1000) {
-                cachedWeatherData = parsed.data;
-                renderWeatherDisplay();
-                if (refreshBtn) refreshBtn.classList.remove('animate-spin');
-                return;
-              }
-            }
-          } catch (e) { }
-        }
-
-        isFetchingWeather = true;
-        renderWeatherDisplay();
-
-        try {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`Weather fetch status: ${res.status}`);
-          const data = await res.json();
-
-          if (data && data.current_weather) {
-            const temp = data.current_weather.temperature;
-            const code = data.current_weather.weathercode;
-            const wind = data.current_weather.windspeed;
-            let tempMax = null;
-            let tempMin = null;
-            if (data.daily && Array.isArray(data.daily.temperature_2m_max) && data.daily.temperature_2m_max.length > 0) {
-              tempMax = data.daily.temperature_2m_max[0];
-              tempMin = data.daily.temperature_2m_min[0];
-            }
-
-            cachedWeatherData = { temp, code, wind, tempMax, tempMin };
-            try {
-              sessionStorage.setItem(
-                storageKey,
-                JSON.stringify({ timestamp: Date.now(), data: cachedWeatherData })
-              );
-            } catch (e) { }
-
-            renderWeatherDisplay();
-          }
-        } catch (err) {
-          console.warn('Live weather fetch error:', err);
-          // Fallback realistic spring/autumn weather for Georgia if client is offline
-          if (!cachedWeatherData) {
-            cachedWeatherData = { temp: 18, code: 0, wind: 10, tempMax: 21, tempMin: 12 };
-            renderWeatherDisplay();
-          }
-        } finally {
-          isFetchingWeather = false;
-          const currentRefreshBtn = document.getElementById('weather-refresh-btn');
-          if (currentRefreshBtn) {
-            setTimeout(() => currentRefreshBtn.classList.remove('animate-spin'), 300);
-          }
-        }
-      }
-
-      let draggedLiveBannerChipId = null;
-
-      function initLiveInfoWidgets() {
-        renderLiveInfoBanner();
-        updateLiveDateTime();
-        setInterval(() => {
-          if (!document.hidden) updateLiveDateTime();
-        }, 1000);
-        document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) updateLiveDateTime();
-        });
-
-        const bannerEl = document.getElementById('live-info-banner');
-        if (bannerEl) {
-          // Event delegation for city buttons, refresh, geolocation, and inline move/delete buttons
-          bannerEl.addEventListener('click', (e) => {
-            const inlineMoveBtn = e.target.closest('[data-lb-inline-move]');
-            if (inlineMoveBtn) {
-              e.preventDefault();
-              e.stopPropagation();
-              const id = inlineMoveBtn.getAttribute('data-lb-inline-move');
-              const dir = Number(inlineMoveBtn.getAttribute('data-dir')) || 0;
-              if (id && dir) moveLiveBannerItemOrder(id, dir);
-              return;
-            }
-
-            const inlineDelBtn = e.target.closest('[data-lb-inline-delete]');
-            if (inlineDelBtn) {
-              e.preventDefault();
-              e.stopPropagation();
-              const id = inlineDelBtn.getAttribute('data-lb-inline-delete');
-              if (id) deleteLiveBannerItem(id);
-              return;
-            }
-
-            const cityBtn = e.target.closest('[data-city-choice]');
-            if (cityBtn) {
-              const choice = cityBtn.getAttribute('data-city-choice');
-              if (choice && GEORGIAN_CITIES[choice]) {
-                activeCityChoice = choice;
-                customGeoCoords = null;
-                cachedWeatherData = null;
-                fetchLiveWeather(true);
-              }
-              return;
-            }
-
-            const refreshBtn = e.target.closest('#weather-refresh-btn');
-            if (refreshBtn) {
-              fetchLiveWeather(true);
-              return;
-            }
-
-            const geoBtn = e.target.closest('#weather-geo-btn');
-            if (geoBtn) {
-              if (!navigator.geolocation) {
-                showWishlistToast(currentLang === 'en' ? 'Geolocation is not supported by your browser' : (currentLang === 'ru' ? 'Геолокация не поддерживается вашим браузером' : 'გეოლოკაცია არ არის მხარდაჭერილი თქვენს ბრაუზერში'));
-                return;
-              }
-              const strings = UI_STRINGS[currentLang] || UI_STRINGS.ka;
-              const geoBtnText = document.getElementById('weather-geo-btn-text');
-              if (geoBtnText) geoBtnText.textContent = '...';
-
-              navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                  customGeoCoords = {
-                    lat: pos.coords.latitude,
-                    lon: pos.coords.longitude,
-                    label: strings.weatherGeoBtn
-                  };
-                  cachedWeatherData = null;
-                  fetchLiveWeather(true);
-                },
-                (err) => {
-                  console.warn('Geolocation denied or failed:', err);
-                  if (geoBtnText) geoBtnText.textContent = strings.weatherGeoBtn;
-                },
-                { timeout: 8000 }
-              );
-            }
-          });
-
-          // Direct Drag & Drop reordering on #live-info-banner
-          bannerEl.addEventListener('dragstart', (e) => {
-            const chip = e.target.closest('[data-lb-chip-id]');
-            if (!chip) return;
-            draggedLiveBannerChipId = chip.getAttribute('data-lb-chip-id');
-            chip.classList.add('opacity-50');
-            if (e.dataTransfer) {
-              e.dataTransfer.effectAllowed = 'move';
-              try { e.dataTransfer.setData('text/plain', draggedLiveBannerChipId); } catch (err) { }
-            }
-          });
-
-          bannerEl.addEventListener('dragend', (e) => {
-            const chip = e.target.closest('[data-lb-chip-id]');
-            if (chip) chip.classList.remove('opacity-50');
-            draggedLiveBannerChipId = null;
-            bannerEl.querySelectorAll('[data-lb-chip-id]').forEach((el) => {
-              el.classList.remove('ring-2', 'ring-amber-400');
-            });
-          });
-
-          bannerEl.addEventListener('dragover', (e) => {
-            const overChip = e.target.closest('[data-lb-chip-id]');
-            if (!overChip || !draggedLiveBannerChipId) return;
-            e.preventDefault();
-            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-            const overId = overChip.getAttribute('data-lb-chip-id');
-            if (overId !== draggedLiveBannerChipId) {
-              overChip.classList.add('ring-2', 'ring-amber-400');
-            }
-          });
-
-          bannerEl.addEventListener('dragleave', (e) => {
-            const overChip = e.target.closest('[data-lb-chip-id]');
-            if (overChip) overChip.classList.remove('ring-2', 'ring-amber-400');
-          });
-
-          bannerEl.addEventListener('drop', (e) => {
-            const targetChip = e.target.closest('[data-lb-chip-id]');
-            if (!targetChip || !draggedLiveBannerChipId) return;
-            e.preventDefault();
-            const targetId = targetChip.getAttribute('data-lb-chip-id');
-            targetChip.classList.remove('ring-2', 'ring-amber-400');
-            if (!targetId || targetId === draggedLiveBannerChipId) return;
-
-            const items = ensureLiveBannerItems();
-            const fromIdx = items.findIndex((it) => it.id === draggedLiveBannerChipId);
-            const toIdx = items.findIndex((it) => it.id === targetId);
-            if (fromIdx === -1 || toIdx === -1) return;
-
-            const [moved] = items.splice(fromIdx, 1);
-            items.splice(toIdx, 0, moved);
-            storeSettings.liveBannerCustomized = true;
-            renderLiveInfoBanner();
-            renderLiveBannerManagerLists();
-            saveStateEverywhere({ immediate: true });
-            if (typeof showWishlistToast === 'function') {
-              showWishlistToast('↔️ ელემენტი გადაადგილდა');
-            }
-          });
-        }
-
-        // Initial weather fetch
-        fetchLiveWeather(false);
-      }
-
       initUserAuthEngine();
       renderUserAuthUI();
       bindChatWidgetEvents('home');
@@ -20810,12 +16916,10 @@
       applyLanguageToDOM();
       applyStoreSettingsToDOM();
       applyThemeColor(activeThemeColor, null, false);
-      syncWeatherStateFromSettings();
       syncBakedStateTag();
       updateWishlistUI();
       initPagesNavigation();
       checkSharedProductUrlParam();
-      initLiveInfoWidgets();
 
       // Fetch cloud-persisted store state (GitHub store-data.json) so all devices stay in instant sync
       async function fetchCloudStoreData() {

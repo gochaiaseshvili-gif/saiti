@@ -306,6 +306,7 @@ async function recordVisitorEvent(req, body) {
     if (regionName) existing.regionName = regionName;
     if (cityName) existing.cityName = cityName;
     if (currentPage) existing.currentPage = currentPage;
+    if (!Array.isArray(existing.viewedProducts)) existing.viewedProducts = [];
     // Move to top of recent visitors
     visitors.splice(existingIdx, 1);
     visitors.unshift(existing);
@@ -319,6 +320,7 @@ async function recordVisitorEvent(req, body) {
       deviceType,
       currentPage,
       visitsCount: 1,
+      viewedProducts: [],
       firstSeenAt: nowIso,
       lastSeenAt: nowIso,
     });
@@ -337,7 +339,7 @@ async function loadProductStatsFromGithub() {
   });
 }
 
-async function recordProductViewGithub(productId, productName) {
+async function recordProductViewGithub(productId, productName, visitorId) {
   if (!productId) return { products: {} };
   const loaded = await loadProductStatsFromGithub();
   const allStats = loaded.data || { products: {} };
@@ -372,8 +374,61 @@ async function recordProductViewGithub(productId, productName) {
   allStats.products[pId] = prod;
   allStats.updatedAt = now.toISOString();
 
+  // Also append this product view to the visitor's chronological viewedProducts timeline
+  if (visitorId) {
+    try {
+      const vLoaded = await loadJsonFromGithub("visitors-stats.json", {
+        totalPageViews: 0,
+        visitors: [],
+      });
+      const vStats = vLoaded.data || { totalPageViews: 0, visitors: [] };
+      const vList = Array.isArray(vStats.visitors) ? vStats.visitors : [];
+      const cleanVid = String(visitorId).trim();
+      const idx = vList.findIndex((v) => v.visitorId === cleanVid);
+      const entry = {
+        productId: pId,
+        productName: productName || pId,
+        viewedAt: now.toISOString(),
+      };
+      if (idx !== -1) {
+        const existing = vList[idx];
+        existing.lastSeenAt = now.toISOString();
+        existing.currentPage = productName || pId;
+        if (!Array.isArray(existing.viewedProducts)) existing.viewedProducts = [];
+        const prev = existing.viewedProducts[0];
+        const prevMs = prev && prev.viewedAt ? new Date(prev.viewedAt).getTime() : 0;
+        if (!prev || prev.productId !== pId || now.getTime() - prevMs > 15000) {
+          existing.viewedProducts.unshift(entry);
+          existing.viewedProducts = existing.viewedProducts.slice(0, 30);
+        }
+        vList.splice(idx, 1);
+        vList.unshift(existing);
+      } else {
+        vList.unshift({
+          visitorId: cleanVid,
+          countryCode: reqCountryFallback(null),
+          countryName: "საქართველო",
+          regionName: "",
+          cityName: "",
+          deviceType: "mobile",
+          currentPage: productName || pId,
+          visitsCount: 1,
+          viewedProducts: [entry],
+          firstSeenAt: now.toISOString(),
+          lastSeenAt: now.toISOString(),
+        });
+      }
+      vStats.visitors = vList.slice(0, 500);
+      vStats.updatedAt = now.toISOString();
+    } catch (e) { }
+  }
+
   // Skipped GitHub commit on product view to preserve Vercel deployment quota
   return allStats;
+}
+
+function reqCountryFallback(val) {
+  return val || "GE";
 }
 
 async function recordProductSaleGithub(productId, mode, count, amount, productName) {
@@ -481,7 +536,7 @@ export default async function handler(req, res) {
     // PRODUCT SPECIFIC ANALYTICS ENDPOINTS (Views: Day, Month, Year & Sales: Card, Installment)
     // =========================================================================
     if (body.action === "record_product_view") {
-      const stats = await recordProductViewGithub(body.productId, body.productName);
+      const stats = await recordProductViewGithub(body.productId, body.productName, body.visitorId);
       return res.status(200).json({ ok: true, stats });
     }
 

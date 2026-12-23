@@ -211,8 +211,6 @@
     }
 
     /* Customer View Mode (?view=customer): hides main-page admin toolbars while keeping in-product 'ცვლილების შეტანა' accessible with PIN */
-    body.customer-view-mode #theme-panel-toggle,
-    body.customer-view-mode #theme-customizer-panel,
     body.customer-view-mode #open-control-panel-btn,
     body.customer-view-mode #open-cp-banks-btn,
     body.customer-view-mode #owner-admin-toolbar-row,
@@ -424,12 +422,8 @@
     header {
       overflow-x: clip;
     }
-    #header-phone-link,
-    #header-zone1-clock-pill {
+    #header-phone-link {
       max-width: 100%;
-    }
-    #header-zone1-clock {
-      font-size: 11px;
     }
     #live-info-banner {
       overflow: hidden;
@@ -454,9 +448,6 @@
     top: 0;
     background: #fff;
     z-index: 10;
-  }
-  #hero-ai-chat-box {
-    display: none !important;
   }
 </style>
 </head>
@@ -494,12 +485,6 @@
             </svg>
             <span id="header-phone-label" class="font-mono-num tracking-tight">+995 551 58 85 79</span>
           </a>
-
-          <div id="header-zone1-clock-pill"
-            class="min-h-[30px] sm:min-h-[34px] px-2 sm:px-3 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 inline-flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 text-[11px] sm:text-sm">
-            <span class="h-2 w-2 rounded-full bg-white shrink-0"></span>
-            <span id="header-zone1-clock" class="font-mono-num font-extrabold tracking-wider">00:00:00</span>
-          </div>
         </div>
       </div>
     </div>
@@ -561,68 +546,6 @@
     <!-- Zone 2 (Compact & Neatly Organized Info Banner): ყველაფერი ერთ ჰორიზონტალურ ზოლზე -->
     <div id="live-info-banner" style="background-color: #065f46; border-color: #047857;"
       class="w-full lg:flex-1 min-w-0 rounded-2xl text-white px-3 py-2 shadow-sm border flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 text-xs transition-colors duration-150">
-      <!-- Dynamic Custom Text Chips Container -->
-      <div id="live-info-banner-dynamic" class="w-full lg:w-auto lg:flex-1 min-w-0 flex flex-wrap items-center justify-start gap-1.5">
-        <!-- Left: Store Trust Badges -->
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-zinc-100">
-          <span
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-amber-300 font-bold whitespace-nowrap">🚚
-            მიწოდება მთელ საქართველოში</span>
-          <span
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-emerald-300 font-bold whitespace-nowrap">💳
-            განვადება / ადგილზე გადახდა</span>
-          <span
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-white font-bold whitespace-nowrap">🛡️
-            24 თვე გარანტია</span>
-        </div>
-
-        <!-- Right: Compact Live Date, Clock & Weather -->
-        <div class="flex flex-wrap items-center gap-1.5 ml-auto">
-          <div
-            class="hidden md:inline-flex items-center gap-1.5 bg-black/25 px-2.5 py-1 rounded-xl border border-white/15 text-[11px] whitespace-nowrap">
-            <span>📅</span>
-            <span id="live-weekday" class="font-bold text-amber-300 capitalize">...</span><span>, </span><span
-              id="live-date" class="text-white">...</span>
-          </div>
-
-          <div id="live-weather-widget"
-            class="inline-flex items-center gap-1.5 bg-black/25 px-2.5 py-1 rounded-xl border border-white/15 text-[11px] whitespace-nowrap">
-            <span id="live-weather-icon" class="text-sm">☀️</span>
-            <span id="live-weather-temp" class="font-mono-num font-bold text-amber-300">--°C</span>
-            <span id="live-weather-city" class="font-semibold text-white">თბილისი</span>
-            <span id="live-weather-desc" class="hidden"></span>
-            <span id="live-weather-details" class="hidden"></span>
-          </div>
-
-          <div
-            class="hidden sm:inline-flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-xl border border-white/15">
-            <button type="button" data-city-choice="tbilisi" id="weather-city-btn-tbilisi"
-              class="weather-city-btn px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/30 text-amber-200 border border-amber-400/50 cursor-pointer">
-              თბილისი
-            </button>
-            <button type="button" data-city-choice="batumi" id="weather-city-btn-batumi"
-              class="weather-city-btn px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-black/25 text-white border border-white/15 cursor-pointer">
-              ბათუმი
-            </button>
-            <button type="button" data-city-choice="kutaisi" id="weather-city-btn-kutaisi"
-              class="weather-city-btn px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-black/25 text-white border border-white/15 cursor-pointer">
-              ქუთაისი
-            </button>
-            <button type="button" id="weather-geo-btn"
-              class="px-1.5 py-0.5 rounded-lg text-[11px] bg-black/25 text-white border border-white/15 cursor-pointer"
-              title="ჩემი ლოკაციის ამინდი">
-              <span>📍</span>
-              <span id="weather-geo-btn-text" class="hidden">ჩემი ქალაქი</span>
-            </button>
-            <button type="button" id="weather-refresh-btn"
-              class="px-1.5 py-0.5 rounded-lg text-[11px] bg-black/25 text-white/80 hover:text-white border border-white/15 cursor-pointer"
-              title="ამინდის განახლება">
-              🔄
-            </button>
-          </div>
-        </div>
-      </div>
-
       <!-- Language Switcher & Login Controls aligned on the same row on desktop -->
       <div class="w-full lg:w-auto pt-1.5 lg:pt-0 border-t lg:border-t-0 border-white/15 flex flex-wrap items-center justify-end gap-1.5 shrink-0">
         <!-- Compact Language Switcher Dropdown -->
@@ -720,162 +643,11 @@
       </div>
     </div>
 
-    <!-- Admin Notice Shown Only When Live Info Banner Is Hidden -->
-    <div id="live-info-banner-hidden-notice"
-      class="owner-only-admin-el hidden w-full lg:flex-1 min-w-0 rounded-xl bg-amber-50 border border-dashed border-amber-400 px-3 py-1.5 flex items-center justify-between gap-2 text-xs">
-      <span class="font-bold text-amber-950">👁️ საათის და ამინდის გრაფა ამჟამად დამალულია კლიენტებისთვის.</span>
-      <div class="flex items-center gap-2">
-        <button type="button" data-lb-toggle-visibility="1"
-          class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer">
-          👁️ გრაფის გამოჩენა
-        </button>
-        <button type="button" data-lb-open-manager="1"
-          class="px-3 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold cursor-pointer">
-          ⚙️ მართვა
-        </button>
-      </div>
-    </div>
   </header>
 
   <!-- MOBILE-FIRST WORKSPACE, QUICK CONTACT, WEATHER SWITCHER & OWNER CONTROL PANEL TOOLBAR -->
   <section id="top" class="bg-white border-b border-zinc-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
-      <!-- On-Page Admin Live Info Banner (Clock, Weather & Announcements Bar) Manager Panel -->
-      <div id="inline-live-banner-manager-panel"
-        class="owner-only-admin-el hidden rounded-2xl bg-gradient-to-br from-blue-50/95 via-white to-amber-50/60 border-2 border-blue-400 p-4 space-y-4 shadow-lg">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-blue-200/80">
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-zinc-950 flex items-center gap-2">
-              <span>⏰☀️🎨</span>
-              <span>საათის, ამინდის და ინფორმაციის გრაფის სრული მართვა (ფერები, გადაადგილება, წაშლა და დამატება)</span>
-            </h3>
-            <p class="text-xs text-zinc-600">
-              შეუცვალეთ ფერი თვითონ მთლიან გრაფას (შავის ნაცვლად ნებისმიერი ფერი), გადაადგილეთ ნებისმიერი ნაწერი
-              <strong>⬅️ ➡️ ⬆️ ⬇️</strong> ან მაუსით გადათრევით, შეუცვალეთ <strong>🔤 ნაწერის ფერი</strong> და
-              <strong>🪣 უკან საღებავი</strong>, წაშალეთ ან ახლიდან დაამატეთ ნებისმიერი ელემენტი.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
-            <button type="button" data-lb-toggle-visibility="1"
-              class="lb-visibility-toggle-btn min-h-[34px] px-3 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-800 border border-zinc-300 text-xs font-extrabold cursor-pointer">
-              👁️ გრაფის დამალვა / გამოჩენა
-            </button>
-            <button type="button" data-lb-reset-all="1"
-              class="min-h-[34px] px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold cursor-pointer">
-              🔄 საწყისზე აღდგენა
-            </button>
-            <button type="button" id="close-inline-live-banner-manager-btn"
-              class="min-h-[34px] px-3 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer">
-              ✕ დახურვა
-            </button>
-          </div>
-        </div>
-
-        <!-- 1. Whole Bar Background & Border Color Picker + 12 Presets (Change the Black Bar to Any Color) -->
-        <div class="p-3 rounded-xl bg-white border border-blue-200/90 space-y-2.5 shadow-2xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-zinc-900 cursor-pointer">
-                <span>🪣 1. მთლიანი გრაფის ფონის ფერი (შავის სხვა ფრად შეცვლა):</span>
-                <input id="inline-lb-bg-picker" type="color" value="#1e3a8a" data-lb-bar-bg-picker="1"
-                  class="w-9 h-8 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0" />
-              </label>
-              <span data-lb-bar-bg-hex="1"
-                class="font-mono-num text-xs font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#1E3A8A</span>
-            </div>
-            <span class="text-[11px] font-semibold text-zinc-500">დააჭირეთ სასურველ ფერს ან აირჩიეთ პალიტრიდან:</span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5" data-lb-bar-swatches="1">
-            <button type="button" data-lb-bar-preset="#1e3a8a"
-              class="px-2.5 py-1.5 rounded-lg bg-[#1e3a8a] text-white text-[11px] font-extrabold border border-blue-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🔵
-              სამეფო ლურჯი</button>
-            <button type="button" data-lb-bar-preset="#065f46"
-              class="px-2.5 py-1.5 rounded-lg bg-[#065f46] text-white text-[11px] font-extrabold border border-emerald-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🟢
-              ზურმუხტისფერი</button>
-            <button type="button" data-lb-bar-preset="#b45309"
-              class="px-2.5 py-1.5 rounded-lg bg-[#b45309] text-white text-[11px] font-extrabold border border-amber-300 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🟠
-              ოქროსფერი / ქარვა</button>
-            <button type="button" data-lb-bar-preset="#991b1b"
-              class="px-2.5 py-1.5 rounded-lg bg-[#991b1b] text-white text-[11px] font-extrabold border border-rose-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🔴
-              სცენის წითელი</button>
-            <button type="button" data-lb-bar-preset="#4c1d95"
-              class="px-2.5 py-1.5 rounded-lg bg-[#4c1d95] text-white text-[11px] font-extrabold border border-violet-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🟣
-              იისფერი</button>
-            <button type="button" data-lb-bar-preset="#0369a1"
-              class="px-2.5 py-1.5 rounded-lg bg-[#0369a1] text-white text-[11px] font-extrabold border border-sky-300 shadow-2xs hover:scale-105 fast-transition cursor-pointer">💎
-              ცისფერი</button>
-            <button type="button" data-lb-bar-preset="#be185d"
-              class="px-2.5 py-1.5 rounded-lg bg-[#be185d] text-white text-[11px] font-extrabold border border-pink-300 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🌸
-              ჟოლოსფერი</button>
-            <button type="button" data-lb-bar-preset="#fffbeb"
-              class="px-2.5 py-1.5 rounded-lg bg-[#fffbeb] text-zinc-900 text-[11px] font-extrabold border border-amber-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">☀️
-              ღია კრემისფერი</button>
-            <button type="button" data-lb-bar-preset="#ffffff"
-              class="px-2.5 py-1.5 rounded-lg bg-[#ffffff] text-zinc-900 text-[11px] font-extrabold border border-zinc-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">⬜
-              ქათქათა თეთრი</button>
-            <button type="button" data-lb-bar-preset="#dcfce7"
-              class="px-2.5 py-1.5 rounded-lg bg-[#dcfce7] text-emerald-950 text-[11px] font-extrabold border border-emerald-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🌿
-              ღია მწვანე</button>
-            <button type="button" data-lb-bar-preset="#334155"
-              class="px-2.5 py-1.5 rounded-lg bg-[#334155] text-white text-[11px] font-extrabold border border-slate-400 shadow-2xs hover:scale-105 fast-transition cursor-pointer">🩶
-              ნაცრისფერი</button>
-            <button type="button" data-lb-bar-preset="#09090b"
-              class="px-2.5 py-1.5 rounded-lg bg-[#09090b] text-white text-[11px] font-extrabold border border-zinc-600 shadow-2xs hover:scale-105 fast-transition cursor-pointer">⬛
-              შავი</button>
-          </div>
-        </div>
-
-        <!-- 2. Add New Custom Text Item + Re-Add Deleted Widgets (Clock, Weather, Date, Cities, Delivery, etc.) -->
-        <div class="p-3 rounded-xl bg-white border border-blue-200/90 space-y-2.5 shadow-2xs">
-          <div class="text-xs font-extrabold text-zinc-900">
-            ➕ 2. ახალი ნაწერის დამატება ამ გრაფაში ან წაშლილი ბლოკების (საათი, ამინდი, თარიღი) ახლიდან ჩასმა:
-          </div>
-          <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2">
-            <input id="inline-lb-new-item-input" type="text"
-              placeholder="ჩაწერეთ ახალი ნაწერი (მაგ: 🎤 მიკროფონებზე აქცია, 📞 551 58 85 79, ⚡ სწრაფი მიწოდება)..."
-              class="flex-1 min-h-[40px] px-3.5 py-1.5 rounded-xl border border-zinc-300 bg-stone-50 focus:bg-white text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:border-zinc-900" />
-            <div class="flex flex-wrap items-center gap-2">
-              <label
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-100 border border-zinc-200 text-[11px] font-extrabold text-zinc-800 cursor-pointer"
-                title="ახალი ნაწერის ფერი">
-                <span>🔤 ნაწერის ფერი:</span>
-                <input id="inline-lb-new-text-color" type="color" value="#ffffff"
-                  class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
-              </label>
-              <label
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-100 border border-zinc-200 text-[11px] font-extrabold text-zinc-800 cursor-pointer"
-                title="ახალი ნაწერის უკან საღებავის ჩასხმა">
-                <span>🪣 საღებავის ჩასხმა:</span>
-                <input id="inline-lb-new-bg-color" type="color" value="#d97706"
-                  class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
-              </label>
-              <button type="button" id="inline-lb-add-item-btn"
-                class="theme-bg min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow-sm active:scale-95 fast-transition cursor-pointer whitespace-nowrap">
-                + ახალი ნაწერის დამატება
-              </button>
-            </div>
-          </div>
-
-          <!-- 1-Click Restore / Add Built-In Widgets -->
-          <div id="inline-lb-restore-widgets-bar"
-            class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-100"></div>
-        </div>
-
-        <!-- 3. List of All Items in the Bar (Move Left/Right/X/Y, Edit Text, Change Text Color, Pour Background Paint, Delete) -->
-        <div class="space-y-2">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <div class="text-xs font-extrabold text-zinc-900">
-              🛠️ 3. გრაფაში არსებული ყველა ნაწერის გადაადგილება (⬅️ ➡️ ⬆️ ⬇️), ფერის შეცვლა (🔤 / 🪣) და წაშლა (✕):
-            </div>
-            <span class="text-[11px] font-semibold text-blue-700">
-              შეგიძლიათ პირდაპირ ზედა ზოლზეც მოკიდოთ მაუსი ნებისმიერ ნაწერს და გადაათრიოთ!
-            </span>
-          </div>
-          <div id="inline-live-banner-items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-        </div>
-      </div>
-
       <!-- "ყველა პროდუქტი" და კატეგორიების გრაფა + სორტირება (სულ ზევით) -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div id="category-tabs-bar"
@@ -914,20 +686,6 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
-          <button id="toggle-cat-manager-btn" type="button"
-            class="owner-only-admin-el min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-extrabold text-amber-950 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer shadow-xs"
-            title="გრაფების (კატეგორიების) დამატება, ნაწერის ფერის შეცვლა და უკან საღებავის ჩასხმა">
-            <span>📂🎨</span>
-            <span>+ გრაფის დამატება / ფერები</span>
-          </button>
-
-          <button id="top-open-live-banner-manager-btn" type="button"
-            class="owner-only-admin-el min-h-[38px] px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-xs font-extrabold text-blue-950 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer shadow-xs"
-            title="საათის და ამინდის გრაფის (შავი ზოლის) ფერის შეცვლა, ნაწერების გადაადგილება, წაშლა და ახლიდან დამატება">
-            <span>⏰☀️🎨</span>
-            <span>საათის/ამინდის გრაფის მართვა</span>
-          </button>
-
           <button id="quick-add-product-btn" type="button"
             class="min-h-[38px] px-3.5 py-1.5 rounded-xl border theme-border theme-bg-soft text-xs font-semibold text-zinc-900 hover:bg-stone-100 flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.98] fast-transition cursor-pointer">
             <svg class="w-4 h-4 theme-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -1077,58 +835,7 @@
         </div>
       </div>
 
-      <!-- On-Page Admin Category / Section Manager Panel (Add Unlimited Categories like "მიკროფონი", Change Text Color & Pour Background Paint) -->
-      <div id="inline-cat-manager-panel"
-        class="owner-only-admin-el hidden rounded-2xl bg-gradient-to-br from-amber-50/95 via-white to-stone-50 border-2 theme-border p-4 space-y-3.5 shadow-md">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-zinc-200/80">
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-zinc-950 flex items-center gap-2">
-              <span>📂🎨</span>
-              <span>გრაფების (კატეგორიების) დამატება, ნაწერის ფერი და უკან საღებავის ჩასხმა</span>
-            </h3>
-            <p class="text-xs text-zinc-600">
-              დაამატეთ რამდენი გრაფაც გსურთ (მაგ: <strong>მიკროფონი</strong>, <strong>განათება</strong>,
-              <strong>სადგამები</strong>) და თითოეულ გრაფაზე შეცვალეთ <strong>🔤 ნაწერის ფერი</strong> ან ჩაასხით
-              <strong>🪣 უკან საღებავი (ფონის ფერი)</strong>.
-            </p>
-          </div>
-          <button type="button" id="close-inline-cat-manager-btn"
-            class="self-start sm:self-auto min-h-[34px] px-3 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer shrink-0">
-            ✕ დახურვა
-          </button>
-        </div>
-
-        <div
-          class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2 bg-white/90 p-2.5 rounded-xl border border-amber-200/90">
-          <input id="inline-new-cat-input" type="text"
-            placeholder="ჩაწერეთ ახალი გრაფის სახელი (მაგ: მიკროფონი, განათება, კაბელები)..."
-            class="flex-1 min-h-[42px] px-3.5 py-2 rounded-xl border border-zinc-300 bg-white text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:border-zinc-900" />
-          <div class="flex flex-wrap items-center gap-2">
-            <label
-              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-100 border border-zinc-200 text-[11px] font-extrabold text-zinc-800 cursor-pointer"
-              title="ახალი გრაფის ნაწერის ფერი">
-              <span>🔤 ნაწერის ფერი:</span>
-              <input id="inline-new-cat-text-color" type="color" value="#ffffff" data-touched="false"
-                class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
-            </label>
-            <label
-              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-100 border border-zinc-200 text-[11px] font-extrabold text-zinc-800 cursor-pointer"
-              title="ახალი გრაფის უკან საღებავის ჩასხმა">
-              <span>🪣 საღებავის ჩასხმა:</span>
-              <input id="inline-new-cat-bg-color" type="color" value="#d97706" data-touched="false"
-                class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
-            </label>
-            <button type="button" id="inline-add-cat-btn"
-              class="theme-bg min-h-[42px] px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow-sm active:scale-95 fast-transition cursor-pointer whitespace-nowrap">
-              + ახალი გრაფის დამატება
-            </button>
-          </div>
-        </div>
-
-        <div id="inline-cat-manager-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <!-- Row 1: Search Bar + Theme + Control Panel Buttons -->
+      <!-- Row 1: Search Bar + Control Panel Buttons -->
       <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5">
         <!-- Search input with >= 44px touch height -->
         <div class="relative flex-1">
@@ -1150,19 +857,8 @@
           </button>
         </div>
 
-        <!-- Theme Customizer + Admin Control Panel Button -->
+        <!-- Admin Control Panel Button -->
         <div class="flex flex-wrap items-center justify-end gap-2">
-          <!-- Theme Customizer Toggle Button -->
-          <button id="theme-panel-toggle" type="button" aria-expanded="false" aria-controls="theme-customizer-panel"
-            class="min-h-[44px] px-3.5 py-2 rounded-xl border-2 theme-border theme-bg-soft text-xs font-extrabold text-zinc-900 flex items-center gap-2 active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 theme-ring cursor-pointer shadow-xs">
-            <span class="w-4 h-4 rounded-full theme-bg inline-block shrink-0 shadow-inner"></span>
-            <span>🎨 ფერების მენიუ</span>
-            <svg id="theme-chevron" class="w-3.5 h-3.5 text-zinc-500 fast-transition" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
           <!-- STORE OWNER CONTROL PANEL BUTTON (მართვის პანელი) -->
           <button id="open-control-panel-btn" type="button"
             class="min-h-[44px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold flex items-center gap-2 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 theme-ring cursor-pointer">
@@ -1181,6 +877,16 @@
             <span>ბანკების კოდები</span>
           </button>
 
+          <!-- SALES & INSTALLMENT NOTIFICATIONS ADMIN BUTTON (🔔 განვადებები & გაყიდვები) -->
+          <button id="toolbar-sales-notifications-btn" type="button"
+            class="owner-only-admin-el min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer relative"
+            title="ვინმე განვადებას ან ბარათით გადახდას რომ გააკეთებს — აქ გამოჩნდება ყველა შეტყობინება">
+            <span>🔔</span>
+            <span>განვადებები / შეკვეთები</span>
+            <span id="toolbar-sales-unread-badge"
+              class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black leading-none">0</span>
+          </button>
+
           <!-- CUSTOMER VIEW PREVIEW BUTTON (კლიენტის ხედი) -->
           <button id="enter-customer-view-btn" type="button"
             class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-[0.97] fast-transition whitespace-nowrap shrink-0 cursor-pointer"
@@ -1191,93 +897,16 @@
         </div>
       </div>
 
-      <!-- Row 1.5: Interactive Site Weather Control Bar (☀️ მზე • 🌧️ წვიმა • ❄️ თოვლი • 🌤️ გამორთვა • 🔄 ავტომატური/სინქრონიზებული) + Direct On-Page Text Edit Toggle -->
+      <!-- Row 1.5: Direct On-Page Controls -->
       <div id="owner-admin-toolbar-row"
-        class="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2 rounded-2xl bg-stone-100/90 border border-zinc-200/80">
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="საიტის ამინდის მართვა">
-          <span id="weather-bar-label" class="text-xs font-extrabold text-zinc-800 mr-1 flex items-center gap-1">
-            <span>🌦️</span>
-            <span>საიტის ამინდი:</span>
-          </span>
-
-          <button type="button" data-weather-btn="sun"
-            class="weather-mode-btn min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-zinc-200 bg-white text-zinc-800 hover:bg-amber-50 active:scale-95 fast-transition cursor-pointer"
-            title="მზიანი ამინდის ჩართვა საიტზე">
-            <span>☀️</span>
-            <span data-weather-txt="sun">მზე</span>
-          </button>
-
-          <button type="button" data-weather-btn="rain"
-            class="weather-mode-btn min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-zinc-200 bg-white text-zinc-800 hover:bg-sky-50 active:scale-95 fast-transition cursor-pointer"
-            title="წვიმის ეფექტის ჩართვა საიტზე">
-            <span>🌧️</span>
-            <span data-weather-txt="rain">წვიმა</span>
-          </button>
-
-          <button type="button" data-weather-btn="snow"
-            class="weather-mode-btn min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-zinc-200 bg-white text-zinc-800 hover:bg-indigo-50 active:scale-95 fast-transition cursor-pointer"
-            title="თოვლის ეფექტის ჩართვა საიტზე">
-            <span>❄️</span>
-            <span data-weather-txt="snow">თოვლი</span>
-          </button>
-
-          <button type="button" data-weather-btn="off"
-            class="weather-mode-btn min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-zinc-200 bg-white text-zinc-700 hover:bg-stone-200 active:scale-95 fast-transition cursor-pointer"
-            title="ამინდის ეფექტის გამორთვა">
-            <span>🌤️</span>
-            <span data-weather-txt="off">ჩვეულებრივი</span>
-          </button>
-
-          <!-- Auto-Sync with Real Weather Forecast Toggle Button -->
-          <button type="button" data-weather-auto-sync-btn="1"
-            class="min-h-[36px] px-3 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border border-emerald-400 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 active:scale-95 fast-transition cursor-pointer shadow-2xs"
-            title="როცა ჩართულია, საიტზე ავტომატურად ჩაირთვება მზე ☀️, წვიმა 🌧️ ან თოვლი ❄️ რეალური ამინდის პროგნოზის მიხედვით">
-            <span>🔄</span>
-            <span data-weather-auto-sync-label="1">ავტომატური (სინქრონიზებული)</span>
-          </button>
-
-          <!-- Weather Intensity Slider -->
-          <div class="flex items-center gap-1.5 ml-1 pl-2 border-l border-zinc-300">
-            <label for="toolbar-weather-intensity" id="weather-intensity-label"
-              class="text-[11px] font-semibold text-zinc-600 whitespace-nowrap">
-              სიძლიერე:
-            </label>
-            <input id="toolbar-weather-intensity" type="range" min="20" max="100" step="5" value="65"
-              class="w-20 sm:w-24 accent-amber-600 cursor-pointer"
-              title="თოვლის / წვიმის / მზის სიძლიერის რეგულირება" />
-          </div>
-        </div>
-
+        class="flex flex-wrap items-center justify-end gap-2.5 px-3 py-2 rounded-2xl bg-stone-100/90 border border-zinc-200/80">
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Direct On-Page Box / Section Manual Move Mode Toggle ("გრაფების ხელით გადაადგილება") -->
-          <button id="toggle-move-blocks-btn" type="button"
-            class="min-h-[36px] px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 text-xs font-extrabold flex items-center gap-1.5 active:scale-95 fast-transition cursor-pointer"
-            title="ჩართეთ და მაუსით ან ხელით გადაადგილეთ ნებისმიერი გრაფა, ბლოკი ან პროდუქტის ბარათი საიტზე">
-            <span>✋</span>
-            <span id="move-blocks-btn-label">გრაფების ხელით გადაადგილება: გამორთულია</span>
-          </button>
-
-          <button id="reset-blocks-layout-btn" type="button"
-            class="hidden min-h-[36px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-bold items-center gap-1 active:scale-95 fast-transition cursor-pointer"
-            title="ყველა გრაფის საწყის ადგილზე დაბრუნება">
-            <span>🔄</span>
-            <span>განლაგების განულება</span>
-          </button>
-
           <!-- Direct On-Page Visual Text Editor Mode Toggle -->
           <button id="toggle-live-edit-btn" type="button"
             class="min-h-[36px] px-3 py-1 rounded-xl bg-white hover:bg-amber-50 text-zinc-800 border border-zinc-300 text-xs font-bold flex items-center gap-1.5 active:scale-95 fast-transition cursor-pointer"
             title="ჩართეთ და პირდაპირ საიტზევე ხელით შეცვალეთ ნებისმიერი წარწერა და ტექსტი">
             <span>✏️</span>
             <span id="live-edit-btn-label">საიტზე ტექსტების ხელით ჩასწორება: გამორთულია</span>
-          </button>
-
-          <!-- AI Bot Training & Customization Button (Owner Only) -->
-          <button type="button" data-open-ai-bot-modal="1"
-            class="min-h-[36px] px-3 py-1 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white border border-violet-500 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95 fast-transition cursor-pointer"
-            title="ხელოვნური ინტელექტის ბოტის სწავლება, კითხვა-პასუხის დამატება და საიტზე მორგება">
-            <span>🤖🎓</span>
-            <span>AI ბოტის სწავლება</span>
           </button>
 
           <!-- 1-Click Seller Away / Online Toggle for AI Auto-Reply -->
@@ -1298,492 +927,6 @@
         </div>
       </div>
 
-      <!-- Collapsible Theme & Full Color Customization Panel -->
-      <div id="theme-customizer-panel"
-        class="hidden rounded-2xl bg-gradient-to-br from-amber-50/90 via-white to-stone-50 border-2 theme-border p-4 sm:p-5 space-y-4 shadow-lg"
-        role="region" aria-label="საიტის ფერების და ლამაზი გაფორმების მართვის მენიუ">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-zinc-200/80">
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-zinc-950 flex items-center gap-2">
-              <span>🎨</span>
-              <span>საიტის ფერების და ლამაზი გაფორმების მენიუ</span>
-            </h2>
-            <p class="text-xs text-zinc-600">
-              შეარჩიეთ მზა ფერთა თემა 1 დაჭერით ან ცალ-ცალკე შეცვალეთ ღილაკების, უკანა ფონის, პროდუქტის უჯრების, ზედა
-              ზოლის, ფასების და სათაურების ფერები.
-            </p>
-          </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
-            <button type="button" id="reset-all-colors-btn"
-              class="min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer active:scale-95 fast-transition"
-              title="საწყის ფერებზე დაბრუნება">
-              <span>🔄</span>
-              <span>საწყისი ფერები</span>
-            </button>
-            <button type="button" id="close-theme-panel-btn"
-              class="min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-extrabold cursor-pointer active:scale-95 fast-transition">
-              ✕ დახურვა
-            </button>
-          </div>
-        </div>
-
-        <!-- 1. 12 Ready-Made Complete Site Color Palettes -->
-        <div class="space-y-2">
-          <div class="text-xs font-extrabold text-zinc-800">1. მზა ფერთა კომბინაციები (1 დაჭერით მთლიანი საიტის
-            გაფორმება):</div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2" id="theme-presets-container">
-            <button type="button" data-theme-color="#d97706" data-theme-hover="#b45309" data-preset-page-bg="#fafaf9"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#d97706"
-              data-preset-title-color="#09090b" data-preset-frame="default"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-300 bg-white hover:bg-amber-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#d97706] shrink-0 ring-2 ring-amber-200"></span>
-              <span class="truncate">☀️ ოქროსფერი მზე</span>
-            </button>
-
-            <button type="button" data-theme-color="#e11d48" data-theme-hover="#be123c" data-preset-page-bg="#fff1f2"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#e11d48"
-              data-preset-title-color="#09090b" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-rose-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#e11d48] shrink-0 ring-2 ring-rose-200"></span>
-              <span class="truncate">🔴 სცენის წითელი</span>
-            </button>
-
-            <button type="button" data-theme-color="#2563eb" data-theme-hover="#1d4ed8" data-preset-page-bg="#f0f7ff"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#2563eb"
-              data-preset-title-color="#0f172a" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-blue-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#2563eb] shrink-0 ring-2 ring-blue-200"></span>
-              <span class="truncate">🔵 სამეფო ლურჯი</span>
-            </button>
-
-            <button type="button" data-theme-color="#059669" data-theme-hover="#047857" data-preset-page-bg="#f0fdf4"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#059669"
-              data-preset-title-color="#064e3b" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-emerald-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#059669] shrink-0 ring-2 ring-emerald-200"></span>
-              <span class="truncate">🟢 ზურმუხტისფერი</span>
-            </button>
-
-            <button type="button" data-theme-color="#7c3aed" data-theme-hover="#6d28d9" data-preset-page-bg="#f5f3ff"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#7c3aed"
-              data-preset-title-color="#1e1b4b" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-violet-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#7c3aed] shrink-0 ring-2 ring-violet-200"></span>
-              <span class="truncate">🟣 სტუდიური იისფერი</span>
-            </button>
-
-            <button type="button" data-theme-color="#ea580c" data-theme-hover="#c2410c" data-preset-page-bg="#fff7ed"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#ea580c"
-              data-preset-title-color="#1c1917" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-orange-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#ea580c] shrink-0 ring-2 ring-orange-200"></span>
-              <span class="truncate">🟠 თბილი სპილენძი</span>
-            </button>
-
-            <button type="button" data-theme-color="#0891b2" data-theme-hover="#0e7490" data-preset-page-bg="#ecfeff"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#0891b2"
-              data-preset-title-color="#083344" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-cyan-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#0891b2] shrink-0 ring-2 ring-cyan-200"></span>
-              <span class="truncate">💎 ფირუზისფერი</span>
-            </button>
-
-            <button type="button" data-theme-color="#db2777" data-theme-hover="#be185d" data-preset-page-bg="#fdf2f8"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#db2777"
-              data-preset-title-color="#500724" data-preset-frame="accent-border"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-pink-50/60 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#db2777] shrink-0 ring-2 ring-pink-200"></span>
-              <span class="truncate">🌸 ვარდისფერი ოქრო</span>
-            </button>
-
-            <button type="button" data-theme-color="#b45309" data-theme-hover="#92400e" data-preset-page-bg="#fefce8"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#fffbeb" data-preset-price-color="#d97706"
-              data-preset-title-color="#1c1917" data-preset-frame="gold-glow"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-amber-50 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#f59e0b] shrink-0 ring-2 ring-yellow-300"></span>
-              <span class="truncate">👑 VIP ოქროსფერი</span>
-            </button>
-
-            <button type="button" data-theme-color="#4f46e5" data-theme-hover="#4338ca" data-preset-page-bg="#eef2ff"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#4f46e5"
-              data-preset-title-color="#1e1b4b" data-preset-frame="neon-shadow"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-indigo-50 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#4f46e5] shrink-0 ring-2 ring-indigo-200"></span>
-              <span class="truncate">⚡ ელექტრო ინდიგო</span>
-            </button>
-
-            <button type="button" data-theme-color="#0d9488" data-theme-hover="#0f766e" data-preset-page-bg="#f5f5f4"
-              data-preset-card-bg="#fafaf9" data-preset-header-bg="#ffffff" data-preset-price-color="#0f766e"
-              data-preset-title-color="#18181b" data-preset-frame="default"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-teal-50 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#0d9488] shrink-0 ring-2 ring-teal-200"></span>
-              <span class="truncate">🌿 მშვიდი ზურმუხტი</span>
-            </button>
-
-            <button type="button" data-theme-color="#dc2626" data-theme-hover="#b91c1c" data-preset-page-bg="#fef2f2"
-              data-preset-card-bg="#ffffff" data-preset-header-bg="#ffffff" data-preset-price-color="#dc2626"
-              data-preset-title-color="#09090b" data-preset-frame="gold-glow"
-              class="theme-preset-btn min-h-[42px] px-2.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-red-50 flex items-center gap-2 text-xs font-bold text-zinc-900 active:scale-[0.98] fast-transition cursor-pointer">
-              <span class="w-4 h-4 rounded-full bg-[#dc2626] shrink-0 ring-2 ring-red-200"></span>
-              <span class="truncate">🔥 აქციის რუბინი</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. 6 Individual Zone Color Pickers + Quick Swatches -->
-        <div class="space-y-2 pt-2 border-t border-zinc-200/80">
-          <div class="text-xs font-extrabold text-zinc-800">2. საიტის თითოეული ნაწილის ფერის ცალ-ცალკე კორექცია:</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <!-- Picker 1: Primary Accent & Buttons -->
-            <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2 shadow-2xs">
-              <div class="flex items-center justify-between gap-2">
-                <label for="custom-color-picker" class="text-xs font-extrabold text-zinc-900">1. ღილაკების და აქცენტის
-                  ფერი:</label>
-                <span id="active-hex-readout"
-                  class="font-mono-num text-[11px] font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#D97706</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="custom-color-picker" type="color" value="#d97706"
-                  class="w-11 h-9 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0"
-                  aria-label="ღილაკების და აქცენტის ფერი" />
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-quick-color-target="primary" data-quick-color-hex="#d97706"
-                    class="w-6 h-6 rounded-full bg-[#d97706] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ოქროსფერი"></button>
-                  <button type="button" data-quick-color-target="primary" data-quick-color-hex="#e11d48"
-                    class="w-6 h-6 rounded-full bg-[#e11d48] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="წითელი"></button>
-                  <button type="button" data-quick-color-target="primary" data-quick-color-hex="#2563eb"
-                    class="w-6 h-6 rounded-full bg-[#2563eb] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ლურჯი"></button>
-                  <button type="button" data-quick-color-target="primary" data-quick-color-hex="#059669"
-                    class="w-6 h-6 rounded-full bg-[#059669] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მწვანე"></button>
-                  <button type="button" data-quick-color-target="primary" data-quick-color-hex="#7c3aed"
-                    class="w-6 h-6 rounded-full bg-[#7c3aed] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="იისფერი"></button>
-                  <button type="button" data-quick-color-target="primary" data-quick-color-hex="#ea580c"
-                    class="w-6 h-6 rounded-full bg-[#ea580c] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ნარინჯისფერი"></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Picker 2: Page Background Color -->
-            <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2 shadow-2xs">
-              <div class="flex items-center justify-between gap-2">
-                <label for="custom-page-bg-picker" class="text-xs font-extrabold text-zinc-900">2. საიტის უკანა ფონის
-                  ფერი:</label>
-                <span id="page-bg-hex-readout"
-                  class="font-mono-num text-[11px] font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#FAFAF9</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="custom-page-bg-picker" type="color" value="#fafaf9"
-                  class="w-11 h-9 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0"
-                  aria-label="საიტის უკანა ფონის ფერი" />
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-quick-color-target="pageBg" data-quick-color-hex="#fafaf9"
-                    class="w-6 h-6 rounded-full bg-[#fafaf9] border border-zinc-400 cursor-pointer hover:scale-110 fast-transition"
-                    title="სტანდარტული ღია"></button>
-                  <button type="button" data-quick-color-target="pageBg" data-quick-color-hex="#ffffff"
-                    class="w-6 h-6 rounded-full bg-[#ffffff] border border-zinc-400 cursor-pointer hover:scale-110 fast-transition"
-                    title="ქათქათა თეთრი"></button>
-                  <button type="button" data-quick-color-target="pageBg" data-quick-color-hex="#fefce8"
-                    class="w-6 h-6 rounded-full bg-[#fefce8] border border-amber-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="თბილი ოქროსფერი კრემი"></button>
-                  <button type="button" data-quick-color-target="pageBg" data-quick-color-hex="#f0f9ff"
-                    class="w-6 h-6 rounded-full bg-[#f0f9ff] border border-sky-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ღია ცისფერი"></button>
-                  <button type="button" data-quick-color-target="pageBg" data-quick-color-hex="#f0fdf4"
-                    class="w-6 h-6 rounded-full bg-[#f0fdf4] border border-emerald-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ღია მწვანე"></button>
-                  <button type="button" data-quick-color-target="pageBg" data-quick-color-hex="#fdf2f8"
-                    class="w-6 h-6 rounded-full bg-[#fdf2f8] border border-pink-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ღია ვარდისფერი"></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Picker 3: Product Card Background Color -->
-            <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2 shadow-2xs">
-              <div class="flex items-center justify-between gap-2">
-                <label for="custom-card-bg-picker" class="text-xs font-extrabold text-zinc-900">3. პროდუქტის უჯრების
-                  ფონი:</label>
-                <span id="card-bg-hex-readout"
-                  class="font-mono-num text-[11px] font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#FFFFFF</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="custom-card-bg-picker" type="color" value="#ffffff"
-                  class="w-11 h-9 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0"
-                  aria-label="პროდუქტის უჯრების ფონი" />
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-quick-color-target="cardBg" data-quick-color-hex="#ffffff"
-                    class="w-6 h-6 rounded-full bg-[#ffffff] border border-zinc-400 cursor-pointer hover:scale-110 fast-transition"
-                    title="თეთრი"></button>
-                  <button type="button" data-quick-color-target="cardBg" data-quick-color-hex="#fafaf9"
-                    class="w-6 h-6 rounded-full bg-[#fafaf9] border border-zinc-400 cursor-pointer hover:scale-110 fast-transition"
-                    title="რბილი კრემისფერი"></button>
-                  <button type="button" data-quick-color-target="cardBg" data-quick-color-hex="#fffbeb"
-                    class="w-6 h-6 rounded-full bg-[#fffbeb] border border-amber-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ოქროსფერი ელფერი"></button>
-                  <button type="button" data-quick-color-target="cardBg" data-quick-color-hex="#f0f9ff"
-                    class="w-6 h-6 rounded-full bg-[#f0f9ff] border border-sky-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ცისფერი ელფერი"></button>
-                  <button type="button" data-quick-color-target="cardBg" data-quick-color-hex="#f0fdf4"
-                    class="w-6 h-6 rounded-full bg-[#f0fdf4] border border-emerald-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მწვანე ელფერი"></button>
-                  <button type="button" data-quick-color-target="cardBg" data-quick-color-hex="#fff1f2"
-                    class="w-6 h-6 rounded-full bg-[#fff1f2] border border-rose-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ვარდისფერი ელფერი"></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Picker 4: Top Header Bar Background Color -->
-            <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2 shadow-2xs">
-              <div class="flex items-center justify-between gap-2">
-                <label for="custom-header-bg-picker" class="text-xs font-extrabold text-zinc-900">4. ზედა ზოლის
-                  (ჰედერის) ფერი:</label>
-                <span id="header-bg-hex-readout"
-                  class="font-mono-num text-[11px] font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#FFFFFF</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="custom-header-bg-picker" type="color" value="#ffffff"
-                  class="w-11 h-9 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0"
-                  aria-label="ზედა ზოლის ფერი" />
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-quick-color-target="headerBg" data-quick-color-hex="#ffffff"
-                    class="w-6 h-6 rounded-full bg-[#ffffff] border border-zinc-400 cursor-pointer hover:scale-110 fast-transition"
-                    title="თეთრი"></button>
-                  <button type="button" data-quick-color-target="headerBg" data-quick-color-hex="#fffbeb"
-                    class="w-6 h-6 rounded-full bg-[#fffbeb] border border-amber-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ოქროსფერი"></button>
-                  <button type="button" data-quick-color-target="headerBg" data-quick-color-hex="#eff6ff"
-                    class="w-6 h-6 rounded-full bg-[#eff6ff] border border-blue-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ცისფერი"></button>
-                  <button type="button" data-quick-color-target="headerBg" data-quick-color-hex="#ecfdf5"
-                    class="w-6 h-6 rounded-full bg-[#ecfdf5] border border-emerald-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მწვანე"></button>
-                  <button type="button" data-quick-color-target="headerBg" data-quick-color-hex="#fff1f2"
-                    class="w-6 h-6 rounded-full bg-[#fff1f2] border border-rose-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ვარდისფერი"></button>
-                  <button type="button" data-quick-color-target="headerBg" data-quick-color-hex="#f5f3ff"
-                    class="w-6 h-6 rounded-full bg-[#f5f3ff] border border-violet-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="იისფერი"></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Picker 5: Sale Price Color -->
-            <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2 shadow-2xs">
-              <div class="flex items-center justify-between gap-2">
-                <label for="custom-price-color-picker" class="text-xs font-extrabold text-zinc-900">5. აქციის ფასის ფერი
-                  (₾):</label>
-                <span id="price-color-hex-readout"
-                  class="font-mono-num text-[11px] font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#D97706</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="custom-price-color-picker" type="color" value="#d97706"
-                  class="w-11 h-9 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0"
-                  aria-label="აქციის ფასის ფერი" />
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-quick-color-target="priceColor" data-quick-color-hex="#d97706"
-                    class="w-6 h-6 rounded-full bg-[#d97706] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ოქროსფერი"></button>
-                  <button type="button" data-quick-color-target="priceColor" data-quick-color-hex="#dc2626"
-                    class="w-6 h-6 rounded-full bg-[#dc2626] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მკვეთრი წითელი"></button>
-                  <button type="button" data-quick-color-target="priceColor" data-quick-color-hex="#059669"
-                    class="w-6 h-6 rounded-full bg-[#059669] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მწვანე"></button>
-                  <button type="button" data-quick-color-target="priceColor" data-quick-color-hex="#2563eb"
-                    class="w-6 h-6 rounded-full bg-[#2563eb] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="ლურჯი"></button>
-                  <button type="button" data-quick-color-target="priceColor" data-quick-color-hex="#7c3aed"
-                    class="w-6 h-6 rounded-full bg-[#7c3aed] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="იისფერი"></button>
-                  <button type="button" data-quick-color-target="priceColor" data-quick-color-hex="#09090b"
-                    class="w-6 h-6 rounded-full bg-[#09090b] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="შავი"></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Picker 6: Titles & Headings Text Color -->
-            <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2 shadow-2xs">
-              <div class="flex items-center justify-between gap-2">
-                <label for="custom-title-color-picker" class="text-xs font-extrabold text-zinc-900">6. სათაურების და
-                  სახელების ფერი:</label>
-                <span id="title-color-hex-readout"
-                  class="font-mono-num text-[11px] font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#09090B</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="custom-title-color-picker" type="color" value="#09090b"
-                  class="w-11 h-9 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0"
-                  aria-label="სათაურების და სახელების ფერი" />
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-quick-color-target="titleColor" data-quick-color-hex="#09090b"
-                    class="w-6 h-6 rounded-full bg-[#09090b] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მუქი შავი"></button>
-                  <button type="button" data-quick-color-target="titleColor" data-quick-color-hex="#1e3a8a"
-                    class="w-6 h-6 rounded-full bg-[#1e3a8a] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მუქი ლურჯი"></button>
-                  <button type="button" data-quick-color-target="titleColor" data-quick-color-hex="#064e3b"
-                    class="w-6 h-6 rounded-full bg-[#064e3b] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მუქი ზურმუხტი"></button>
-                  <button type="button" data-quick-color-target="titleColor" data-quick-color-hex="#7c2d12"
-                    class="w-6 h-6 rounded-full bg-[#7c2d12] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მუქი ყავისფერი"></button>
-                  <button type="button" data-quick-color-target="titleColor" data-quick-color-hex="#581c87"
-                    class="w-6 h-6 rounded-full bg-[#581c87] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მუქი იისფერი"></button>
-                  <button type="button" data-quick-color-target="titleColor" data-quick-color-hex="#881337"
-                    class="w-6 h-6 rounded-full bg-[#881337] border border-zinc-300 cursor-pointer hover:scale-110 fast-transition"
-                    title="მუქი შინდისფერი"></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Product Card Border & Glow Decoration Style -->
-        <div class="space-y-2 pt-2 border-t border-zinc-200/80">
-          <div class="text-xs font-extrabold text-zinc-800">3. პროდუქტის უჯრების ჩარჩოს და განათების სტილი:</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" data-card-frame-btn="default"
-              class="card-frame-style-btn min-h-[40px] px-3 py-2 rounded-xl border border-zinc-900 bg-stone-100 text-xs font-bold text-zinc-900 cursor-pointer active:scale-95 fast-transition">
-              ⬜ სტანდარტული ჩარჩო
-            </button>
-            <button type="button" data-card-frame-btn="accent-border"
-              class="card-frame-style-btn min-h-[40px] px-3 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold text-zinc-800 cursor-pointer active:scale-95 fast-transition">
-              🎨 ფერადი კონტური
-            </button>
-            <button type="button" data-card-frame-btn="gold-glow"
-              class="card-frame-style-btn min-h-[40px] px-3 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold text-amber-800 cursor-pointer active:scale-95 fast-transition">
-              👑 ოქროსფერი ნათება (VIP)
-            </button>
-            <button type="button" data-card-frame-btn="neon-shadow"
-              class="card-frame-style-btn min-h-[40px] px-3 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold text-indigo-800 cursor-pointer active:scale-95 fast-transition">
-              ✨ 3D ნათება და ჩრდილი
-            </button>
-          </div>
-        </div>
-
-        <!-- 4. Category Tabs Text Color & Paint Bucket Background Fill -->
-        <div class="space-y-2.5 pt-2 border-t border-zinc-200/80">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <p class="text-xs font-extrabold text-zinc-800 uppercase tracking-wider">
-              4. კატეგორიის გრაფების ნაწერის ფერი და უკან საღებავის ჩასხმა (ყველა გრაფისთვის ცალ-ცალკე):
-            </p>
-            <span class="text-[11px] font-semibold text-zinc-500">
-              აირჩიეთ 🔤 ნაწერის ფერი და 🪣 ჩაასხით საღებავი ნებისმიერ გრაფაზე
-            </span>
-          </div>
-          <div id="theme-cat-colors-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <!-- 5. Top Live Info Banner (Clock, Weather & Announcements) Full Color, Move, Delete & Add Manager -->
-        <div class="space-y-3 pt-3 border-t-2 border-blue-200/90">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <p
-                class="text-xs sm:text-sm font-extrabold text-zinc-900 uppercase tracking-wider flex items-center gap-1.5">
-                <span>⏰☀️🎨</span>
-                <span>5. საათის და ამინდის გრაფის (შავი გრაფის) ფონის შეცვლა, ნაწერების გადაადგილება, წაშლა და ახლიდან
-                  დამატება:</span>
-              </p>
-              <p class="text-[11px] text-zinc-600">
-                შეცვალეთ მთლიანი ზოლის ფერი, გადაადგილეთ ნებისმიერი ნაწერი <strong>⬅️ ➡️ ⬆️ ⬇️</strong>, შეუცვალეთ
-                <strong>🔤 ნაწერის ფერი</strong> და <strong>🪣 უკან საღებავი</strong>, წაშალეთ ან დაამატეთ ახალი ნაწერი.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button type="button" data-lb-toggle-visibility="1"
-                class="lb-visibility-toggle-btn min-h-[34px] px-3 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-800 border border-zinc-300 text-xs font-extrabold cursor-pointer">
-                👁️ გრაფის დამალვა / გამოჩენა
-              </button>
-              <button type="button" data-lb-reset-all="1"
-                class="min-h-[34px] px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold cursor-pointer">
-                🔄 საწყისზე აღდგენა
-              </button>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-xl bg-white border border-blue-200/90 space-y-2 shadow-2xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="flex items-center gap-2 text-xs font-extrabold text-zinc-900 cursor-pointer">
-                <span>🪣 მთლიანი გრაფის ფონის ფერი (შავის სხვა ფრად შეცვლა):</span>
-                <input id="theme-lb-bg-picker" type="color" value="#1e3a8a" data-lb-bar-bg-picker="1"
-                  class="w-9 h-8 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5 shrink-0" />
-              </label>
-              <span data-lb-bar-bg-hex="1"
-                class="font-mono-num text-xs font-bold text-zinc-700 bg-stone-100 px-2 py-0.5 rounded border border-zinc-200">#1E3A8A</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5" data-lb-bar-swatches="1">
-              <button type="button" data-lb-bar-preset="#1e3a8a"
-                class="px-2.5 py-1 rounded-lg bg-[#1e3a8a] text-white text-[11px] font-extrabold border border-blue-400 cursor-pointer">🔵
-                სამეფო ლურჯი</button>
-              <button type="button" data-lb-bar-preset="#065f46"
-                class="px-2.5 py-1 rounded-lg bg-[#065f46] text-white text-[11px] font-extrabold border border-emerald-400 cursor-pointer">🟢
-                ზურმუხტისფერი</button>
-              <button type="button" data-lb-bar-preset="#b45309"
-                class="px-2.5 py-1 rounded-lg bg-[#b45309] text-white text-[11px] font-extrabold border border-amber-300 cursor-pointer">🟠
-                ოქროსფერი</button>
-              <button type="button" data-lb-bar-preset="#991b1b"
-                class="px-2.5 py-1 rounded-lg bg-[#991b1b] text-white text-[11px] font-extrabold border border-rose-400 cursor-pointer">🔴
-                წითელი</button>
-              <button type="button" data-lb-bar-preset="#4c1d95"
-                class="px-2.5 py-1 rounded-lg bg-[#4c1d95] text-white text-[11px] font-extrabold border border-violet-400 cursor-pointer">🟣
-                იისფერი</button>
-              <button type="button" data-lb-bar-preset="#0369a1"
-                class="px-2.5 py-1 rounded-lg bg-[#0369a1] text-white text-[11px] font-extrabold border border-sky-300 cursor-pointer">💎
-                ცისფერი</button>
-              <button type="button" data-lb-bar-preset="#fffbeb"
-                class="px-2.5 py-1 rounded-lg bg-[#fffbeb] text-zinc-900 text-[11px] font-extrabold border border-amber-400 cursor-pointer">☀️
-                ღია კრემისფერი</button>
-              <button type="button" data-lb-bar-preset="#ffffff"
-                class="px-2.5 py-1 rounded-lg bg-[#ffffff] text-zinc-900 text-[11px] font-extrabold border border-zinc-400 cursor-pointer">⬜
-                თეთრი</button>
-              <button type="button" data-lb-bar-preset="#334155"
-                class="px-2.5 py-1 rounded-lg bg-[#334155] text-white text-[11px] font-extrabold border border-slate-400 cursor-pointer">🩶
-                ნაცრისფერი</button>
-              <button type="button" data-lb-bar-preset="#09090b"
-                class="px-2.5 py-1 rounded-lg bg-[#09090b] text-white text-[11px] font-extrabold border border-zinc-600 cursor-pointer">⬛
-                შავი</button>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-xl bg-white border border-blue-200/90 space-y-2 shadow-2xs">
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2">
-              <input id="theme-lb-new-item-input" type="text"
-                placeholder="ჩაწერეთ ახალი ნაწერი საათის/ამინდის ზოლში ჩასასმელად..."
-                class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-zinc-300 bg-stone-50 focus:bg-white text-xs font-bold text-zinc-900 focus:outline-none focus:border-zinc-900" />
-              <div class="flex flex-wrap items-center gap-2">
-                <label
-                  class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-stone-100 border border-zinc-200 text-[11px] font-extrabold text-zinc-800 cursor-pointer">
-                  <span>🔤 ნაწერი:</span>
-                  <input id="theme-lb-new-text-color" type="color" value="#ffffff"
-                    class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
-                </label>
-                <label
-                  class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-stone-100 border border-zinc-200 text-[11px] font-extrabold text-zinc-800 cursor-pointer">
-                  <span>🪣 საღებავი:</span>
-                  <input id="theme-lb-new-bg-color" type="color" value="#d97706"
-                    class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
-                </label>
-                <button type="button" id="theme-lb-add-item-btn"
-                  class="theme-bg min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-extrabold text-white shadow-sm active:scale-95 fast-transition cursor-pointer whitespace-nowrap">
-                  + ახალი ნაწერის დამატება
-                </button>
-              </div>
-            </div>
-            <div id="theme-lb-restore-widgets-bar"
-              class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-100"></div>
-          </div>
-
-          <div id="theme-live-banner-items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1791,33 +934,6 @@
   <main class="flex-1">
     <!-- SECTION: PRODUCT CATALOG & MOVABLE HOME BLOCKS -->
     <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
-      <!-- Interactive Banner Shown When Move Mode Is Active -->
-      <div id="move-mode-helper-banner"
-        class="hidden mb-5 p-3.5 rounded-2xl bg-indigo-950 text-white border-2 border-indigo-400 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
-          <span class="text-xl">✋</span>
-          <div>
-            <div class="font-extrabold text-indigo-200">ჩართულია გრაფების ხელით გადაადგილების რეჟიმი!</div>
-            <div class="text-xs text-zinc-300">
-              მოკიდეთ ხელი ნებისმიერ გრაფას ან პროდუქტს და გადაათრიეთ სასურველ ადგილას, ან გამოიყენეთ ⬆️ ⬇️ ⬅️ ➡️ ისრები
-              თითოეული ბლოკის თავზე.
-            </div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="banner-reset-layout-btn"
-            class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">
-            🔄 საწყის ადგილზე დაბრუნება
-          </button>
-          <button type="button" id="banner-finish-move-btn"
-            class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold cursor-pointer">
-            ✅ დასრულება და შენახვა
-          </button>
-        </div>
-      </div>
-
-      <div id="home-movable-sections-container" class="space-y-6">
-
         <!-- MOVABLE BLOCK 1: CATALOG HEADER BAR -->
         <div id="catalog-header-box" data-home-block="catalog-header" data-block-label="კატალოგის სათაურის გრაფა"
           class="movable-page-block flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1856,119 +972,6 @@
               class="theme-bg min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center">
               ყველა პროდუქტის ჩვენება
             </button>
-          </div>
-        </div>
-
-        <!-- MOVABLE BLOCK 4: PROMINENT AI CONSULTANT & CHAT PROMPT (დამალულია მთავარი გვერდიდან) -->
-        <div id="hero-ai-chat-box" data-home-block="hero-ai-chat"
-          data-block-label="ხელოვნური ინტელექტის (AI) კონსულტანტის გრაფა"
-          class="hidden movable-page-block max-w-4xl mx-auto rounded-2xl bg-gradient-to-br from-slate-950 via-zinc-900 to-indigo-950 text-white border border-violet-500/70 shadow-md p-2.5 sm:p-3.5 space-y-2 relative overflow-hidden">
-          <!-- Ambient luminous background accent -->
-          <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-violet-600/20 blur-2xl pointer-events-none">
-          </div>
-          <div class="absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-amber-500/15 blur-2xl pointer-events-none">
-          </div>
-
-          <!-- Top Header & Live Status Row -->
-          <div class="relative z-10 flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-            <div class="flex items-center gap-2 min-w-0">
-              <div
-                class="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-500 text-white shadow-xs text-base shrink-0">
-                <span>🤖</span>
-                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span
-                    class=" absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span
-                    class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border border-zinc-950"></span>
-                </span>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-xs sm:text-sm font-extrabold text-white tracking-tight flex items-center gap-1.5">
-                    <span>ხელოვნური ინტელექტი (AI ასისტენტი)</span>
-                    <span
-                      class="px-1.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500/40 to-amber-500/40 border border-violet-400/50 text-white text-[9px] font-black uppercase tracking-wider">24/7</span>
-                  </h2>
-                  <span class="hidden lg:inline text-[11px] text-zinc-400">• ჰკითხეთ პროდუქციაზე, ფასებზე ან ნებისმიერ
-                    თემაზე</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Control Actions -->
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-open-ai-bot-modal="1"
-                class="owner-only-admin-el min-h-[28px] px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-extrabold flex items-center gap-1 cursor-pointer shadow-2xs active:scale-95 fast-transition"
-                title="ხელოვნური ინტელექტის ბოტის სწავლება და საიტზე მორგება">
-                <span>🤖🎓</span>
-                <span>AI სწავლება</span>
-              </button>
-              <button type="button" id="hero-ai-open-full-chat-btn"
-                class="min-h-[28px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[11px] font-bold flex items-center gap-1 cursor-pointer active:scale-95 fast-transition"
-                title="სრული ჩატის ფანჯრის გახსნა">
-                <span>💬</span>
-                <span>სრული ჩატი</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Prominent Input Bar with Send Action -->
-          <div class="relative z-10 space-y-1.5">
-            <form id="hero-ai-form" class="flex flex-col sm:flex-row items-stretch gap-1.5">
-              <div class="relative flex-1">
-                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm pointer-events-none select-none">💬</span>
-                <input id="hero-ai-input" type="text" autocomplete="off"
-                  placeholder="ჰკითხეთ AI-ს ნებისმიერი რამ (პროდუქტებზე, ტექნიკაზე, გამოთვლებზე)..."
-                  class="w-full min-h-[36px] sm:min-h-[38px] pl-9 pr-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-zinc-950 placeholder:text-zinc-400 focus:placeholder:text-zinc-400 border border-violet-400/40 focus:border-violet-500 text-xs font-semibold shadow-inner focus:outline-none transition-all" />
-              </div>
-              <button id="hero-ai-submit-btn" type="submit"
-                class="min-h-[36px] sm:min-h-[38px] px-4 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer whitespace-nowrap">
-                <span class="text-sm">🚀</span>
-                <span>გაგზავნა</span>
-              </button>
-            </form>
-
-            <!-- Clickable 1-Click Sample Prompt Chips -->
-            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
-              <span class="text-[10px] font-bold text-amber-300 shrink-0 flex items-center gap-1">
-                <span>💡</span>
-                <span>სწრაფი:</span>
-              </span>
-              <button type="button" data-hero-ai-chip="რა ღირს კარაოკე დინამიკები და რომელია საუკეთესო?"
-                class="hero-ai-prompt-chip min-h-[24px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-medium text-zinc-100 hover:text-white shrink-0 cursor-pointer active:scale-95 transition-all">
-                🎤 კარაოკე დინამიკები
-              </button>
-              <button type="button" data-hero-ai-chip="რომელი სოლარ გენერატორი გაქვთ მარაგში და რა სიმძლავრის?"
-                class="hero-ai-prompt-chip min-h-[24px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-medium text-zinc-100 hover:text-white shrink-0 cursor-pointer active:scale-95 transition-all">
-                ⚡ სოლარ გენერატორები
-              </button>
-              <button type="button" data-hero-ai-chip="ადგილზე მიტანა გაქვთ და რამდენი ხანი სჭირდება?"
-                class="hero-ai-prompt-chip min-h-[24px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-medium text-zinc-100 hover:text-white shrink-0 cursor-pointer active:scale-95 transition-all">
-                🚚 მიტანის პირობები
-              </button>
-              <button type="button" data-hero-ai-chip="როგორ მოქმედებს განვადება?"
-                class="hero-ai-prompt-chip min-h-[24px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-medium text-zinc-100 hover:text-white shrink-0 cursor-pointer active:scale-95 transition-all">
-                💳 განვადება
-              </button>
-              <button type="button" data-hero-ai-chip="რამდენი თვეა გარანტია?"
-                class="hero-ai-prompt-chip min-h-[24px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-medium text-zinc-100 hover:text-white shrink-0 cursor-pointer active:scale-95 transition-all">
-                🛡️ გარანტია
-              </button>
-              <button type="button" data-hero-ai-chip="მაღაზიის ტელეფონი და გოჩას საკონტაქტო ნომერი"
-                class="hero-ai-prompt-chip min-h-[24px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-medium text-zinc-100 hover:text-white shrink-0 cursor-pointer active:scale-95 transition-all">
-                📞 კონტაქტი
-              </button>
-            </div>
-          </div>
-
-          <!-- Dialogue & Real-Time Answer Stream Container -->
-          <div id="hero-ai-dialogue-box"
-            class="relative z-10 hidden rounded-xl bg-black/45 border border-white/10 p-2.5 sm:p-3 space-y-2 max-h-[220px] overflow-y-auto">
-            <div id="hero-ai-dialogue-stream" class="space-y-2 text-xs"></div>
-            <div id="hero-ai-typing-indicator" class="hidden items-center gap-2 text-violet-300 text-[11px] font-bold">
-              <span class="inline-block w-2 h-2 rounded-full bg-violet-400"></span>
-              <span>🤖 AI ასისტენტი ფიქრობს...</span>
-            </div>
           </div>
         </div>
 
@@ -2535,73 +1538,6 @@
 
             <!-- 2. Title, Prices & Main Info (Every field has Close/Cancel & Enable toggle!) -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3.5 rounded-2xl bg-white border border-amber-200">
-              <!-- Microsoft Word-Style Formatting Bar for Product Text Fields & Words -->
-              <div data-word-toolbar-instance="1"
-                class="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-gradient-to-r from-blue-50/90 via-white to-amber-50/80 border border-blue-200">
-                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded bg-blue-700 text-white font-black text-[10px]">W</span>
-                  <span class="text-[11px] font-extrabold text-zinc-900">Word შრიფტი (დააწკაპუნეთ ველში ან მონიშნეთ
-                    სიტყვა):</span>
-                  <span data-word-target-badge="1"
-                    class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold truncate max-w-[220px]">🎯
-                    აირჩიეთ ტექსტი ან სიტყვა</span>
-                  <button type="button" data-word-switch-whole="1"
-                    class="hidden px-1.5 py-0.5 rounded bg-white text-zinc-700 border border-zinc-300 text-[10px] font-bold cursor-pointer">მთლიანი
-                    ტექსტი</button>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <div class="flex items-center gap-1 bg-white px-2 py-0.5 rounded-lg border border-zinc-300">
-                    <span class="text-[10px] font-bold text-zinc-600">ზომა:</span>
-                    <select data-word-size-select="1"
-                      class="min-h-[26px] px-1.5 py-0.5 rounded bg-stone-50 border border-zinc-300 font-mono-num text-xs font-extrabold text-zinc-950 cursor-pointer">
-                      <option value="">ავტო</option>
-                      <option value="8">8</option>
-                      <option value="9">9</option>
-                      <option value="10">10</option>
-                      <option value="11">11</option>
-                      <option value="12">12</option>
-                      <option value="13">13</option>
-                      <option value="14">14</option>
-                      <option value="15">15</option>
-                      <option value="16">16</option>
-                      <option value="18">18</option>
-                      <option value="20">20</option>
-                      <option value="22">22</option>
-                      <option value="24">24</option>
-                      <option value="26">26</option>
-                      <option value="28">28</option>
-                      <option value="32">32</option>
-                      <option value="36">36</option>
-                      <option value="42">42</option>
-                      <option value="48">48</option>
-                      <option value="56">56</option>
-                      <option value="72">72</option>
-                    </select>
-                    <button type="button" data-word-size-step="-1"
-                      class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-stone-200 border border-zinc-300 text-[11px] font-black cursor-pointer"
-                      title="შრიფტის დაპატარავება">A-</button>
-                    <button type="button" data-word-size-step="1"
-                      class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-stone-200 border border-zinc-300 text-[11px] font-black cursor-pointer"
-                      title="შრიფტის გაზრდა">A+</button>
-                  </div>
-                  <button type="button" data-word-toggle-bold="1"
-                    class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-zinc-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                    title="გამსხვილება (Bold)">
-                    <span class="font-serif font-black">B</span>
-                    <span>გამსხვილება</span>
-                  </button>
-                  <button type="button" data-word-toggle-underline="1"
-                    class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-zinc-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                    title="ქვევით ხაზის გავლება (Underline)">
-                    <span class="font-serif font-black word-underline-active">U</span>
-                    <span class="word-underline-active">ხაზის გავლება</span>
-                  </button>
-                  <button type="button" data-word-reset-fmt="1"
-                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold cursor-pointer">↺
-                    მოხსნა</button>
-                </div>
-              </div>
-
               <!-- Name -->
               <div class="sm:col-span-6">
                 <div data-mie-field-active="name">
@@ -3759,17 +2695,6 @@
 
             <!-- Role Switcher: Customer vs Seller (Gocha) + AI Bot Training -->
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <span data-ai-bot-status-pill="1"
-                class="px-2.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 text-[10px] font-extrabold flex items-center gap-1">
-                <span>🤖</span>
-                <span data-ai-bot-status-text="1">AI ბოტი მზადაა</span>
-              </span>
-              <button type="button" data-open-ai-bot-modal="1"
-                class="owner-only-admin-el min-h-[32px] px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-extrabold flex items-center gap-1 cursor-pointer fast-transition"
-                title="ბოტის სწავლება და მორგება">
-                <span>🤖🎓</span>
-                <span>ბოტის სწავლება</span>
-              </button>
               <div class="flex items-center gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800">
                 <button type="button" id="modal-chat-role-customer"
                   class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold theme-bg text-white flex items-center gap-1 cursor-pointer fast-transition">
@@ -3810,11 +2735,6 @@
                   title="ხელოვნური ინტელექტის ბოტმა ახლავე გასცეს პასუხი არჩეულ კლიენტს">
                   <span>🤖</span>
                   <span>ბოტმა უპასუხოს ახლა</span>
-                </button>
-                <button type="button" data-open-ai-bot-modal="1"
-                  class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-extrabold flex items-center gap-1 cursor-pointer shadow-2xs">
-                  <span>🎓</span>
-                  <span>ბოტის სწავლება</span>
                 </button>
               </div>
             </div>
@@ -4609,10 +3529,6 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h3 class="text-xs sm:text-sm font-extrabold text-white">💬 ონლაინ ჩატი — გოჩა</h3>
-            <span data-ai-bot-status-pill="1"
-              class="px-2 py-0.5 rounded-md bg-emerald-950 border border-emerald-500/50 text-emerald-300 text-[10px] font-extrabold">
-              <span data-ai-bot-status-text="1">შეტყობინება გამყიდველს</span>
-            </span>
           </div>
           <p class="text-[10px] text-amber-400 truncate">
             დატოვეთ კითხვა ან ნომერი — გოჩა მალე გიპასუხებთ
@@ -4621,12 +3537,6 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <button type="button" data-open-ai-bot-modal="1"
-          class="owner-only-admin-el px-2 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-[10px] font-extrabold flex items-center gap-1 cursor-pointer"
-          title="AI ბოტის სწავლება და მორგება">
-          <span>🎓</span>
-          <span>სწავლება</span>
-        </button>
         <button type="button" id="home-chat-close-drawer-btn"
           class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-xs font-black cursor-pointer"
           title="ჩატის დახურვა">✕</button>
@@ -4700,9 +3610,6 @@
             <button type="button" data-trigger-ai-reply-btn="home"
               class="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold cursor-pointer">🤖
               ბოტმა უპასუხოს</button>
-            <button type="button" data-open-ai-bot-modal="1"
-              class="px-2 py-0.5 rounded-md bg-violet-600 hover:bg-violet-700 text-white text-[10px] font-extrabold cursor-pointer">🎓
-              სწავლება</button>
           </div>
         </div>
         <div id="home-chat-threads-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
@@ -5001,233 +3908,6 @@
             class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer fast-transition">
             <span>🚪</span>
             <span>ანგარიშიდან გამოსვლა</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================================== -->
-  <!-- AI BOT TRAINING & CUSTOMIZATION STUDIO MODAL (#ai-bot-training-modal)                    -->
-  <!-- ======================================================================================== -->
-  <div id="ai-bot-training-modal"
-    class="fixed inset-0 z-[92] hidden bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
-    role="dialog" aria-modal="true" aria-labelledby="ai-bot-modal-title">
-    <div
-      class="bg-white w-full sm:max-w-4xl max-h-[94vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div
-        class="px-5 py-4 bg-gradient-to-r from-zinc-950 via-violet-950 to-zinc-900 text-white flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-3">
-          <div
-            class="w-10 h-10 rounded-2xl bg-violet-600/30 border border-violet-400/40 flex items-center justify-center text-xl shrink-0">
-            🤖
-          </div>
-          <div>
-            <h2 id="ai-bot-modal-title" class="text-base sm:text-lg font-extrabold tracking-tight">
-              ხელოვნური ინტელექტის (AI) ბოტის სწავლება და საიტზე მორგება
-            </h2>
-            <p class="text-xs text-violet-200">
-              როცა საიტზე არ იქნებით, ბოტი ავტომატურად გასცემს პასუხს კლიენტებს თქვენი ნასწავლი წესებითა და პროდუქციის
-              კატალოგით
-            </p>
-          </div>
-        </div>
-        <button type="button" id="close-ai-bot-modal-btn"
-          class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold cursor-pointer shrink-0">✕
-          დახურვა</button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-stone-50/60">
-        <!-- 1. Bot Operating Mode & Seller Presence Switch -->
-        <div class="p-4 rounded-2xl bg-white border-2 border-violet-200 shadow-xs space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-zinc-950 flex items-center gap-1.5">
-                <span>⚡ 1. როდის უპასუხოს AI ბოტმა კლიენტებს?</span>
-              </h3>
-              <p class="text-xs text-zinc-600">
-                აირჩიეთ რეჟიმი და მიუთითეთ, ამჟამად საიტზე ხართ თუ არა:
-              </p>
-            </div>
-            <button type="button" id="ai-bot-modal-away-switch-btn"
-              class="min-h-[40px] px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 text-xs font-extrabold flex items-center gap-2 cursor-pointer self-start sm:self-auto">
-              <span id="ai-bot-modal-away-icon">🌙</span>
-              <span id="ai-bot-modal-away-text">ახლა საიტზე არ ვარ (ბოტი პასუხობს)</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button type="button" data-ai-bot-mode-btn="when_away"
-              class="p-3 rounded-xl border-2 text-left transition cursor-pointer space-y-1">
-              <div class="text-xs sm:text-sm font-extrabold flex items-center justify-between">
-                <span>🌙 როცა საიტზე არ ვარ</span>
-                <span data-ai-mode-check="when_away" class="text-xs">✅</span>
-              </div>
-              <p class="text-[11px] opacity-80 leading-snug">
-                თუ საიტზე არ ხართ (ან ჩართულია „საიტზე არ ვარ“), ბოტი ავტომატურად უპასუხებს კლიენტებს.
-              </p>
-            </button>
-
-            <button type="button" data-ai-bot-mode-btn="always"
-              class="p-3 rounded-xl border-2 text-left transition cursor-pointer space-y-1">
-              <div class="text-xs sm:text-sm font-extrabold flex items-center justify-between">
-                <span>🤖 ყოველთვის ჩართული (24/7)</span>
-                <span data-ai-mode-check="always" class="text-xs hidden">✅</span>
-              </div>
-              <p class="text-[11px] opacity-80 leading-snug">
-                ბოტი მყისიერად უპასუხებს ყველა კლიენტის შეკითხვას ნებისმიერ დროს.
-              </p>
-            </button>
-
-            <button type="button" data-ai-bot-mode-btn="off"
-              class="p-3 rounded-xl border-2 text-left transition cursor-pointer space-y-1">
-              <div class="text-xs sm:text-sm font-extrabold flex items-center justify-between">
-                <span>⏸️ გამორთული</span>
-                <span data-ai-mode-check="off" class="text-xs hidden">✅</span>
-              </div>
-              <p class="text-[11px] opacity-80 leading-snug">
-                ავტომატური პასუხი გამორთულია — მხოლოდ თქვენ პასუხობთ ხელით.
-              </p>
-            </button>
-          </div>
-        </div>
-
-        <!-- 1.5 Universal Gemini Thinking Mode Card -->
-        <div
-          class="p-4 rounded-2xl bg-gradient-to-r from-violet-50 via-indigo-50 to-amber-50 border-2 border-violet-300 shadow-xs space-y-2">
-          <div class="flex items-center justify-between gap-3 flex-wrap">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl sm:text-3xl shrink-0">🧠</span>
-              <div>
-                <h4 class="text-xs sm:text-sm font-extrabold text-violet-950 flex items-center gap-2 flex-wrap">
-                  <span>უნივერსალური Gemini რეჟიმი (აზროვნება ყველა თემაზე)</span>
-                  <span
-                    class="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-black uppercase tracking-wider">Google
-                    Gemini AI</span>
-                </h4>
-                <p class="text-[11px] sm:text-xs text-zinc-600 mt-0.5">
-                  ჩართულ მდგომარეობაში AI ბოტი ფიქრობს Gemini-ვით: პასუხობს არა მხოლოდ საიტის პროდუქციაზე, არამედ
-                  კლიენტის ნებისმიერ შეკითხვაზე მსოფლიოში (აკუსტიკა, ტექნიკა, მეცნიერება, გამოთვლები, ცხოვრებისეული
-                  რჩევები და ა.შ.).
-                </p>
-              </div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-              <input type="checkbox" id="ai-bot-universal-gemini-toggle" class="sr-only peer" checked />
-              <div
-                class="w-11 h-6 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-violet-600">
-              </div>
-              <span id="ai-bot-universal-gemini-status"
-                class="ml-2.5 text-xs font-black text-violet-950">ჩართულია</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- 2. Bot Identity & Greeting -->
-        <div class="p-4 rounded-2xl bg-white border border-zinc-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div class="space-y-1.5">
-            <label for="ai-bot-name-input" class="block text-xs font-extrabold text-zinc-900">
-              🤖 2. ბოტის სახელი (რაც გამოჩნდება ჩატში):
-            </label>
-            <input id="ai-bot-name-input" type="text" placeholder="მაგ: 🤖 AI ასისტენტი (გოჩას დამხმარე)"
-              class="w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-zinc-300 bg-stone-50 focus:bg-white text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:border-violet-600" />
-          </div>
-          <div class="space-y-1.5">
-            <label for="ai-bot-greeting-input" class="block text-xs font-extrabold text-zinc-900">
-              👋 მისალმების / სტანდარტული ტექსტი:
-            </label>
-            <input id="ai-bot-greeting-input" type="text"
-              placeholder="მაგ: გამარჯობა! გოჩა ამ წუთას საიტზე არ არის, მე გაგცემთ პასუხს..."
-              class="w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-zinc-300 bg-stone-50 focus:bg-white text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-violet-600" />
-          </div>
-        </div>
-
-        <!-- 3. Main Bot Knowledge / Custom Instructions -->
-        <div class="p-4 rounded-2xl bg-white border border-zinc-200 shadow-xs space-y-2.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <label for="ai-bot-instructions-input" class="text-xs sm:text-sm font-extrabold text-zinc-950">
-              📚 3. ასწავლეთ ბოტს თქვენი მაღაზიის წესები, პირობები და ინსტრუქცია:
-            </label>
-            <span
-              class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-              ✓ ბოტმა უკვე ავტომატურად იცის საიტზე არსებული ყველა პროდუქტი და ფასი!
-            </span>
-          </div>
-          <p class="text-xs text-zinc-500">
-            ჩაწერეთ ნებისმიერი ინფორმაცია, რაც გსურთ რომ ბოტმა იცოდეს (მაგ: მიტანის პირობები, ფასდაკლება, მისამართი,
-            განვადება, სამუშაო საათები, როგორ ესაუბროს კლიენტს):
-          </p>
-          <textarea id="ai-bot-instructions-input" rows="5" placeholder="ჩაწერეთ ბოტის მთავარი ცოდნა და წესები..."
-            class="w-full p-3.5 rounded-xl border border-zinc-300 bg-stone-50 focus:bg-white text-xs sm:text-sm text-zinc-900 leading-relaxed focus:outline-none focus:border-violet-600"></textarea>
-        </div>
-
-        <!-- 4. Custom Q&A Training Builder -->
-        <div class="p-4 rounded-2xl bg-white border border-zinc-200 shadow-xs space-y-3.5">
-          <div>
-            <h3 class="text-xs sm:text-sm font-extrabold text-zinc-950">
-              ❓ 4. კითხვა–პასუხის სწავლება (ასწავლეთ კონკრეტულ კითხვებზე ზუსტი პასუხები):
-            </h3>
-            <p class="text-xs text-zinc-500">
-              დაამატეთ კითხვები, რომლებსაც კლიენტები ხშირად გისვამენ, და მიუთითეთ ზუსტი პასუხი:
-            </p>
-          </div>
-
-          <!-- Add New Q&A Box -->
-          <div class="p-3 rounded-xl bg-violet-50/70 border border-violet-200 space-y-2.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="ai-bot-new-q-input" type="text" placeholder="კლიენტის კითხვა (მაგ: ბათუმში თუ აგზავნით?)"
-                class="min-h-[40px] px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-violet-600" />
-              <input id="ai-bot-new-a-input" type="text"
-                placeholder="ბოტის პასუხი (მაგ: დიახ, ბათუმში ვაგზავნით 24 საათში!)"
-                class="min-h-[40px] px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-violet-600" />
-            </div>
-            <div class="flex justify-end">
-              <button type="button" id="ai-bot-add-qa-btn"
-                class="min-h-[38px] px-4 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold cursor-pointer active:scale-95 fast-transition">
-                + კითხვა–პასუხის დამატება
-              </button>
-            </div>
-          </div>
-
-          <!-- Existing Q&A List -->
-          <div id="ai-bot-qa-list" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- 5. Live Bot Test Playground -->
-        <div
-          class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-2 border-emerald-200 space-y-3">
-          <h3 class="text-xs sm:text-sm font-extrabold text-emerald-950 flex items-center gap-1.5">
-            <span>🧪 5. შეამოწმეთ თქვენი ბოტი ახლავე (სატესტო მიწერა):</span>
-          </h3>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input id="ai-bot-test-question-input" type="text"
-              placeholder="დაუსვით ბოტს სატესტო კითხვა (მაგ: რა ღირს კარაოკე დინამიკი და განვადება თუ გაქვთ?)..."
-              class="flex-1 min-h-[42px] px-3.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-emerald-600" />
-            <button type="button" id="ai-bot-test-send-btn"
-              class="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shrink-0 active:scale-95 fast-transition">
-              🤖 პასუხის შემოწმება
-            </button>
-          </div>
-          <div id="ai-bot-test-reply-box"
-            class="hidden p-3.5 rounded-xl bg-white border border-emerald-300 text-xs sm:text-sm text-zinc-900 leading-relaxed whitespace-pre-wrap">
-          </div>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div
-        class="px-5 py-3.5 bg-white border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <span id="ai-bot-save-status" class="text-xs font-bold text-emerald-700"></span>
-        <div class="flex items-center gap-2 ml-auto">
-          <button type="button" id="cancel-ai-bot-modal-btn"
-            class="min-h-[42px] px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-800 text-xs sm:text-sm font-bold cursor-pointer">
-            დახურვა
-          </button>
-          <button type="button" id="save-ai-bot-config-btn"
-            class="min-h-[42px] px-6 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer active:scale-95 fast-transition">
-            💾 ბოტის ცოდნის და პარამეტრების შენახვა
           </button>
         </div>
       </div>
@@ -6381,10 +5061,6 @@
         class="px-5 py-3.5 bg-white border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
         <span>ავტომატურად ითვლის ყველა მცდელობას, დამტკიცებას და ბანკის უარს</span>
         <div class="flex items-center gap-2">
-          <button type="button" id="clear-all-sales-stats-btn"
-            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold cursor-pointer">
-            🗑️ გასუფთავება
-          </button>
           <button type="button" id="close-sales-notifications-footer-btn"
             class="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold cursor-pointer">
             დახურვა
@@ -6536,44 +5212,48 @@
       <!-- Body -->
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 bg-stone-50 flex-1">
         <!-- 4 Summary Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="bg-white border border-zinc-200 rounded-2xl p-3.5 shadow-2xs">
-            <div class="text-[11px] font-bold text-zinc-500 flex items-center gap-1">
-              <span>👥</span>
-              <span>სულ ვიზიტორი</span>
+        <div id="vstat-kpi-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button type="button" data-vstat-filter="all"
+            class="vstat-kpi-card text-left bg-white hover:bg-stone-50 border-2 border-zinc-900 ring-2 ring-zinc-900/20 rounded-2xl p-3.5 shadow-2xs cursor-pointer active:scale-[0.98] fast-transition">
+            <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-between gap-1">
+              <span class="flex items-center gap-1"><span>👥</span><span>სულ ვიზიტორი</span></span>
+              <span class="text-[10px] font-black text-zinc-400">▸</span>
             </div>
             <div id="vstat-total-visitors" class="text-2xl font-black text-zinc-900 mt-1">0</div>
             <div class="text-[10px] font-semibold text-zinc-400 mt-0.5">
               ჯამური ნახვები: <span id="vstat-total-views" class="font-extrabold text-zinc-600">0</span>
             </div>
-          </div>
+          </button>
 
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 shadow-2xs">
-            <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>ახლა საიტზეა</span>
+          <button type="button" data-vstat-filter="online"
+            class="vstat-kpi-card text-left bg-emerald-50 hover:bg-emerald-100/80 border-2 border-emerald-200 rounded-2xl p-3.5 shadow-2xs cursor-pointer active:scale-[0.98] fast-transition">
+            <div class="text-[11px] font-bold text-emerald-800 flex items-center justify-between gap-1">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>ახლა საიტზეა</span></span>
+              <span class="text-[10px] font-black text-emerald-600">▸</span>
             </div>
             <div id="vstat-online-now" class="text-2xl font-black text-emerald-700 mt-1">1</div>
             <div class="text-[10px] font-semibold text-emerald-600 mt-0.5">ბოლო 15 წუთში აქტიური</div>
-          </div>
+          </button>
 
-          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 shadow-2xs">
-            <div class="text-[11px] font-bold text-blue-800 flex items-center gap-1">
-              <span>🇬🇪</span>
-              <span>საქართველოდან</span>
+          <button type="button" data-vstat-filter="georgia"
+            class="vstat-kpi-card text-left bg-blue-50 hover:bg-blue-100/80 border-2 border-blue-200 rounded-2xl p-3.5 shadow-2xs cursor-pointer active:scale-[0.98] fast-transition">
+            <div class="text-[11px] font-bold text-blue-800 flex items-center justify-between gap-1">
+              <span class="flex items-center gap-1"><span>🇬🇪</span><span>საქართველოდან</span></span>
+              <span class="text-[10px] font-black text-blue-600">▸</span>
             </div>
             <div id="vstat-georgia-count" class="text-2xl font-black text-blue-700 mt-1">0</div>
             <div id="vstat-georgia-pct" class="text-[10px] font-semibold text-blue-600 mt-0.5">0% ვიზიტორების</div>
-          </div>
+          </button>
 
-          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3.5 shadow-2xs">
-            <div class="text-[11px] font-bold text-purple-800 flex items-center gap-1">
-              <span>🌍</span>
-              <span>უცხოეთიდან / მსოფლიო</span>
+          <button type="button" data-vstat-filter="abroad"
+            class="vstat-kpi-card text-left bg-purple-50 hover:bg-purple-100/80 border-2 border-purple-200 rounded-2xl p-3.5 shadow-2xs cursor-pointer active:scale-[0.98] fast-transition">
+            <div class="text-[11px] font-bold text-purple-800 flex items-center justify-between gap-1">
+              <span class="flex items-center gap-1"><span>🌍</span><span>უცხოეთიდან / მსოფლიო</span></span>
+              <span class="text-[10px] font-black text-purple-600">▸</span>
             </div>
             <div id="vstat-abroad-count" class="text-2xl font-black text-purple-700 mt-1">0</div>
             <div id="vstat-abroad-pct" class="text-[10px] font-semibold text-purple-600 mt-0.5">0% ვიზიტორების</div>
-          </div>
+          </button>
         </div>
 
         <!-- Action & Simulation Bar -->
@@ -8377,141 +7057,6 @@
 
         <!-- TAB 3: COMPLETE MANUAL SITE CUSTOMIZATION, WEATHER & CONTACT SETTINGS -->
         <div id="cp-settings-form" class="hidden space-y-6">
-          <!-- Section A: Weather Effects Control Card (☀️ მზე • 🌧️ წვიმა • ❄️ თოვლი • 🌤️ ჩვეულებრივი • 🔄 ავტომატური) -->
-          <div
-            class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 via-sky-50 to-indigo-50 border-2 theme-border space-y-3.5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-extrabold text-zinc-950 flex items-center gap-2">
-                  <span>🌦️</span>
-                  <span>საიტის ამინდის მართვა (თოვლი, წვიმა, მზე და ავტომატური სინქრონიზაცია)</span>
-                </h3>
-                <p class="text-xs text-zinc-600">
-                  აირჩიეთ რა ამინდი იყოს საიტზე ხელით, ან ჩართეთ <strong>🔄 ავტომატური (სინქრონიზებული)</strong> რეალური
-                  ამინდის პროგნოზის მიხედვით
-                </p>
-              </div>
-              <div class="flex items-center gap-2">
-                <label for="cp-set-weather-intensity" class="text-xs font-bold text-zinc-800 whitespace-nowrap">ამინდის
-                  სიძლიერე:</label>
-                <input id="cp-set-weather-intensity" type="range" min="20" max="100" step="5" value="65"
-                  class="w-28 accent-amber-600 cursor-pointer" />
-                <span id="cp-weather-intensity-val"
-                  class="font-mono-num text-xs font-bold bg-white px-2 py-1 rounded-lg border border-zinc-300">65%</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-              <button type="button" data-weather-btn="sun"
-                class="weather-mode-btn min-h-[48px] px-4 py-2.5 rounded-xl border border-zinc-300 bg-white hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-zinc-900 flex items-center justify-center gap-2 shadow-sm active:scale-95 fast-transition cursor-pointer">
-                <span class="text-lg">☀️</span>
-                <span>მზე (Sunny)</span>
-              </button>
-
-              <button type="button" data-weather-btn="rain"
-                class="weather-mode-btn min-h-[48px] px-4 py-2.5 rounded-xl border border-zinc-300 bg-white hover:bg-sky-50 text-xs sm:text-sm font-extrabold text-zinc-900 flex items-center justify-center gap-2 shadow-sm active:scale-95 fast-transition cursor-pointer">
-                <span class="text-lg">🌧️</span>
-                <span>წვიმა (Rain)</span>
-              </button>
-
-              <button type="button" data-weather-btn="snow"
-                class="weather-mode-btn min-h-[48px] px-4 py-2.5 rounded-xl border border-zinc-300 bg-white hover:bg-indigo-50 text-xs sm:text-sm font-extrabold text-zinc-900 flex items-center justify-center gap-2 shadow-sm active:scale-95 fast-transition cursor-pointer">
-                <span class="text-lg">❄️</span>
-                <span>თოვლი (Snow)</span>
-              </button>
-
-              <button type="button" data-weather-btn="off"
-                class="weather-mode-btn min-h-[48px] px-4 py-2.5 rounded-xl border border-zinc-300 bg-white hover:bg-stone-100 text-xs sm:text-sm font-extrabold text-zinc-700 flex items-center justify-center gap-2 shadow-sm active:scale-95 fast-transition cursor-pointer">
-                <span class="text-lg">🌤️</span>
-                <span>გამორთული</span>
-              </button>
-
-              <button type="button" data-weather-auto-sync-btn="1"
-                class="min-h-[48px] px-4 py-2.5 rounded-xl border border-emerald-400 bg-emerald-50 hover:bg-emerald-100 text-xs sm:text-sm font-extrabold text-emerald-950 flex items-center justify-center gap-2 shadow-sm active:scale-95 fast-transition cursor-pointer col-span-2 sm:col-span-1"
-                title="როცა ჩართულია, საიტზე ავტომატურად ჩაირთვება მზე ☀️, წვიმა 🌧️ ან თოვლი ❄️ რეალური ამინდის პროგნოზის მიხედვით">
-                <span class="text-lg">🔄</span>
-                <span data-weather-auto-sync-label="1">ავტომატური</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Section A.2: Word Font Formatting Bar (Moved inside Control Panel Tab 3 so it never covers main page products) -->
-          <div data-word-toolbar-instance="1"
-            class="p-4 rounded-2xl bg-gradient-to-r from-amber-50/90 via-white to-blue-50/80 border border-amber-300/90 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-blue-700 text-white font-black text-xs">W</span>
-                <span class="text-xs sm:text-sm font-extrabold text-zinc-950">საიტის წარწერების შრიფტის ზომა (8–72),
-                  გამსხვილება (B) და ხაზგასმა (U):</span>
-              </div>
-              <select id="word-toolbar-target-preset"
-                class="min-h-[34px] px-2.5 py-1 rounded-xl bg-white border border-zinc-300 text-xs font-extrabold text-zinc-900 cursor-pointer">
-                <option value="id:header-brand-name">მთავარი სათაური („იყიდება საინტერესო ნივთები“)</option>
-                <option value="id:header-phone-under-brand">ტელეფონის ნომერი სათაურის ქვეშ</option>
-                <option value="sel:#live-info-banner [data-lb-chip-id]">საათის და ამინდის ზოლის წარწერები</option>
-                <option value="sel:.category-tab-btn">კატეგორიის გრაფების ღილაკები</option>
-                <option value="id:fb-banner-title">Facebook ბანერის სათაური</option>
-                <option value="id:catalog-heading-title">კატალოგის სათაური</option>
-                <option value="sel:.card-title-el">პროდუქტის ბარათების სათაურები</option>
-                <option value="sel:.card-meta-el">პროდუქტის ბარათების მოკლე აღწერა</option>
-                <option value="sel:.card-new-price-el">პროდუქტის ბარათების ფასები</option>
-              </select>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span data-word-target-badge="1"
-                class="px-2.5 py-1 rounded-lg bg-amber-100/90 text-amber-950 border border-amber-300 text-xs font-bold">
-                მთავარი სათაური
-              </span>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <div class="flex items-center gap-1 bg-white px-2 py-1 rounded-xl border border-zinc-300">
-                  <span class="text-xs font-bold text-zinc-700">ზომა:</span>
-                  <select data-word-size-select="1"
-                    class="min-h-[30px] px-2 py-0.5 rounded-lg bg-stone-50 border border-zinc-300 font-mono-num text-xs font-extrabold text-zinc-950 cursor-pointer">
-                    <option value="">ავტო</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="18">18</option>
-                    <option value="20">20</option>
-                    <option value="22">22</option>
-                    <option value="24">24</option>
-                    <option value="26">26</option>
-                    <option value="28">28</option>
-                    <option value="32">32</option>
-                    <option value="36">36</option>
-                    <option value="42">42</option>
-                    <option value="48">48</option>
-                    <option value="56">56</option>
-                    <option value="72">72</option>
-                  </select>
-                  <button type="button" data-word-size-step="-1"
-                    class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 border border-zinc-300 text-xs font-black cursor-pointer">A-</button>
-                  <button type="button" data-word-size-step="1"
-                    class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 border border-zinc-300 text-xs font-black cursor-pointer">A+</button>
-                </div>
-                <button type="button" data-word-toggle-bold="1"
-                  class="min-h-[34px] px-3 py-1 rounded-xl bg-white hover:bg-amber-50 border border-zinc-300 text-xs font-bold flex items-center gap-1 cursor-pointer">
-                  <span class="font-serif font-black">B</span>
-                  <span>გამსხვილება</span>
-                </button>
-                <button type="button" data-word-toggle-underline="1"
-                  class="min-h-[34px] px-3 py-1 rounded-xl bg-white hover:bg-amber-50 border border-zinc-300 text-xs font-bold flex items-center gap-1 cursor-pointer">
-                  <span class="font-serif font-black word-underline-active">U</span>
-                  <span class="word-underline-active">ხაზის გავლება</span>
-                </button>
-                <button type="button" data-word-reset-fmt="1"
-                  class="min-h-[34px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">↺
-                  სტილის მოხსნა</button>
-              </div>
-            </div>
-          </div>
-
           <!-- Section B: Store Brand, Contact Name, Phone & Accent Color -->
           <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 border border-zinc-200 space-y-4">
             <div class="pb-2 border-b border-zinc-200">
@@ -9103,88 +7648,6 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Floating Microsoft Word-Style Mini-Toolbar (Pops up near any selected word or clicked text on the site) -->
-  <div id="floating-word-mini-toolbar" data-word-toolbar-instance="1"
-    class="owner-only-admin-el hidden fixed z-[95] max-w-[96vw] px-3 py-2 rounded-2xl bg-zinc-950/95 text-white border-2 border-amber-400 shadow-2xl flex flex-wrap items-center gap-2">
-    <div class="flex items-center gap-1.5 pr-2 border-r border-white/20">
-      <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-black text-[10px] leading-none">W</span>
-      <span data-word-target-badge="1"
-        class="text-[11px] font-bold text-amber-300 truncate max-w-[160px] sm:max-w-[220px]">🎯 არჩეული ტექსტი</span>
-      <button type="button" data-word-switch-whole="1"
-        class="hidden px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold cursor-pointer">მთლიანი</button>
-    </div>
-
-    <div class="flex items-center gap-1">
-      <select data-word-size-select="1"
-        class="min-h-[28px] px-1.5 py-0.5 rounded-lg bg-zinc-900 text-white border border-amber-400/70 font-mono-num text-xs font-extrabold focus:outline-none cursor-pointer"
-        title="შრიფტის ზომა ციფრებით (Word)">
-        <option value="">ზომა</option>
-        <option value="8">8</option>
-        <option value="9">9</option>
-        <option value="10">10</option>
-        <option value="11">11</option>
-        <option value="12">12</option>
-        <option value="13">13</option>
-        <option value="14">14</option>
-        <option value="15">15</option>
-        <option value="16">16</option>
-        <option value="18">18</option>
-        <option value="20">20</option>
-        <option value="22">22</option>
-        <option value="24">24</option>
-        <option value="26">26</option>
-        <option value="28">28</option>
-        <option value="32">32</option>
-        <option value="36">36</option>
-        <option value="42">42</option>
-        <option value="48">48</option>
-        <option value="56">56</option>
-        <option value="72">72</option>
-      </select>
-      <button type="button" data-word-size-step="-1"
-        class="min-h-[28px] px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-black cursor-pointer"
-        title="დაპატარავება (A-)">A-</button>
-      <button type="button" data-word-size-step="1"
-        class="min-h-[28px] px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-black cursor-pointer"
-        title="გაზრდა (A+)">A+</button>
-    </div>
-
-    <button type="button" data-word-toggle-bold="1"
-      class="min-h-[28px] px-2.5 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-bold flex items-center gap-1 cursor-pointer"
-      title="გამსხვილება (Bold)">
-      <span class="font-serif font-black">B</span>
-      <span>გამსხვილება</span>
-    </button>
-
-    <button type="button" data-word-toggle-underline="1"
-      class="min-h-[28px] px-2.5 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-bold flex items-center gap-1 cursor-pointer"
-      title="სიტყვის ქვევით ხაზის გავლება (Underline)">
-      <span class="font-serif font-black word-underline-active">U</span>
-      <span class="word-underline-active">ხაზგასმა</span>
-    </button>
-
-    <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-white/10">
-      <button type="button" data-word-u-color=""
-        class="px-1 py-0.5 rounded text-[10px] font-bold text-white hover:bg-white/20 cursor-pointer"
-        title="ტექსტის ფერის ხაზი">ავტო</button>
-      <button type="button" data-word-u-color="#ef4444"
-        class="w-3.5 h-3.5 rounded-full bg-[#ef4444] border border-white/60 cursor-pointer"
-        title="წითელი ხაზი"></button>
-      <button type="button" data-word-u-color="#f59e0b"
-        class="w-3.5 h-3.5 rounded-full bg-[#f59e0b] border border-white/60 cursor-pointer"
-        title="ოქროსფერი ხაზი"></button>
-      <button type="button" data-word-u-color="#3b82f6"
-        class="w-3.5 h-3.5 rounded-full bg-[#3b82f6] border border-white/60 cursor-pointer" title="ლურჯი ხაზი"></button>
-    </div>
-
-    <button type="button" data-word-reset-fmt="1"
-      class="min-h-[28px] px-2 py-0.5 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white text-[11px] font-bold cursor-pointer"
-      title="სტილის მოხსნა">↺</button>
-    <button type="button" id="close-floating-word-toolbar-btn"
-      class="min-h-[28px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-bold cursor-pointer"
-      title="დახურვა">✕</button>
   </div>
 
   <!-- Baked Store State Script Tag (Automatically updated so Downloaded HTML keeps all custom prices, 5 photos & products) -->
