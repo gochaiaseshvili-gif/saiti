@@ -1,6 +1,6 @@
 {
   "hasSavedState": true,
-  "updatedAt": 1798053706324,
+  "updatedAt": 1798053751552,
   "themeColor": "#ea580c",
   "storeSettings": {
     "wordElementStyles": {
@@ -4473,70 +4473,6 @@
       "youtubeUrl": "",
       "facebookUrl": "",
       "instagramUrl": ""
-    },
-    {
-      "id": "offgrid-event-combo",
-      "sku": "COMBO 1800W",
-      "category": "bundle",
-      "categoryLabel": "სათამაშოები",
-      "badgeText": "დაზოგეთ 750 ₾",
-      "name": "Off-Grid Event კომბო: StageMax 1200W კარაოკე + SunCore 600W სოლარ სადგური",
-      "shortMeta": "1200W აკუსტიკა + 600W სოლარ გენერატორი + 100W პანელი",
-      "oldPrice": 2540,
-      "newPrice": 1790,
-      "images": [
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      "description": "სრული ენერგო-დამოუკიდებელი აუდიო და ელექტრო კომპლექტი: StageMax 1200W კარაოკე სისტემა (2 UHF მიკროფონით) + SunCore 600W LiFePO4 გენერატორი + 100W დასაკეცი მზის პანელი. უზრუნველყოფს 36+ საათიან უწყვეტ მუსიკასა და განათებას.",
-      "specs": [
-        {
-          "label": "კარაოკე სისტემა",
-          "value": "StageMax 1200W + 2 UHF Mic"
-        },
-        {
-          "label": "სოლარ გენერატორი",
-          "value": "SunCore 600W / 512Wh LiFePO4"
-        },
-        {
-          "label": "მზის პანელი",
-          "value": "100W დასაკეცი მონოკრისტალური"
-        },
-        {
-          "label": "ჯამური ავტონომია",
-          "value": "36+ საათი უწყვეტი მუშაობა"
-        },
-        {
-          "label": "საგარანტიო ვადა",
-          "value": "24 თვე სრულ კომპლექტზე"
-        },
-        {
-          "label": "მიწოდება",
-          "value": "უფასო საკურიერო მთელ საქართველოში"
-        }
-      ],
-      "youtubeId": "",
-      "youtubeDuration": "12:40",
-      "youtubeCaption": "Off-Grid Event კომბოს სრული დემონსტრაცია",
-      "tiktokUrl": "",
-      "tiktokCaption": "კარაოკე + მზის გენერატორის კომბო ტესტი",
-      "closedFields": {},
-      "descHtml": "სრული ენერგო-დამოუკიდებელი აუდიო და ელექტრო კომპლექტი: StageMax 1200W კარაოკე სისტემა (2 UHF მიკროფონით) + SunCore 600W LiFePO4 გენერატორი + 100W დასაკეცი მზის პანელი. უზრუნველყოფს 36+ საათიან უწყვეტ მუსიკასა და განათებას.",
-      "descStyle": {
-        "fontSize": 15,
-        "isBold": false,
-        "isItalic": false,
-        "isUnderline": false,
-        "textColor": "",
-        "bgColor": ""
-      },
-      "youtubeUrl": "",
-      "facebookUrl": "",
-      "instagramUrl": "",
-      "hidden": true
     }
   ],
   "imagesMap": {
@@ -5029,13 +4965,6 @@
       "/uploads/solar-3.jpg",
       "/uploads/solar-4.jpg",
       "/uploads/solar-5.jpg"
-    ],
-    "offgrid-event-combo": [
-      "",
-      "",
-      "",
-      "",
-      ""
     ]
   }
 }
