@@ -3879,7 +3879,7 @@
                 ${styleAttr}
                 class="lb-draggable-chip inline-flex items-center gap-1.5 min-h-[28px] px-2.5 py-1 rounded-xl border shadow-2xs text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-transform ${extraFmtClass}"
               >
-                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                <span class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
                 ${safeText ? `<span class="font-bold">${safeText}</span>` : ''}
                 <span id="live-clock-label" class="hidden">ცოცხალი დრო:</span>
                 <span id="live-clock" style="${effTextCol ? `color:${effTextCol} !important;` : ''}" class="font-mono-num font-bold tracking-wider">00:00:00</span>
@@ -10375,7 +10375,7 @@
             stepCircle.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-black shadow-xs ring-4 ring-white';
             stepCircle.textContent = '✓';
           } else if (i === activeStep) {
-            stepCircle.className = 'w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs font-black shadow-xs ring-4 ring-amber-100 animate-pulse';
+            stepCircle.className = 'w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs font-black shadow-xs ring-4 ring-amber-100';
             stepCircle.textContent = i === 3 ? '🚚' : String(i);
           } else {
             stepCircle.className = 'w-8 h-8 rounded-full bg-zinc-200 text-zinc-500 flex items-center justify-center text-xs font-black shadow-xs ring-4 ring-white';
@@ -10421,7 +10421,7 @@
         if (errBox) errBox.classList.add('hidden');
         if (codeEl) codeEl.textContent = raw.toUpperCase();
         if (badgeEl) {
-          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-zinc-200 text-zinc-700 text-[11px] font-black animate-pulse';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-zinc-200 text-zinc-700 text-[11px] font-black';
           badgeEl.textContent = '⏳ მოწმდება Dilo.ge-ზე...';
         }
 
@@ -11385,7 +11385,7 @@
         const countBadge = document.getElementById('dilo-total-orders-count');
         if (!container) return;
 
-        container.innerHTML = '<div class="text-center py-8 text-zinc-400 text-xs font-bold animate-pulse">⏳ იტვირთება ამანათები Dilo.ge-დან...</div>';
+        container.innerHTML = '<div class="text-center py-8 text-zinc-400 text-xs font-bold">⏳ იტვირთება ამანათები Dilo.ge-დან...</div>';
 
         try {
           const res = await fetch('/api/bog-pay', {
@@ -15154,7 +15154,7 @@
           if (paymentStatus === 'success' || paymentStatus === 'fail') {
             setTimeout(() => {
               const banner = document.createElement('div');
-              banner.className = 'fixed inset-0 z-[120] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+              banner.className = 'fixed inset-0 z-[120] bg-black/70 flex items-center justify-center p-4';
               const isOk = paymentStatus === 'success';
               banner.innerHTML = `
                   <div class="bg-white max-w-md w-full rounded-3xl p-6 text-center space-y-4 shadow-2xl border ${isOk ? 'border-emerald-300' : 'border-amber-300'}">
@@ -18555,25 +18555,15 @@
       const cpWeatherSlider = document.getElementById('cp-set-weather-intensity');
 
       let isWeatherExplicitlySetByUser = false;
-      try {
-        isWeatherExplicitlySetByUser = localStorage.getItem('vv_weather_user_set') === '1';
-      } catch (e) { }
-      if (!isWeatherExplicitlySetByUser) {
-        storeSettings.weatherMode = 'off';
-      }
-      let activeWeatherMode = isWeatherExplicitlySetByUser ? (storeSettings.weatherMode || 'off') : 'off';
-      let activeWeatherIntensity = Number(storeSettings.weatherIntensity ?? 65);
+      storeSettings.weatherMode = 'off';
+      storeSettings.weatherAutoSync = false;
+      let activeWeatherMode = 'off';
+      let activeWeatherIntensity = Number(storeSettings.weatherIntensity ?? 60);
       let weatherParticles = [];
       let weatherSplashes = [];
       let weatherAnimFrameId = null;
 
-      function resizeWeatherCanvas() {
-        if (!weatherCanvas) return;
-        weatherCanvas.width = window.innerWidth || 1280;
-        weatherCanvas.height = window.innerHeight || 800;
-      }
-      window.addEventListener('resize', resizeWeatherCanvas);
-      resizeWeatherCanvas();
+      function resizeWeatherCanvas() { /* weather canvas removed for performance */ }
 
       function createWeatherParticles() {
         weatherParticles = [];
@@ -18725,16 +18715,8 @@
       }
 
       function renderWeatherFrame() {
-        if (!weatherCanvas) return;
-        const ctx = weatherCanvas.getContext('2d');
-        const w = weatherCanvas.width;
-        const h = weatherCanvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        if (activeWeatherMode === 'off') {
-          weatherAnimFrameId = null;
-          return;
-        }
+        weatherAnimFrameId = null;
+        return;
 
         if (activeWeatherMode === 'snow') {
           for (let i = 0; i < weatherParticles.length; i++) {
@@ -18836,14 +18818,11 @@
           cancelAnimationFrame(weatherAnimFrameId);
           weatherAnimFrameId = null;
         }
-        createWeatherParticles();
+        activeWeatherMode = 'off';
+        storeSettings.weatherMode = 'off';
+        weatherParticles = [];
+        weatherSplashes = [];
         updateWeatherButtonsUI();
-        if (activeWeatherMode !== 'off') {
-          weatherAnimFrameId = requestAnimationFrame(renderWeatherFrame);
-        } else if (weatherCanvas) {
-          const ctx = weatherCanvas.getContext('2d');
-          ctx.clearRect(0, 0, weatherCanvas.width, weatherCanvas.height);
-        }
       }
 
       function setWeatherMode(mode, shouldSave = true, isFromAutoSync = false) {
@@ -20670,7 +20649,12 @@
       function initLiveInfoWidgets() {
         renderLiveInfoBanner();
         updateLiveDateTime();
-        setInterval(updateLiveDateTime, 1000);
+        setInterval(() => {
+          if (!document.hidden) updateLiveDateTime();
+        }, 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) updateLiveDateTime();
+        });
 
         const bannerEl = document.getElementById('live-info-banner');
         if (bannerEl) {
@@ -20818,7 +20802,7 @@
 
       // 5s background poll to keep chat messages immediately synced across devices
       setInterval(() => {
-        fetchChatStateFromServer();
+        if (!document.hidden) fetchChatStateFromServer();
       }, 5000);
 
       // Initial Boot

@@ -463,37 +463,11 @@
 
 <body
   class="customer-view-mode min-h-screen flex flex-col bg-stone-50 text-zinc-900 selection:bg-amber-500 selection:text-white">
-  <!-- ======================================================================================== -->
-  <!-- AMBIENT WEATHER EFFECTS OVERLAY (☀️ მზე • 🌧️ წვიმა • ❄️ თოვლი) — pointer-events: none -->
-  <!-- ======================================================================================== -->
-  <div id="weather-effects-layer" class="fixed inset-0 z-[45] pointer-events-none overflow-hidden select-none"
-    aria-hidden="true">
-    <!-- Sunny Sky Glow & Animated Sunburst (Visible when weatherMode === 'sun') -->
-    <div id="weather-sun-overlay" class="hidden absolute inset-0 pointer-events-none transition-opacity duration-500">
-      <div class="absolute -top-24 -right-24 sm:-top-28 sm:-right-28 w-72 h-72 sm:w-96 sm:h-96 rounded-full"
-        style="background: radial-gradient(circle, rgba(251,191,36,0.52) 0%, rgba(245,158,11,0.26) 38%, rgba(251,191,36,0.08) 65%, transparent 80%); filter: blur(4px);">
-      </div>
-      <div
-        class="absolute top-3 right-3 sm:top-5 sm:right-6 w-20 h-20 sm:w-28 sm:h-28 rounded-full flex items-center justify-center"
-        style="background: radial-gradient(circle, #fef08a 0%, #fbbf24 55%, rgba(245,158,11,0) 100%); box-shadow: 0 0 60px 18px rgba(251,191,36,0.45);">
-        <span class="text-3xl sm:text-4xl drop-shadow">☀️</span>
-      </div>
-      <div class="absolute inset-x-0 top-0 h-44"
-        style="background: linear-gradient(180deg, rgba(254,240,138,0.16) 0%, rgba(251,191,36,0.05) 60%, transparent 100%);">
-      </div>
-    </div>
-
-    <!-- Atmosphere Top Tint for Rain / Snow -->
-    <div id="weather-atmosphere-tint"
-      class="hidden absolute inset-x-0 top-0 h-36 pointer-events-none transition-opacity duration-500"></div>
-
-    <!-- High-FPS Particle Canvas for Snowflakes, Raindrops & Sun Sparkles -->
-    <canvas id="weather-canvas" class="w-full h-full block pointer-events-none"></canvas>
-  </div>
+  <!-- Weather effects canvas layer removed for GPU/fan performance -->
 
   <!-- TOP BAR CONTRACT: Fully responsive across mobile, tablet & desktop with zero horizontal overflow -->
   <header
-    class="sticky top-0 z-30 min-h-[60px] py-2 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 px-3 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3.5">
+    class="sticky top-0 z-30 min-h-[60px] py-2 bg-white border-b border-zinc-200/80 px-3 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3.5">
     <!-- Zone 1 (Left): Prominent Official Brand Logo + Brand Wordmark + Owner Phone Number -->
     <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
       <button type="button" onclick="window.openTbcLogoPreviewModal && window.openTbcLogoPreviewModal()"
@@ -523,7 +497,7 @@
 
           <div id="header-zone1-clock-pill"
             class="min-h-[30px] sm:min-h-[34px] px-2 sm:px-3 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 inline-flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 text-[11px] sm:text-sm">
-            <span class="h-2 w-2 rounded-full bg-white animate-pulse shrink-0"></span>
+            <span class="h-2 w-2 rounded-full bg-white shrink-0"></span>
             <span id="header-zone1-clock" class="font-mono-num font-extrabold tracking-wider">00:00:00</span>
           </div>
         </div>
@@ -532,7 +506,7 @@
 
     <!-- Official Logo Full-Size Preview & 1-Click Download Modal -->
     <div id="tbc-logo-preview-modal"
-      class="hidden fixed inset-0 z-[120] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      class="hidden fixed inset-0 z-[120] bg-black/70 flex items-center justify-center p-4 overflow-y-auto"
       onclick="if(event.target===this)this.classList.add('hidden')">
       <div
         class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-sky-200 space-y-4 text-center my-auto">
@@ -1318,7 +1292,7 @@
           <button id="sync-live-iyidebaa-btn" type="button"
             class="min-h-[36px] px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95 fast-transition cursor-pointer"
             title="ყველა ცვლილება ავტომატურად აისახება iyidebaa.ge-ზე • დააჭირეთ მყისიერი სინქრონიზაციისთვის">
-            <span class="w-2 h-2 rounded-full bg-emerald-200 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-200"></span>
             <span id="sync-live-iyidebaa-label">iyidebaa.ge მიბმულია (ავტო-განახლება)</span>
           </button>
         </div>
@@ -1903,7 +1877,7 @@
                 <span>🤖</span>
                 <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
                   <span
-                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    class=" absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span
                     class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border border-zinc-950"></span>
                 </span>
@@ -1992,7 +1966,7 @@
             class="relative z-10 hidden rounded-xl bg-black/45 border border-white/10 p-2.5 sm:p-3 space-y-2 max-h-[220px] overflow-y-auto">
             <div id="hero-ai-dialogue-stream" class="space-y-2 text-xs"></div>
             <div id="hero-ai-typing-indicator" class="hidden items-center gap-2 text-violet-300 text-[11px] font-bold">
-              <span class="inline-block w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+              <span class="inline-block w-2 h-2 rounded-full bg-violet-400"></span>
               <span>🤖 AI ასისტენტი ფიქრობს...</span>
             </div>
           </div>
@@ -2311,7 +2285,7 @@
     <div id="product-modal-sheet" class="bg-white w-full min-h-screen flex flex-col">
       <!-- Sticky Full-Page Top Navigation Bar -->
       <div
-        class="sticky top-0 z-30 px-2.5 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 backdrop-blur-md shrink-0">
+        class="sticky top-0 z-30 px-2.5 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 shrink-0">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <button id="back-to-home-left-btn" type="button"
@@ -3185,7 +3159,7 @@
                         class="font-mono-num font-extrabold text-emerald-950"></span>
                     </div>
                     <div class="text-[11px] text-emerald-700 font-medium mt-0.5 flex items-center gap-1">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                       <span id="price-drop-active-note">WhatsApp შეტყობინება აქტიურია</span>
                     </div>
                   </div>
@@ -3768,7 +3742,7 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="relative flex h-3 w-3 shrink-0">
                 <span
-                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  class=" absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
               </span>
               <div class="min-w-0">
@@ -4030,7 +4004,7 @@
   <!-- LIGHTBOX FULLSCREEN IMAGE GALLERY MODAL (გადიდებული სურათის სრული ნახვა & 5 ფოტოზე გადასვლა) -->
   <!-- ======================================================================================== -->
   <div id="lightbox-modal-backdrop"
-    class="fixed inset-0 z-[75] hidden bg-black/95 backdrop-blur-md flex flex-col justify-between p-2.5 sm:p-5 select-none"
+    class="fixed inset-0 z-[75] hidden bg-black/95 flex flex-col justify-between p-2.5 sm:p-5 select-none"
     role="dialog" aria-modal="true" aria-label="გადიდებული ფოტო გალერეა">
     <!-- Top Bar: Title, Counter & Close Button -->
     <div class="w-full max-w-5xl mx-auto flex items-center justify-between gap-3 px-1 pt-1 text-white">
@@ -4099,7 +4073,7 @@
   <!-- SHARE MODAL (გაზიარების ფანჯარა: ბმულის კოპირება #1, Facebook, Messenger, Viber, WhatsApp, Telegram) -->
   <!-- ======================================================================================== -->
   <div id="share-modal-backdrop"
-    class="fixed inset-0 z-[60] hidden bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="fixed inset-0 z-[60] hidden bg-black/65 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
     <div
       class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden">
@@ -4216,7 +4190,7 @@
   <!-- OWNER PIN UNLOCK MODAL (მფლობელის პინ-კოდით შესვლა) -->
   <!-- ======================================================================================== -->
   <div id="owner-pin-modal-backdrop"
-    class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog"
+    class="fixed inset-0 z-[70] hidden bg-black/75 flex items-center justify-center p-4" role="dialog"
     aria-modal="true" aria-labelledby="owner-pin-modal-title">
     <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden">
       <div class="px-5 py-4 bg-zinc-950 text-white flex items-center justify-between">
@@ -4250,7 +4224,7 @@
   <!-- SCREENSHOT PREVIEW MODAL (სქრინშოტის გადაღების და შენახვის ფანჯარა) -->
   <!-- ======================================================================================== -->
   <div id="screenshot-modal-backdrop"
-    class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[60] hidden bg-black/75 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="screenshot-modal-title">
     <div
       class="bg-white w-full max-w-lg max-h-[92vh] rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden">
@@ -4299,7 +4273,7 @@
   <!-- WISHLIST MODAL (შენახული რჩეული პროდუქტების ფანჯარა) -->
   <!-- ======================================================================================== -->
   <div id="wishlist-modal-backdrop"
-    class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[60] hidden bg-black/75 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="wishlist-modal-title">
     <div
       class="bg-white w-full max-w-2xl max-h-[92vh] rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden">
@@ -4368,7 +4342,7 @@
   <!-- 1-CLICK QUICK ORDER MODAL (⚡ სწრაფი შეკვეთა 1 დაჭერით) -->
   <!-- ======================================================================================== -->
   <div id="quick-order-modal-backdrop"
-    class="fixed inset-0 z-[65] hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="fixed inset-0 z-[65] hidden bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="quick-order-modal-title">
     <div
       class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden">
@@ -4601,7 +4575,7 @@
       class="min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-lg border border-white/25 active:scale-95 fast-transition shrink-0"
       title="WhatsApp-ში მიწერა">
       <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+        <span class=" absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
       </span>
       <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24">
@@ -4629,7 +4603,7 @@
     <div class="bg-zinc-950 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="relative flex h-3 w-3 shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class=" absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
         </span>
         <div class="min-w-0">
@@ -4786,7 +4760,7 @@
   <!-- USER SOCIAL AUTH & REGISTRATION MODAL (#user-auth-modal)                                  -->
   <!-- ======================================================================================== -->
   <div id="user-auth-modal"
-    class="fixed inset-0 z-[95] hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="fixed inset-0 z-[95] hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="user-auth-modal-title">
     <div
       class="bg-white w-full sm:max-w-md max-h-[94vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
@@ -4936,7 +4910,7 @@
   <!-- USER PROFILE & SAVED CORRESPONDENCE MODAL (#user-profile-modal)                           -->
   <!-- ======================================================================================== -->
   <div id="user-profile-modal"
-    class="fixed inset-0 z-[95] hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="fixed inset-0 z-[95] hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="user-profile-modal-title">
     <div
       class="bg-white w-full sm:max-w-md max-h-[94vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
@@ -5037,7 +5011,7 @@
   <!-- AI BOT TRAINING & CUSTOMIZATION STUDIO MODAL (#ai-bot-training-modal)                    -->
   <!-- ======================================================================================== -->
   <div id="ai-bot-training-modal"
-    class="fixed inset-0 z-[92] hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="fixed inset-0 z-[92] hidden bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="ai-bot-modal-title">
     <div
       class="bg-white w-full sm:max-w-4xl max-h-[94vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden">
@@ -5268,7 +5242,7 @@
     <div class="bg-stone-50 w-full min-h-screen flex flex-col">
       <!-- Sticky Top Navigation Bar -->
       <div
-        class="sticky top-0 z-30 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 backdrop-blur-md shrink-0 shadow-2xs">
+        class="sticky top-0 z-30 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 shrink-0 shadow-2xs">
         <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <button id="back-from-about-btn" type="button" data-close-info-page="about"
@@ -5564,7 +5538,7 @@
     <div class="bg-stone-50 w-full min-h-screen flex flex-col">
       <!-- Sticky Top Navigation Bar -->
       <div
-        class="sticky top-0 z-30 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 backdrop-blur-md shrink-0 shadow-2xs">
+        class="sticky top-0 z-30 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 shrink-0 shadow-2xs">
         <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <button id="back-from-warranty-btn" type="button" data-close-info-page="warranty"
@@ -5810,7 +5784,7 @@
     <div class="bg-stone-50 w-full min-h-screen flex flex-col">
       <!-- Sticky Top Navigation Bar -->
       <div
-        class="sticky top-0 z-30 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 backdrop-blur-md shrink-0 shadow-2xs">
+        class="sticky top-0 z-30 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-zinc-200 bg-white/95 shrink-0 shadow-2xs">
         <div class="max-w-4xl mx-auto flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <button id="back-from-privacy-btn" type="button" data-close-info-page="privacy"
@@ -6299,7 +6273,7 @@
   <!-- APPROVED INSTALLMENTS, REJECTIONS & STATISTICS MODAL (🔔 განვადებების სტატისტიკა) -->
   <!-- ======================================================================================== -->
   <div id="sales-notifications-modal"
-    class="fixed inset-0 z-[98] hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[98] hidden bg-zinc-950/75 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true">
     <div
       class="w-full max-w-3xl rounded-3xl bg-white shadow-2xl border-2 border-amber-400 overflow-hidden flex flex-col max-h-[92vh]">
@@ -6424,7 +6398,7 @@
   <!-- INSTALLMENT / SALE DETAIL MODAL (🔍 ვინ რა გააკეთა — სრული დეტალები და ისტორია) -->
   <!-- ======================================================================================== -->
   <div id="sale-detail-modal"
-    class="fixed inset-0 z-[99] hidden bg-zinc-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[99] hidden bg-zinc-950/80 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true">
     <div
       class="w-full max-w-2xl rounded-3xl bg-white shadow-2xl border-2 border-amber-400 overflow-hidden flex flex-col max-h-[92vh]">
@@ -6469,7 +6443,7 @@
   <!-- QUICK PHONE NUMBER PROMPT BEFORE INSTALLMENT REDIRECT (Credo / TBC) -->
   <!-- ======================================================================================== -->
   <div id="installment-phone-gate-modal"
-    class="fixed inset-0 z-[105] hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[105] hidden bg-zinc-950/75 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true">
     <div class="w-full max-w-md rounded-3xl bg-white shadow-2xl border-2 border-amber-400 overflow-hidden">
       <div class="bg-zinc-950 text-white px-5 py-4 flex items-center justify-between gap-3">
@@ -6534,7 +6508,7 @@
   <!-- VISITORS & GEOLOCATION ANALYTICS MODAL (საქართველოს რეგიონები, ქალაქები და უცხოეთი)      -->
   <!-- ======================================================================================== -->
   <div id="visitors-analytics-modal"
-    class="fixed inset-0 z-[92] hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
+    class="fixed inset-0 z-[92] hidden bg-zinc-950/75 flex items-center justify-center p-2.5 sm:p-4"
     role="dialog" aria-modal="true">
     <div
       class="bg-white border border-zinc-200 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
@@ -6576,7 +6550,7 @@
 
           <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 shadow-2xs">
             <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>ახლა საიტზეა</span>
             </div>
             <div id="vstat-online-now" class="text-2xl font-black text-emerald-700 mt-1">1</div>
@@ -6717,7 +6691,7 @@
   <!-- DILO DELIVERY (dilo.ge) OFFICIAL LIVE API TRACKING MODAL (ამანათის თვალთვალი) -->
   <!-- ======================================================================================== -->
   <div id="dilo-tracking-modal"
-    class="fixed inset-0 z-[96] hidden bg-zinc-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[96] hidden bg-zinc-950/70 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true">
     <div
       class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-orange-200 overflow-hidden flex flex-col max-h-[92vh]">
@@ -6941,7 +6915,7 @@
   <!-- DILO.GE/SEND OFFICIAL ORDER PLACEMENT & LIVE PARCELS MODAL (მომხმარებლის და ადმინის შეკვეთის გრაფა) -->
   <!-- ======================================================================================== -->
   <div id="dilo-dispatch-modal"
-    class="fixed inset-0 z-[97] hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
+    class="fixed inset-0 z-[97] hidden bg-zinc-950/75 flex items-center justify-center p-2.5 sm:p-4"
     role="dialog" aria-modal="true">
     <div
       class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border-2 border-[#F6AA02] overflow-hidden flex flex-col max-h-[95vh]">
@@ -7389,7 +7363,7 @@
   <!-- BANK OF GEORGIA OFFICIAL INSTALLMENT MONTH SELECTOR MODAL ("განვადებით ყიდვა" 3-48 თვე) -->
   <!-- ======================================================================================== -->
   <div id="bog-installment-calc-modal"
-    class="fixed inset-0 z-[95] hidden bg-zinc-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-[95] hidden bg-zinc-950/65 flex items-center justify-center p-3 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="bog-inst-modal-title">
     <div class="w-full max-w-[540px] rounded-2xl bg-white shadow-2xl overflow-hidden animate-fadeIn">
       <!-- Header -->
@@ -7505,7 +7479,7 @@
   <!-- DEDICATED BLUE TBC BANK CHECKOUT & MOBILE APP MODAL (🟦 თიბისი ბანკით გადახდა)          -->
   <!-- ======================================================================================== -->
   <div id="tbc-blue-checkout-modal"
-    class="fixed inset-0 z-[90] hidden bg-sky-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+    class="fixed inset-0 z-[90] hidden bg-sky-950/75 flex items-center justify-center p-4"
     role="dialog" aria-modal="true">
     <div
       class="w-full max-w-md rounded-3xl bg-white shadow-2xl border-2 border-[#00A3E0] overflow-hidden animate-fadeIn">
@@ -7594,7 +7568,7 @@
   <!-- DEDICATED RED CREDO BANK CHECKOUT & MYCREDO APP MODAL (🟥 კრედო ბანკით გადახდა)          -->
   <!-- ======================================================================================== -->
   <div id="credo-red-checkout-modal"
-    class="fixed inset-0 z-[90] hidden bg-rose-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+    class="fixed inset-0 z-[90] hidden bg-rose-950/75 flex items-center justify-center p-4"
     role="dialog" aria-modal="true">
     <div
       class="w-full max-w-md rounded-3xl bg-white shadow-2xl border-2 border-[#fc6250] overflow-hidden animate-fadeIn">
@@ -7679,7 +7653,7 @@
   </div>
 
   <div id="control-panel-backdrop"
-    class="fixed inset-0 z-[80] hidden bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="fixed inset-0 z-[80] hidden bg-black/65 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="control-panel-title">
     <div
       class="bg-white w-full sm:max-w-5xl max-h-[94vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden">
@@ -9133,7 +9107,7 @@
 
   <!-- Floating Microsoft Word-Style Mini-Toolbar (Pops up near any selected word or clicked text on the site) -->
   <div id="floating-word-mini-toolbar" data-word-toolbar-instance="1"
-    class="owner-only-admin-el hidden fixed z-[95] max-w-[96vw] px-3 py-2 rounded-2xl bg-zinc-950/95 text-white border-2 border-amber-400 shadow-2xl backdrop-blur-md flex flex-wrap items-center gap-2">
+    class="owner-only-admin-el hidden fixed z-[95] max-w-[96vw] px-3 py-2 rounded-2xl bg-zinc-950/95 text-white border-2 border-amber-400 shadow-2xl flex flex-wrap items-center gap-2">
     <div class="flex items-center gap-1.5 pr-2 border-r border-white/20">
       <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-black text-[10px] leading-none">W</span>
       <span data-word-target-badge="1"
